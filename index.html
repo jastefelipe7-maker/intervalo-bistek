@@ -1,408 +1,95 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#202329">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon-192.png">
 <title>Intervalo Bistek</title>
-
 <style>
 *{box-sizing:border-box}
-
-:root{
-  --bg:#101010;
-  --panel:#1c1c1c;
-  --panel2:#262626;
-  --red:#d71920;
-  --red2:#a90f17;
-  --white:#fff;
-  --muted:#aaa;
-  --line:#383838;
-}
-
-body{
-  margin:0;
-  min-height:100vh;
-  padding:18px;
-  background:var(--bg);
-  color:var(--white);
-  font-family:Arial,sans-serif;
-}
-
-main{
-  width:min(100%,480px);
-  margin:auto;
-}
-
-header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:15px 4px 24px;
-}
-
-.logo h1{
-  margin:0;
-  font-size:29px;
-  letter-spacing:2px;
-}
-
-.logo p{
-  margin:5px 0 0;
-  color:#ff555b;
-  font-size:11px;
-  letter-spacing:2px;
-}
-
-.logo-icon{
-  width:55px;
-  height:55px;
-  border:2px solid var(--red);
-  border-radius:17px;
-  display:grid;
-  place-items:center;
-  color:#ff454d;
-  font-size:30px;
-}
-
-.screen{display:none}
-.screen.active{display:block}
-
-.welcome{
-  margin:0 0 18px;
-  font-size:20px;
-}
-
-.card{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:19px;
-  margin-bottom:14px;
-}
-
-.menu-card{
-  width:100%;
-  display:flex;
-  align-items:center;
-  gap:15px;
-  padding:18px;
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:16px;
-  color:white;
-  text-align:left;
-  margin-bottom:12px;
-  cursor:pointer;
-}
-
-.menu-card:active{background:var(--panel2)}
-
-.menu-icon{
-  width:48px;
-  height:48px;
-  flex-shrink:0;
-  display:grid;
-  place-items:center;
-  background:#351719;
-  color:#ff555b;
-  border-radius:14px;
-  font-size:25px;
-}
-
-.menu-card strong{
-  display:block;
-  font-size:16px;
-}
-
-.menu-card small{
-  display:block;
-  color:var(--muted);
-  margin-top:5px;
-  font-size:12px;
-}
-
-.arrow{
-  margin-left:auto;
-  color:#888;
-  font-size:22px;
-}
-
-h2{
-  font-size:21px;
-  margin:0 0 7px;
-}
-
-.subtitle{
-  color:var(--muted);
-  font-size:12px;
-  margin:0 0 20px;
-}
-
-label{
-  display:block;
-  margin:18px 0 9px;
-  font-weight:bold;
-  font-size:14px;
-}
-
-input,select,textarea{
-  width:100%;
-  padding:14px;
-  border-radius:11px;
-  border:1px solid #444;
-  background:#111;
-  color:white;
-  font:inherit;
-  font-size:16px;
-}
-
-.choices{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-}
-
-.choice{
-  padding:16px 8px;
-  border:2px solid #444;
-  border-radius:12px;
-  background:#222;
-  color:#ff555b;
-  font-size:21px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.choice.selected{
-  border-color:var(--red);
-  background:#351719;
-  color:white;
-}
-
-.primary{
-  width:100%;
-  padding:16px;
-  margin-top:18px;
-  border:0;
-  border-radius:12px;
-  background:var(--red);
-  color:white;
-  font-size:15px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.primary:active{background:var(--red2)}
-
-.secondary{
-  padding:12px 16px;
-  border:1px solid #555;
-  border-radius:10px;
-  background:#292929;
-  color:white;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.result{
-  display:none;
-  margin-top:18px;
-  padding:20px;
-  background:#351719;
-  border:1px solid #792127;
-  border-radius:15px;
-  text-align:center;
-}
-
-.result small{
-  color:#ff9a9e;
-  font-weight:bold;
-  letter-spacing:1px;
-}
-
-.result strong{
-  display:block;
-  color:white;
-  font-size:43px;
-  margin:9px 0;
-}
-
-.back{
-  display:inline-block;
-  border:0;
-  background:none;
-  color:#ff686e;
-  font-size:14px;
-  font-weight:bold;
-  padding:8px 0 18px;
-  cursor:pointer;
-}
-
-.timer{
-  text-align:center;
-  padding:25px 10px;
-}
-
-.timer-time{
-  font-size:58px;
-  font-weight:bold;
-  margin:20px 0;
-  font-variant-numeric:tabular-nums;
-}
-
-.timer-status{
-  color:var(--muted);
-  font-size:13px;
-}
-
-.timer-buttons{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-}
-
-.sector-list{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:9px;
-  margin:15px 0;
-}
-
-.sector-button{
-  padding:13px 8px;
-  background:#252525;
-  color:white;
-  border:1px solid #444;
-  border-radius:10px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.sector-button.selected{
-  border-color:var(--red);
-  background:#351719;
-  color:#ff777c;
-}
-
-.person{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  padding:13px 12px;
-  margin-top:9px;
-  background:#252525;
-  border-radius:11px;
-}
-
-.person small{
-  color:var(--muted);
-  display:block;
-  margin-top:4px;
-}
-
-.day{
-  color:#ff777c;
-  font-size:12px;
-  font-weight:bold;
-  text-align:right;
-}
-
-.notice{
-  padding:15px;
-  background:#252525;
-  border-left:4px solid var(--red);
-  border-radius:10px;
-  margin-top:12px;
-}
-
-.notice h3{
-  margin:0 0 7px;
-  font-size:15px;
-}
-
-.notice p{
-  margin:0;
-  color:#ccc;
-  font-size:14px;
-  line-height:1.5;
-}
-
-.notice small{
-  display:block;
-  color:#999;
-  margin-top:9px;
-}
-
-.empty{
-  color:var(--muted);
-  padding:20px 10px;
-  text-align:center;
-  line-height:1.5;
-}
-
-footer{
-  text-align:center;
-  color:#777;
-  font-size:11px;
-  padding:22px 0 10px;
-}
+:root{--bg:#202329;--panel:#303b4b;--panel2:#394658;--red:#e83d43;--red-dark:#cf292f;--white:#fff;--muted:#c4c7d0;--line:#3c4655}
+body{margin:0;min-height:100vh;padding:14px 14px 108px;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+main{width:min(100%,900px);margin:0 auto}
+header{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px 27px;gap:12px}
+.logo-img{display:block;width:min(78%,520px);height:auto;object-fit:contain}
+.logo-subtitle{margin:0;color:#bfc3cc;font-size:clamp(17px,4.2vw,25px);font-weight:400;text-align:center}
+.screen{display:none}.screen.active{display:block}
+.home-feature{background:var(--panel);border:0;border-radius:34px;padding:clamp(20px,5vw,46px);margin:0 0 42px;box-shadow:0 10px 28px #1113}
+.feature-top{display:flex;align-items:flex-start;gap:20px}
+.feature-icon{width:82px;height:82px;flex:0 0 82px;border-radius:22px;background:var(--red);display:grid;place-items:center;color:white;font-size:43px}
+.feature-copy{min-width:0}
+.feature-copy h2{font-size:clamp(22px,4.5vw,34px);line-height:1.15;margin:5px 0 16px;font-weight:700}
+.feature-copy p{font-size:clamp(16px,3.4vw,23px);line-height:1.5;margin:0;color:#fff}
+.feature-button{width:100%;display:flex;align-items:center;justify-content:center;position:relative;margin-top:38px;padding:20px 50px;border:0;border-radius:15px;background:var(--red);color:#fff;font-size:clamp(18px,3.8vw,26px);font-weight:bold;cursor:pointer}
+.feature-button span{position:absolute;right:22px;font-size:38px;font-weight:300;line-height:1}
+.home-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:28px}
+.home-tile{min-width:0;min-height:245px;padding:25px 12px 22px;background:var(--panel);border:0;border-radius:25px;color:white;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer}
+.tile-icon{width:88px;height:88px;display:grid;place-items:center;border-radius:22px;background:#62404a;color:#ff6266;font-size:45px;margin:0 auto 25px}
+.tile-title{font-size:clamp(14px,2.8vw,21px);line-height:1.25;font-weight:bold;min-height:48px;display:flex;align-items:center;justify-content:center}
+.tile-subtitle{font-size:clamp(12px,2.5vw,17px);color:#e0e1e5;margin-top:15px;line-height:1.35}
+.bottom-nav{position:fixed;z-index:20;left:50%;bottom:12px;transform:translateX(-50%);width:min(calc(100% - 28px),900px);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:15px 8px;background:#303b4b;border-radius:30px;box-shadow:0 8px 28px #0005}
+.nav-button{border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:5px 2px;font-size:clamp(12px,2.7vw,17px);font-weight:600;cursor:pointer;min-width:0}
+.nav-icon{font-size:30px;line-height:1.1}.nav-button.active{color:#f05258}
+.card{background:var(--panel);border:0;border-radius:24px;padding:22px;margin-bottom:16px}
+h2{font-size:23px;margin:0 0 8px}.subtitle{color:var(--muted);font-size:14px;margin:0 0 20px;line-height:1.5}
+label{display:block;margin:18px 0 9px;font-weight:bold;font-size:14px}
+input,select,textarea{width:100%;padding:14px;border-radius:11px;border:1px solid #526071;background:#202630;color:white;font:inherit;font-size:16px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.choice{padding:16px 8px;border:2px solid #526071;border-radius:12px;background:#263140;color:#ff777c;font-size:21px;font-weight:bold;cursor:pointer}
+.choice.selected{border-color:var(--red);background:#62404a;color:white}
+.primary{width:100%;padding:16px;margin-top:18px;border:0;border-radius:12px;background:var(--red);color:white;font-size:15px;font-weight:bold;cursor:pointer}
+.primary:active,.feature-button:active{background:var(--red-dark)}
+.secondary{padding:12px 16px;border:1px solid #657184;border-radius:10px;background:#394658;color:white;font-weight:bold;cursor:pointer}
+.result{display:none;margin-top:18px;padding:20px;background:#62404a;border:1px solid #914b56;border-radius:15px;text-align:center}
+.result small{color:#ffc1c3;font-weight:bold;letter-spacing:1px}.result strong{display:block;color:white;font-size:43px;margin:9px 0}
+.back{display:inline-block;border:0;background:none;color:#ff777c;font-size:14px;font-weight:bold;padding:8px 0 18px;cursor:pointer}
+.timer{text-align:center;padding:25px 10px}.timer-time{font-size:clamp(42px,12vw,58px);font-weight:bold;margin:20px 0;font-variant-numeric:tabular-nums}.timer-status{color:var(--muted);font-size:13px}.timer-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sector-list{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}.sector-button{padding:13px 8px;background:#263140;color:white;border:1px solid #526071;border-radius:10px;font-weight:bold;cursor:pointer}.sector-button.selected{border-color:var(--red);background:#62404a;color:#ff9a9e}
+.person{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 12px;margin-top:9px;background:#263140;border-radius:11px}.person small{color:var(--muted);display:block;margin-top:4px}.day{color:#ff9a9e;font-size:12px;font-weight:bold;text-align:right}
+.notice{padding:15px;background:#263140;border-left:4px solid var(--red);border-radius:10px;margin-top:12px}.notice h3{margin:0 0 7px;font-size:15px}.notice p{margin:0;color:#ddd;font-size:14px;line-height:1.5}.notice small{display:block;color:#aeb5c0;margin-top:9px}
+.empty{color:var(--muted);padding:20px 10px;text-align:center;line-height:1.5}
+footer{text-align:center;color:#858b96;font-size:11px;padding:20px 0 8px}
+@media(max-width:520px){body{padding:8px 14px 104px}header{padding:9px 4px 25px}.logo-img{width:min(82%,430px)}.home-feature{border-radius:30px;padding:23px 20px 24px;margin-bottom:40px}.feature-top{gap:16px}.feature-icon{width:70px;height:70px;flex-basis:70px;border-radius:18px;font-size:36px}.feature-copy h2{font-size:clamp(20px,5.4vw,27px);margin-top:4px;margin-bottom:15px}.feature-copy p{font-size:clamp(15px,4vw,19px)}.feature-button{margin-top:34px;padding:18px 40px;font-size:20px}.home-tiles{gap:10px}.home-tile{min-height:205px;padding:22px 7px 17px;border-radius:22px}.tile-icon{width:66px;height:66px;font-size:35px;border-radius:18px;margin-bottom:20px}.tile-title{font-size:clamp(13px,3.7vw,17px);min-height:48px}.tile-subtitle{font-size:13px;margin-top:13px}.bottom-nav{bottom:9px;padding:13px 5px;border-radius:26px}.nav-icon{font-size:27px}}
+@media(max-width:360px){.home-tiles{gap:7px}.home-tile{padding-left:4px;padding-right:4px}.tile-title{font-size:12px}.tile-subtitle{font-size:11px}.feature-top{gap:12px}.feature-icon{width:58px;height:58px;flex-basis:58px;font-size:30px}}
 </style>
 </head>
-
 <body>
 <main>
-
 <header>
-  <div class="logo">
-    <h1>BISTEK</h1>
-    <p>INTERVALO · LOJA 16</p>
-  </div>
-  <div class="logo-icon">◷</div>
+  <img class="logo-img" src="./bistek-logo.png" alt="Bistek Supermercados">
+  <p class="logo-subtitle">Loja 16 - Intervalo</p>
 </header>
 
 <section class="screen active" id="inicio">
-  <h2 class="welcome">Olá! O que deseja consultar?</h2>
+  <div class="home-feature">
+    <div class="feature-top">
+      <div class="feature-icon">◷</div>
+      <div class="feature-copy">
+        <h2>Calculadora de Intervalo</h2>
+        <p>Calcule seu tempo de intervalo e descanso de forma rápida</p>
+      </div>
+    </div>
+    <button class="feature-button" onclick="abrir('calculadora')">Calcular agora <span>›</span></button>
+  </div>
 
-  <button class="menu-card" onclick="abrir('calculadora')">
-    <span class="menu-icon">◷</span>
-    <span>
-      <strong>Calculadora de intervalo</strong>
-      <small>Calcule seu horário de retorno</small>
-    </span>
-    <span class="arrow">›</span>
-  </button>
-
-  <button class="menu-card" onclick="abrir('cronometro')">
-    <span class="menu-icon">⏱</span>
-    <span>
-      <strong>Cronômetro de intervalo</strong>
-      <small>Acompanhe o tempo restante</small>
-    </span>
-    <span class="arrow">›</span>
-  </button>
-
-  <button class="menu-card" onclick="abrir('folgas')">
-    <span class="menu-icon">▦</span>
-    <span>
-      <strong>Folgas variáveis 5x2</strong>
-      <small>Consulte as folgas por setor</small>
-    </span>
-    <span class="arrow">›</span>
-  </button>
-
-  <button class="menu-card" onclick="abrir('avisos')">
-    <span class="menu-icon">▤</span>
-    <span>
-      <strong>Mural de avisos</strong>
-      <small>Comunicados da loja</small>
-    </span>
-    <span class="arrow">›</span>
-  </button>
+  <div class="home-tiles">
+    <button class="home-tile" onclick="abrir('cronometro')">
+      <span class="tile-icon">⏱</span>
+      <span class="tile-title">Cronômetro de Intervalo</span>
+      <span class="tile-subtitle">Registrar tempo</span>
+    </button>
+    <button class="home-tile" onclick="abrir('folgas')">
+      <span class="tile-icon">▦</span>
+      <span class="tile-title">Folgas Variáveis 5x2</span>
+    </button>
+    <button class="home-tile" onclick="abrir('avisos')">
+      <span class="tile-icon">📢</span>
+      <span class="tile-title">Mural de Avisos</span>
+      <span class="tile-subtitle">3 novos avisos</span>
+    </button>
+  </div>
 </section>
 
 <section class="screen" id="calculadora">
@@ -410,10 +97,8 @@ footer{
   <div class="card">
     <h2>Calculadora de intervalo</h2>
     <p class="subtitle">Descubra seu horário de retorno.</p>
-
     <label for="saida">Que horas você está saindo?</label>
     <input id="saida" type="time" value="14:00">
-
     <label>Quanto tempo é seu intervalo?</label>
     <div class="choices">
       <button class="choice selected" data-min="70">1h10</button>
@@ -422,9 +107,7 @@ footer{
       <button class="choice" data-min="110">1h50</button>
       <button class="choice" data-min="120">2h00</button>
     </div>
-
     <button class="primary" id="calcular">CALCULAR RETORNO</button>
-
     <div class="result" id="resultado">
       <small>VOCÊ DEVE RETORNAR ÀS</small>
       <strong id="retorno">15:10</strong>
@@ -439,16 +122,10 @@ footer{
   <div class="card">
     <h2>Cronômetro de intervalo</h2>
     <p class="subtitle">Escolha a duração e inicie sua contagem.</p>
-
     <label for="duracao">Duração do intervalo</label>
     <select id="duracao">
-      <option value="70">1h10</option>
-      <option value="90">1h30</option>
-      <option value="96">1h36</option>
-      <option value="110">1h50</option>
-      <option value="120">2h00</option>
+      <option value="70">1h10</option><option value="90">1h30</option><option value="96">1h36</option><option value="110">1h50</option><option value="120">2h00</option>
     </select>
-
     <div class="timer">
       <div class="timer-status" id="timerStatus">Pronto para começar</div>
       <div class="timer-time" id="timerDisplay">01:10:00</div>
@@ -467,15 +144,10 @@ footer{
   <div class="card">
     <h2>Folgas variáveis 5x2</h2>
     <p class="subtitle" id="semanaTexto">Semana de 07/12 a 13/12/2026</p>
-
     <label for="semanaSelect">Semana</label>
-    <select id="semanaSelect">
-      <option value="2026-12-07">07/12 a 13/12/2026</option>
-    </select>
-
+    <select id="semanaSelect"><option value="2026-12-07">07/12 a 13/12/2026</option></select>
     <label>Selecione o setor</label>
     <div class="sector-list" id="setores"></div>
-
     <div id="listaFolgas"></div>
   </div>
 </section>
@@ -492,9 +164,15 @@ footer{
 <footer>INTERVALO BISTEK · LOJA 16</footer>
 </main>
 
+<nav class="bottom-nav" aria-label="Navegação principal">
+  <button class="nav-button active" data-screen="inicio" onclick="abrir('inicio')"><span class="nav-icon">⌂</span><span>Início</span></button>
+  <button class="nav-button" data-screen="calculadora" onclick="abrir('calculadora')"><span class="nav-icon">▦</span><span>Calculadora</span></button>
+  <button class="nav-button" data-screen="folgas" onclick="abrir('folgas')"><span class="nav-icon">▦</span><span>Folgas</span></button>
+  <button class="nav-button" data-screen="avisos" onclick="abrir('avisos')"><span class="nav-icon">▢</span><span>Mural</span></button>
+</nav>
+
 <script>
 /* DADOS DA ESCALA */
-
 const escalas = {
   "2026-12-07": {
     nome: "07/12 a 13/12/2026",
@@ -511,303 +189,93 @@ const escalas = {
         {nome:"Marcia", dia:"Sábado · 12/12"},
         {nome:"Daiane", dia:"Sábado · 12/12"}
       ],
-      "Açougue": [],
-      "Frente de Caixa": [],
-      "FFLV": [],
-      "Mercearia": [],
-      "Depósito": [],
-      "Zeladoria": [],
-      "Prevenção": [],
-      "Bazar": [],
-      "Adega": [],
-      "Frios": [],
-      "Online": []
+      "Açougue": [], "Frente de Caixa": [], "FFLV": [], "Mercearia": [], "Depósito": [], "Zeladoria": [], "Prevenção": [], "Bazar": [], "Adega": [], "Frios": [], "Online": []
     }
   }
 };
 
 /* AVISOS */
-
-const avisos = [
-  {
-    titulo:"Bem-vindo ao Intervalo Bistek",
-    mensagem:"Este espaço será utilizado para divulgar comunicados e orientações importantes da loja.",
-    data:"Comunicado de apresentação"
-  }
-];
+const avisos = [{titulo:"Bem-vindo ao Intervalo Bistek",mensagem:"Este espaço será utilizado para divulgar comunicados e orientações importantes da loja.",data:"Comunicado de apresentação"}];
 
 /* NAVEGAÇÃO */
-
 function abrir(tela){
-  document.querySelectorAll('.screen').forEach(s=>{
-    s.classList.remove('active');
-  });
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(tela).classList.add('active');
+  document.querySelectorAll('.nav-button').forEach(b=>b.classList.toggle('active',b.dataset.screen===tela));
   window.scrollTo(0,0);
 }
 
 /* CALCULADORA */
-
 let minutos=70;
-
-function formatarIntervalo(min){
-  const h=Math.floor(min/60);
-  const m=min%60;
-  return h+'h'+String(m).padStart(2,'0');
-}
-
-document.querySelectorAll('.choice').forEach(b=>{
-  b.addEventListener('click',()=>{
-    minutos=Number(b.dataset.min);
-    document.querySelectorAll('.choice').forEach(x=>{
-      x.classList.toggle('selected',x===b);
-    });
-    document.getElementById('resultado').style.display='none';
-  });
-});
-
+function formatarIntervalo(min){const h=Math.floor(min/60);const m=min%60;return h+'h'+String(m).padStart(2,'0');}
+document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{
+  minutos=Number(b.dataset.min);
+  document.querySelectorAll('.choice').forEach(x=>x.classList.toggle('selected',x===b));
+  document.getElementById('resultado').style.display='none';
+}));
 document.getElementById('calcular').addEventListener('click',()=>{
   const v=document.getElementById('saida').value;
-  if(!v){
-    alert('Informe o horário de saída.');
-    return;
-  }
-
-  const [h,m]=v.split(':').map(Number);
-  const total=(h*60+m+minutos)%1440;
-  const out=
-    String(Math.floor(total/60)).padStart(2,'0')+
-    ':'+String(total%60).padStart(2,'0');
-
+  if(!v){alert('Informe o horário de saída.');return;}
+  const [h,m]=v.split(':').map(Number);const total=(h*60+m+minutos)%1440;
+  const out=String(Math.floor(total/60)).padStart(2,'0')+':'+String(total%60).padStart(2,'0');
   document.getElementById('retorno').textContent=out;
-  document.getElementById('detalhe').textContent=
-    `Saída ${v} · Intervalo ${formatarIntervalo(minutos)}`;
+  document.getElementById('detalhe').textContent=`Saída ${v} · Intervalo ${formatarIntervalo(minutos)}`;
   document.getElementById('resultado').style.display='block';
 });
-
 document.getElementById('copiar').addEventListener('click',async()=>{
   const t=document.getElementById('retorno').textContent;
-  try{
-    await navigator.clipboard.writeText(t);
-    document.getElementById('copiar').textContent='Copiado!';
-  }catch(e){
-    alert('Seu horário de retorno é '+t);
-  }
+  try{await navigator.clipboard.writeText(t);document.getElementById('copiar').textContent='Copiado!';}
+  catch(e){alert('Seu horário de retorno é '+t);}
 });
 
 /* CRONÔMETRO */
-
-let restante=70*60;
-let intervalo=null;
-let aviso10=false;
-let terminou=false;
-
-const display=document.getElementById('timerDisplay');
-const statusTimer=document.getElementById('timerStatus');
-
-function mostrarTempo(){
-  const h=Math.floor(restante/3600);
-  const m=Math.floor((restante%3600)/60);
-  const s=restante%60;
-  display.textContent=
-    String(h).padStart(2,'0')+':'+
-    String(m).padStart(2,'0')+':'+
-    String(s).padStart(2,'0');
-}
-
+let restante=70*60;let intervalo=null;let aviso10=false;let terminou=false;
+const display=document.getElementById('timerDisplay');const statusTimer=document.getElementById('timerStatus');
+function mostrarTempo(){const h=Math.floor(restante/3600);const m=Math.floor((restante%3600)/60);const s=restante%60;display.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
 function alerta(mensagem){
-  statusTimer.textContent=mensagem;
-  if(navigator.vibrate) navigator.vibrate([300,150,300]);
-  try{
-    const audio=new AudioContext();
-    const osc=audio.createOscillator();
-    const gain=audio.createGain();
-    osc.connect(gain);
-    gain.connect(audio.destination);
-    osc.frequency.value=880;
-    gain.gain.value=0.12;
-    osc.start();
-    osc.stop(audio.currentTime+0.5);
-  }catch(e){}
-  if("Notification" in window && Notification.permission==="granted"){
-    new Notification("Intervalo Bistek",{body:mensagem});
-  }
+  statusTimer.textContent=mensagem;if(navigator.vibrate)navigator.vibrate([300,150,300]);
+  try{const audio=new AudioContext();const osc=audio.createOscillator();const gain=audio.createGain();osc.connect(gain);gain.connect(audio.destination);osc.frequency.value=880;gain.gain.value=0.12;osc.start();osc.stop(audio.currentTime+0.5);}catch(e){}
+  if("Notification" in window && Notification.permission==="granted")new Notification("Intervalo Bistek",{body:mensagem});
 }
-
-function pararTimer(){
-  if(intervalo){
-    clearInterval(intervalo);
-    intervalo=null;
-  }
-}
-
+function pararTimer(){if(intervalo){clearInterval(intervalo);intervalo=null;}}
 function atualizarTimer(){
-  if(restante>0){
-    restante--;
-    mostrarTempo();
-
-    if(restante===600 && !aviso10){
-      aviso10=true;
-      alerta("Faltam 10 minutos para terminar seu intervalo!");
-    }
-  }
-
-  if(restante<=0 && !terminou){
-    restante=0;
-    terminou=true;
-    pararTimer();
-    mostrarTempo();
-    alerta("Seu intervalo terminou! Hora de retornar.");
-    statusTimer.textContent="Intervalo encerrado";
-  }
+  if(restante>0){restante--;mostrarTempo();if(restante===600&&!aviso10){aviso10=true;alerta("Faltam 10 minutos para terminar seu intervalo!");}}
+  if(restante<=0&&!terminou){restante=0;terminou=true;pararTimer();mostrarTempo();alerta("Seu intervalo terminou! Hora de retornar.");statusTimer.textContent="Intervalo encerrado";}
 }
-
 document.getElementById('iniciarTimer').addEventListener('click',async()=>{
-  if(terminou || restante<=0){
-    alert('Reinicie o cronômetro para começar novamente.');
-    return;
-  }
-  if(intervalo) return;
-
-  if("Notification" in window && Notification.permission==="default"){
-    try{await Notification.requestPermission();}catch(e){}
-  }
-
-  statusTimer.textContent="Intervalo em andamento";
-  intervalo=setInterval(atualizarTimer,1000);
+  if(terminou||restante<=0){alert('Reinicie o cronômetro para começar novamente.');return;}if(intervalo)return;
+  if("Notification" in window&&Notification.permission==="default"){try{await Notification.requestPermission();}catch(e){}}
+  statusTimer.textContent="Intervalo em andamento";intervalo=setInterval(atualizarTimer,1000);
 });
-
-document.getElementById('pausarTimer').addEventListener('click',()=>{
-  pararTimer();
-  if(!terminou) statusTimer.textContent="Cronômetro pausado";
-});
-
-document.getElementById('zerarTimer').addEventListener('click',()=>{
-  pararTimer();
-  restante=Number(document.getElementById('duracao').value)*60;
-  aviso10=false;
-  terminou=false;
-  statusTimer.textContent="Pronto para começar";
-  mostrarTempo();
-});
-
-document.getElementById('duracao').addEventListener('change',()=>{
-  pararTimer();
-  restante=Number(document.getElementById('duracao').value)*60;
-  aviso10=false;
-  terminou=false;
-  statusTimer.textContent="Pronto para começar";
-  mostrarTempo();
-});
+document.getElementById('pausarTimer').addEventListener('click',()=>{pararTimer();if(!terminou)statusTimer.textContent="Cronômetro pausado";});
+document.getElementById('zerarTimer').addEventListener('click',()=>{pararTimer();restante=Number(document.getElementById('duracao').value)*60;aviso10=false;terminou=false;statusTimer.textContent="Pronto para começar";mostrarTempo();});
+document.getElementById('duracao').addEventListener('change',()=>{pararTimer();restante=Number(document.getElementById('duracao').value)*60;aviso10=false;terminou=false;statusTimer.textContent="Pronto para começar";mostrarTempo();});
 
 /* ESCALA */
-
 let setorAtual="Padaria";
-
 function montarSetores(){
-  const setores=Object.keys(escalas[document.getElementById('semanaSelect').value].setores);
-  const area=document.getElementById('setores');
-  area.innerHTML="";
-
-  setores.forEach(setor=>{
-    const b=document.createElement('button');
-    b.className='sector-button'+(setor===setorAtual?' selected':'');
-    b.textContent=setor;
-    b.addEventListener('click',()=>{
-      setorAtual=setor;
-      montarSetores();
-      mostrarFolgas();
-    });
-    area.appendChild(b);
-  });
+  const setores=Object.keys(escalas[document.getElementById('semanaSelect').value].setores);const area=document.getElementById('setores');area.innerHTML="";
+  setores.forEach(setor=>{const b=document.createElement('button');b.className='sector-button'+(setor===setorAtual?' selected':'');b.textContent=setor;b.addEventListener('click',()=>{setorAtual=setor;montarSetores();mostrarFolgas();});area.appendChild(b);});
 }
-
 function mostrarFolgas(){
-  const chave=document.getElementById('semanaSelect').value;
-  const semana=escalas[chave];
-  document.getElementById('semanaTexto').textContent=
-    'Semana de '+semana.nome;
-
-  const pessoas=semana.setores[setorAtual]||[];
-  const area=document.getElementById('listaFolgas');
-  area.innerHTML='';
-
-  const titulo=document.createElement('h3');
-  titulo.textContent=setorAtual;
-  titulo.style.margin='20px 0 8px';
-  area.appendChild(titulo);
-
-  if(pessoas.length===0){
-    const vazio=document.createElement('div');
-    vazio.className='empty';
-    vazio.textContent='A escala deste setor ainda não foi cadastrada para esta semana.';
-    area.appendChild(vazio);
-    return;
-  }
-
-  pessoas.forEach(p=>{
-    const linha=document.createElement('div');
-    linha.className='person';
-
-    const nome=document.createElement('strong');
-    nome.textContent=p.nome;
-
-    const dia=document.createElement('span');
-    dia.className='day';
-    dia.textContent=p.dia;
-
-    linha.append(nome,dia);
-    area.appendChild(linha);
-  });
+  const chave=document.getElementById('semanaSelect').value;const semana=escalas[chave];document.getElementById('semanaTexto').textContent='Semana de '+semana.nome;
+  const pessoas=semana.setores[setorAtual]||[];const area=document.getElementById('listaFolgas');area.innerHTML='';
+  const titulo=document.createElement('h3');titulo.textContent=setorAtual;titulo.style.margin='20px 0 8px';area.appendChild(titulo);
+  if(pessoas.length===0){const vazio=document.createElement('div');vazio.className='empty';vazio.textContent='A escala deste setor ainda não foi cadastrada para esta semana.';area.appendChild(vazio);return;}
+  pessoas.forEach(p=>{const linha=document.createElement('div');linha.className='person';const nome=document.createElement('strong');nome.textContent=p.nome;const dia=document.createElement('span');dia.className='day';dia.textContent=p.dia;linha.append(nome,dia);area.appendChild(linha);});
 }
-
-document.getElementById('semanaSelect').addEventListener('change',()=>{
-  setorAtual="Padaria";
-  montarSetores();
-  mostrarFolgas();
-});
+document.getElementById('semanaSelect').addEventListener('change',()=>{setorAtual="Padaria";montarSetores();mostrarFolgas();});
 
 /* MURAL */
-
 function mostrarAvisos(){
-  const area=document.getElementById('listaAvisos');
-  area.innerHTML='';
-
-  if(!avisos.length){
-    area.textContent='Não há comunicados no momento.';
-    return;
-  }
-
-  avisos.forEach(a=>{
-    const caixa=document.createElement('div');
-    caixa.className='notice';
-
-    const titulo=document.createElement('h3');
-    titulo.textContent=a.titulo;
-
-    const mensagem=document.createElement('p');
-    mensagem.textContent=a.mensagem;
-
-    const data=document.createElement('small');
-    data.textContent=a.data;
-
-    caixa.append(titulo,mensagem,data);
-    area.appendChild(caixa);
-  });
+  const area=document.getElementById('listaAvisos');area.innerHTML='';
+  if(!avisos.length){area.textContent='Não há comunicados no momento.';return;}
+  avisos.forEach(a=>{const caixa=document.createElement('div');caixa.className='notice';const titulo=document.createElement('h3');titulo.textContent=a.titulo;const mensagem=document.createElement('p');mensagem.textContent=a.mensagem;const data=document.createElement('small');data.textContent=a.data;caixa.append(titulo,mensagem,data);area.appendChild(caixa);});
 }
-
-montarSetores();
-mostrarFolgas();
-mostrarAvisos();
-mostrarTempo();
+montarSetores();mostrarFolgas();mostrarAvisos();mostrarTempo();
 
 /* SERVICE WORKER */
-
-if('serviceWorker' in navigator){
-  window.addEventListener('load',()=>{
-    navigator.serviceWorker.register('./sw.js');
-  });
-}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js');});}
 </script>
 </body>
 </html>
