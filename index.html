@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#d71920">
+<meta name="theme-color" content="#111111">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon-192.png">
 <title>Intervalo Bistek</title>
@@ -12,131 +12,344 @@
 <style>
 *{box-sizing:border-box}
 
+:root{
+  --bg:#101010;
+  --panel:#1c1c1c;
+  --panel2:#262626;
+  --red:#d71920;
+  --red2:#a90f17;
+  --white:#fff;
+  --muted:#aaa;
+  --line:#383838;
+}
+
 body{
-margin:0;
-background:#fff8e8;
-color:#342020;
-font-family:Arial,sans-serif;
-min-height:100vh;
-display:grid;
-place-items:center;
-padding:18px
+  margin:0;
+  min-height:100vh;
+  padding:18px;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
 }
 
 main{
-width:min(100%,420px);
-background:#fff;
-border-radius:24px;
-padding:26px;
-box-shadow:0 8px 30px #8c17172b
+  width:min(100%,480px);
+  margin:auto;
 }
 
-header{text-align:center;margin-bottom:28px}
-
-h1{
-margin:0;
-color:#d71920;
-font-size:30px;
-letter-spacing:.5px
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:15px 4px 24px;
 }
 
-header p{
-margin:7px 0;
-color:#92736b;
-font-size:12px;
-letter-spacing:1.5px
+.logo h1{
+  margin:0;
+  font-size:29px;
+  letter-spacing:2px;
+}
+
+.logo p{
+  margin:5px 0 0;
+  color:#ff555b;
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+.logo-icon{
+  width:55px;
+  height:55px;
+  border:2px solid var(--red);
+  border-radius:17px;
+  display:grid;
+  place-items:center;
+  color:#ff454d;
+  font-size:30px;
+}
+
+.screen{display:none}
+.screen.active{display:block}
+
+.welcome{
+  margin:0 0 18px;
+  font-size:20px;
+}
+
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:19px;
+  margin-bottom:14px;
+}
+
+.menu-card{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:18px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  color:white;
+  text-align:left;
+  margin-bottom:12px;
+  cursor:pointer;
+}
+
+.menu-card:active{background:var(--panel2)}
+
+.menu-icon{
+  width:48px;
+  height:48px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  background:#351719;
+  color:#ff555b;
+  border-radius:14px;
+  font-size:25px;
+}
+
+.menu-card strong{
+  display:block;
+  font-size:16px;
+}
+
+.menu-card small{
+  display:block;
+  color:var(--muted);
+  margin-top:5px;
+  font-size:12px;
+}
+
+.arrow{
+  margin-left:auto;
+  color:#888;
+  font-size:22px;
+}
+
+h2{
+  font-size:21px;
+  margin:0 0 7px;
+}
+
+.subtitle{
+  color:var(--muted);
+  font-size:12px;
+  margin:0 0 20px;
 }
 
 label{
-display:block;
-font-weight:700;
-margin:20px 0 9px
+  display:block;
+  margin:18px 0 9px;
+  font-weight:bold;
+  font-size:14px;
 }
 
-input{
-width:100%;
-font:inherit;
-font-size:24px;
-padding:14px;
-border:1px solid #e7c9a5;
-border-radius:12px
+input,select,textarea{
+  width:100%;
+  padding:14px;
+  border-radius:11px;
+  border:1px solid #444;
+  background:#111;
+  color:white;
+  font:inherit;
+  font-size:16px;
 }
 
 .choices{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
 }
 
 .choice{
-border:2px solid #f0dfc5;
-border-radius:14px;
-background:white;
-padding:17px 8px;
-font-size:23px;
-font-weight:700;
-color:#c71920;
-cursor:pointer
+  padding:16px 8px;
+  border:2px solid #444;
+  border-radius:12px;
+  background:#222;
+  color:#ff555b;
+  font-size:21px;
+  font-weight:bold;
+  cursor:pointer;
 }
 
 .choice.selected{
-border-color:#d71920;
-background:#fff0d0;
-color:#a9141c
+  border-color:var(--red);
+  background:#351719;
+  color:white;
 }
 
-button.primary{
-width:100%;
-margin-top:22px;
-padding:16px;
-border:0;
-border-radius:13px;
-background:#d71920;
-color:white;
-font-size:16px;
-font-weight:700;
-cursor:pointer
+.primary{
+  width:100%;
+  padding:16px;
+  margin-top:18px;
+  border:0;
+  border-radius:12px;
+  background:var(--red);
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
 }
 
-button.primary:active{background:#a9141c}
+.primary:active{background:var(--red2)}
+
+.secondary{
+  padding:12px 16px;
+  border:1px solid #555;
+  border-radius:10px;
+  background:#292929;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
 
 .result{
-display:none;
-margin-top:20px;
-padding:20px;
-background:#fff0c2;
-border-radius:16px;
-text-align:center
+  display:none;
+  margin-top:18px;
+  padding:20px;
+  background:#351719;
+  border:1px solid #792127;
+  border-radius:15px;
+  text-align:center;
 }
 
 .result small{
-color:#a9141c;
-font-weight:700;
-letter-spacing:1px
+  color:#ff9a9e;
+  font-weight:bold;
+  letter-spacing:1px;
 }
 
 .result strong{
-display:block;
-font-size:42px;
-color:#d71920;
-margin:8px 0
+  display:block;
+  color:white;
+  font-size:43px;
+  margin:9px 0;
 }
 
-.secondary{
-margin-top:10px;
-background:white;
-border:1px solid #e3bd62;
-color:#b5121b;
-padding:11px 18px;
-border-radius:10px;
-font-weight:700
+.back{
+  display:inline-block;
+  border:0;
+  background:none;
+  color:#ff686e;
+  font-size:14px;
+  font-weight:bold;
+  padding:8px 0 18px;
+  cursor:pointer;
+}
+
+.timer{
+  text-align:center;
+  padding:25px 10px;
+}
+
+.timer-time{
+  font-size:58px;
+  font-weight:bold;
+  margin:20px 0;
+  font-variant-numeric:tabular-nums;
+}
+
+.timer-status{
+  color:var(--muted);
+  font-size:13px;
+}
+
+.timer-buttons{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.sector-list{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin:15px 0;
+}
+
+.sector-button{
+  padding:13px 8px;
+  background:#252525;
+  color:white;
+  border:1px solid #444;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.sector-button.selected{
+  border-color:var(--red);
+  background:#351719;
+  color:#ff777c;
+}
+
+.person{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:13px 12px;
+  margin-top:9px;
+  background:#252525;
+  border-radius:11px;
+}
+
+.person small{
+  color:var(--muted);
+  display:block;
+  margin-top:4px;
+}
+
+.day{
+  color:#ff777c;
+  font-size:12px;
+  font-weight:bold;
+  text-align:right;
+}
+
+.notice{
+  padding:15px;
+  background:#252525;
+  border-left:4px solid var(--red);
+  border-radius:10px;
+  margin-top:12px;
+}
+
+.notice h3{
+  margin:0 0 7px;
+  font-size:15px;
+}
+
+.notice p{
+  margin:0;
+  color:#ccc;
+  font-size:14px;
+  line-height:1.5;
+}
+
+.notice small{
+  display:block;
+  color:#999;
+  margin-top:9px;
+}
+
+.empty{
+  color:var(--muted);
+  padding:20px 10px;
+  text-align:center;
+  line-height:1.5;
 }
 
 footer{
-text-align:center;
-color:#a18b7d;
-font-size:11px;
-margin-top:22px
+  text-align:center;
+  color:#777;
+  font-size:11px;
+  padding:22px 0 10px;
 }
 </style>
 </head>
@@ -145,95 +358,455 @@ margin-top:22px
 <main>
 
 <header>
-<h1>INTERVALO</h1>
-<p>CALCULADORA DE RETORNO</p>
+  <div class="logo">
+    <h1>BISTEK</h1>
+    <p>INTERVALO · LOJA 16</p>
+  </div>
+  <div class="logo-icon">◷</div>
 </header>
 
-<label for="saida">Que horas você está saindo?</label>
-<input id="saida" type="time" value="14:00">
+<!-- INÍCIO -->
+<section class="screen active" id="inicio">
+  <h2 class="welcome">Olá! O que deseja consultar?</h2>
 
-<label>Quanto tempo é seu intervalo?</label>
+  <button class="menu-card" onclick="abrir('calculadora')">
+    <span class="menu-icon">◷</span>
+    <span>
+      <strong>Calculadora de intervalo</strong>
+      <small>Calcule seu horário de retorno</small>
+    </span>
+    <span class="arrow">›</span>
+  </button>
 
-<div class="choices">
-<button class="choice selected" data-min="70">1h10</button>
-<button class="choice" data-min="90">1h30</button>
-<button class="choice" data-min="96">1h36</button>
-<button class="choice" data-min="110">1h50</button>
-<button class="choice" data-min="120">2h00</button>
-</div>
+  <button class="menu-card" onclick="abrir('cronometro')">
+    <span class="menu-icon">⏱</span>
+    <span>
+      <strong>Cronômetro de intervalo</strong>
+      <small>Acompanhe o tempo restante</small>
+    </span>
+    <span class="arrow">›</span>
+  </button>
 
-<button class="primary" id="calcular">CALCULAR RETORNO</button>
+  <button class="menu-card" onclick="abrir('folgas')">
+    <span class="menu-icon">▦</span>
+    <span>
+      <strong>Folgas variáveis 5x2</strong>
+      <small>Consulte as folgas por setor</small>
+    </span>
+    <span class="arrow">›</span>
+  </button>
 
-<section class="result" id="resultado" aria-live="polite">
-<small>VOCÊ DEVE RETORNAR ÀS</small>
-<strong id="retorno">15:10</strong>
-<div id="detalhe"></div>
-<button class="secondary" id="copiar">Copiar horário</button>
+  <button class="menu-card" onclick="abrir('avisos')">
+    <span class="menu-icon">▤</span>
+    <span>
+      <strong>Mural de avisos</strong>
+      <small>Comunicados da loja</small>
+    </span>
+    <span class="arrow">›</span>
+  </button>
 </section>
 
-<footer>Intervalo Bistek · Calculadora de horários</footer>
+<!-- CALCULADORA -->
+<section class="screen" id="calculadora">
+  <button class="back" onclick="abrir('inicio')">← Voltar ao início</button>
+  <div class="card">
+    <h2>Calculadora de intervalo</h2>
+    <p class="subtitle">Descubra seu horário de retorno.</p>
 
+    <label for="saida">Que horas você está saindo?</label>
+    <input id="saida" type="time" value="14:00">
+
+    <label>Quanto tempo é seu intervalo?</label>
+    <div class="choices">
+      <button class="choice selected" data-min="70">1h10</button>
+      <button class="choice" data-min="90">1h30</button>
+      <button class="choice" data-min="96">1h36</button>
+      <button class="choice" data-min="110">1h50</button>
+      <button class="choice" data-min="120">2h00</button>
+    </div>
+
+    <button class="primary" id="calcular">CALCULAR RETORNO</button>
+
+    <div class="result" id="resultado">
+      <small>VOCÊ DEVE RETORNAR ÀS</small>
+      <strong id="retorno">15:10</strong>
+      <p id="detalhe"></p>
+      <button class="secondary" id="copiar">Copiar horário</button>
+    </div>
+  </div>
+</section>
+
+<!-- CRONÔMETRO -->
+<section class="screen" id="cronometro">
+  <button class="back" onclick="abrir('inicio')">← Voltar ao início</button>
+  <div class="card">
+    <h2>Cronômetro de intervalo</h2>
+    <p class="subtitle">Escolha a duração e inicie sua contagem.</p>
+
+    <label for="duracao">Duração do intervalo</label>
+    <select id="duracao">
+      <option value="70">1h10</option>
+      <option value="90">1h30</option>
+      <option value="96">1h36</option>
+      <option value="110">1h50</option>
+      <option value="120">2h00</option>
+    </select>
+
+    <div class="timer">
+      <div class="timer-status" id="timerStatus">Pronto para começar</div>
+      <div class="timer-time" id="timerDisplay">01:10:00</div>
+      <div class="timer-buttons">
+        <button class="primary" id="iniciarTimer">INICIAR</button>
+        <button class="secondary" id="pausarTimer">PAUSAR</button>
+      </div>
+      <button class="secondary" id="zerarTimer" style="margin-top:12px;width:100%">REINICIAR</button>
+    </div>
+    <p class="subtitle">O aviso de 10 minutos e o aviso de término funcionam enquanto o aplicativo estiver aberto. O aparelho pode limitar alertas em segundo plano.</p>
+  </div>
+</section>
+
+<!-- FOLGAS -->
+<section class="screen" id="folgas">
+  <button class="back" onclick="abrir('inicio')">← Voltar ao início</button>
+  <div class="card">
+    <h2>Folgas variáveis 5x2</h2>
+    <p class="subtitle" id="semanaTexto">Semana de 07/12 a 13/12/2026</p>
+
+    <label for="semanaSelect">Semana</label>
+    <select id="semanaSelect">
+      <option value="2026-12-07">07/12 a 13/12/2026</option>
+    </select>
+
+    <label>Selecione o setor</label>
+    <div class="sector-list" id="setores"></div>
+
+    <div id="listaFolgas"></div>
+  </div>
+</section>
+
+<!-- AVISOS -->
+<section class="screen" id="avisos">
+  <button class="back" onclick="abrir('inicio')">← Voltar ao início</button>
+  <div class="card">
+    <h2>Mural de avisos</h2>
+    <p class="subtitle">Comunicados e informações da loja.</p>
+    <div id="listaAvisos"></div>
+  </div>
+</section>
+
+<footer>INTERVALO BISTEK · LOJA 16</footer>
 </main>
 
 <script>
+/* ==================================================
+   DADOS DA ESCALA
+   Nas próximas semanas, atualizaremos esta parte.
+   ================================================== */
+
+const escalas = {
+  "2026-12-07": {
+    nome: "07/12 a 13/12/2026",
+    setores: {
+      "Padaria": [
+        {nome:"Yenifer", dia:"Terça-feira · 08/12"},
+        {nome:"Neide", dia:"Terça-feira · 08/12"},
+        {nome:"Deodato", dia:"Quarta-feira · 09/12"},
+        {nome:"Libni", dia:"Quinta-feira · 10/12"},
+        {nome:"Jerry", dia:"Quinta-feira · 10/12"},
+        {nome:"Wilfredo", dia:"Sexta-feira · 11/12"},
+        {nome:"Elidiane", dia:"Sexta-feira · 11/12"},
+        {nome:"Monique", dia:"Sábado · 12/12"},
+        {nome:"Marcia", dia:"Sábado · 12/12"},
+        {nome:"Daiane", dia:"Sábado · 12/12"}
+      ],
+      "Açougue": [],
+      "Frente de Caixa": [],
+      "Hortifruti": [],
+      "Reposição": [],
+      "Depósito": [],
+      "Limpeza": []
+    }
+  }
+};
+
+/* ==================================================
+   AVISOS
+   Substituiremos estes exemplos pelos comunicados.
+   ================================================== */
+
+const avisos = [
+  {
+    titulo:"Bem-vindo ao Intervalo Bistek",
+    mensagem:"Este espaço será utilizado para divulgar comunicados e orientações importantes da loja.",
+    data:"Comunicado de apresentação"
+  }
+];
+
+/* NAVEGAÇÃO */
+function abrir(tela){
+  document.querySelectorAll('.screen').forEach(s=>{
+    s.classList.remove('active');
+  });
+  document.getElementById(tela).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+/* CALCULADORA */
 let minutos=70;
 
 function formatarIntervalo(min){
-const h=Math.floor(min/60);
-const m=min%60;
-return h+'h'+String(m).padStart(2,'0');
+  const h=Math.floor(min/60);
+  const m=min%60;
+  return h+'h'+String(m).padStart(2,'0');
 }
 
 document.querySelectorAll('.choice').forEach(b=>{
-b.addEventListener('click',()=>{
-minutos=Number(b.dataset.min);
-
-document.querySelectorAll('.choice').forEach(x=>{
-x.classList.toggle('selected',x===b);
-});
-
-document.getElementById('resultado').style.display='none';
-});
+  b.addEventListener('click',()=>{
+    minutos=Number(b.dataset.min);
+    document.querySelectorAll('.choice').forEach(x=>{
+      x.classList.toggle('selected',x===b);
+    });
+    document.getElementById('resultado').style.display='none';
+  });
 });
 
 document.getElementById('calcular').addEventListener('click',()=>{
-const v=document.getElementById('saida').value;
+  const v=document.getElementById('saida').value;
+  if(!v){
+    alert('Informe o horário de saída.');
+    return;
+  }
 
-if(!v){
-alert('Informe o horário de saída.');
-return;
-}
+  const [h,m]=v.split(':').map(Number);
+  const total=(h*60+m+minutos)%1440;
+  const out=
+    String(Math.floor(total/60)).padStart(2,'0')+
+    ':'+String(total%60).padStart(2,'0');
 
-const [h,m]=v.split(':').map(Number);
-const total=(h*60+m+minutos)%1440;
-
-const out=
-String(Math.floor(total/60)).padStart(2,'0')+
-':'+String(total%60).padStart(2,'0');
-
-document.getElementById('retorno').textContent=out;
-
-document.getElementById('detalhe').textContent=
-`Saída ${v} · Intervalo ${formatarIntervalo(minutos)}`;
-
-document.getElementById('resultado').style.display='block';
+  document.getElementById('retorno').textContent=out;
+  document.getElementById('detalhe').textContent=
+    `Saída ${v} · Intervalo ${formatarIntervalo(minutos)}`;
+  document.getElementById('resultado').style.display='block';
 });
 
 document.getElementById('copiar').addEventListener('click',async()=>{
-const t=document.getElementById('retorno').textContent;
+  const t=document.getElementById('retorno').textContent;
+  try{
+    await navigator.clipboard.writeText(t);
+    document.getElementById('copiar').textContent='Copiado!';
+  }catch(e){
+    alert('Seu horário de retorno é '+t);
+  }
+});
 
-try{
-await navigator.clipboard.writeText(t);
-document.getElementById('copiar').textContent='Copiado!';
-}catch(e){
-alert('Seu horário de retorno é '+t);
+/* CRONÔMETRO */
+let restante=70*60;
+let intervalo=null;
+let aviso10=false;
+let terminou=false;
+
+const display=document.getElementById('timerDisplay');
+const statusTimer=document.getElementById('timerStatus');
+
+function mostrarTempo(){
+  const h=Math.floor(restante/3600);
+  const m=Math.floor((restante%3600)/60);
+  const s=restante%60;
+  display.textContent=
+    String(h).padStart(2,'0')+':'+
+    String(m).padStart(2,'0')+':'+
+    String(s).padStart(2,'0');
 }
+
+function alerta(mensagem){
+  statusTimer.textContent=mensagem;
+  if(navigator.vibrate) navigator.vibrate([300,150,300]);
+  try{
+    const audio=new AudioContext();
+    const osc=audio.createOscillator();
+    const gain=audio.createGain();
+    osc.connect(gain);
+    gain.connect(audio.destination);
+    osc.frequency.value=880;
+    gain.gain.value=0.12;
+    osc.start();
+    osc.stop(audio.currentTime+0.5);
+  }catch(e){}
+  if("Notification" in window && Notification.permission==="granted"){
+    new Notification("Intervalo Bistek",{body:mensagem});
+  }
+}
+
+function pararTimer(){
+  if(intervalo){
+    clearInterval(intervalo);
+    intervalo=null;
+  }
+}
+
+function atualizarTimer(){
+  if(restante>0){
+    restante--;
+    mostrarTempo();
+
+    if(restante===600 && !aviso10){
+      aviso10=true;
+      alerta("Faltam 10 minutos para terminar seu intervalo!");
+    }
+  }
+
+  if(restante<=0 && !terminou){
+    restante=0;
+    terminou=true;
+    pararTimer();
+    mostrarTempo();
+    alerta("Seu intervalo terminou! Hora de retornar.");
+    statusTimer.textContent="Intervalo encerrado";
+  }
+}
+
+document.getElementById('iniciarTimer').addEventListener('click',async()=>{
+  if(terminou || restante<=0){
+    alert('Reinicie o cronômetro para começar novamente.');
+    return;
+  }
+  if(intervalo) return;
+
+  if("Notification" in window && Notification.permission==="default"){
+    try{await Notification.requestPermission();}catch(e){}
+  }
+
+  statusTimer.textContent="Intervalo em andamento";
+  intervalo=setInterval(atualizarTimer,1000);
 });
 
-if('serviceWorker' in navigator){
-window.addEventListener('load',()=>{
-navigator.serviceWorker.register('./sw.js');
+document.getElementById('pausarTimer').addEventListener('click',()=>{
+  pararTimer();
+  if(!terminou) statusTimer.textContent="Cronômetro pausado";
 });
+
+document.getElementById('zerarTimer').addEventListener('click',()=>{
+  pararTimer();
+  restante=Number(document.getElementById('duracao').value)*60;
+  aviso10=false;
+  terminou=false;
+  statusTimer.textContent="Pronto para começar";
+  mostrarTempo();
+});
+
+document.getElementById('duracao').addEventListener('change',()=>{
+  pararTimer();
+  restante=Number(document.getElementById('duracao').value)*60;
+  aviso10=false;
+  terminou=false;
+  statusTimer.textContent="Pronto para começar";
+  mostrarTempo();
+});
+
+/* ESCALA */
+let setorAtual="Padaria";
+
+function montarSetores(){
+  const setores=Object.keys(escalas[document.getElementById('semanaSelect').value].setores);
+  const area=document.getElementById('setores');
+  area.innerHTML="";
+
+  setores.forEach(setor=>{
+    const b=document.createElement('button');
+    b.className='sector-button'+(setor===setorAtual?' selected':'');
+    b.textContent=setor;
+    b.addEventListener('click',()=>{
+      setorAtual=setor;
+      montarSetores();
+      mostrarFolgas();
+    });
+    area.appendChild(b);
+  });
+}
+
+function mostrarFolgas(){
+  const chave=document.getElementById('semanaSelect').value;
+  const semana=escalas[chave];
+  document.getElementById('semanaTexto').textContent=
+    'Semana de '+semana.nome;
+
+  const pessoas=semana.setores[setorAtual]||[];
+  const area=document.getElementById('listaFolgas');
+  area.innerHTML='';
+
+  const titulo=document.createElement('h3');
+  titulo.textContent=setorAtual;
+  titulo.style.margin='20px 0 8px';
+  area.appendChild(titulo);
+
+  if(pessoas.length===0){
+    const vazio=document.createElement('div');
+    vazio.className='empty';
+    vazio.textContent='A escala deste setor ainda não foi cadastrada para esta semana.';
+    area.appendChild(vazio);
+    return;
+  }
+
+  pessoas.forEach(p=>{
+    const linha=document.createElement('div');
+    linha.className='person';
+
+    const nome=document.createElement('strong');
+    nome.textContent=p.nome;
+
+    const dia=document.createElement('span');
+    dia.className='day';
+    dia.textContent=p.dia;
+
+    linha.append(nome,dia);
+    area.appendChild(linha);
+  });
+}
+
+document.getElementById('semanaSelect').addEventListener('change',()=>{
+  setorAtual="Padaria";
+  montarSetores();
+  mostrarFolgas();
+});
+
+/* MURAL */
+function mostrarAvisos(){
+  const area=document.getElementById('listaAvisos');
+  area.innerHTML='';
+
+  if(!avisos.length){
+    area.textContent='Não há comunicados no momento.';
+    return;
+  }
+
+  avisos.forEach(a=>{
+    const caixa=document.createElement('div');
+    caixa.className='notice';
+
+    const titulo=document.createElement('h3');
+    titulo.textContent=a.titulo;
+
+    const mensagem=document.createElement('p');
+    mensagem.textContent=a.mensagem;
+
+    const data=document.createElement('small');
+    data.textContent=a.data;
+
+    caixa.append(titulo,mensagem,data);
+    area.appendChild(caixa);
+  });
+}
+
+montarSetores();
+mostrarFolgas();
+mostrarAvisos();
+mostrarTempo();
+
+/* SERVICE WORKER */
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('./sw.js');
+  });
 }
 </script>
 </body>
