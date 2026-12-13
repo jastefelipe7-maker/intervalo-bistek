@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -87,6 +88,7 @@ footer{text-align:center;color:#858b96;font-size:11px;padding:20px 0 8px}
     <button class="home-tile" onclick="abrir('avisos')">
       <span class="tile-icon">📢</span>
       <span class="tile-title">Mural de Avisos</span>
+      <span class="tile-subtitle">3 novos avisos</span>
     </button>
   </div>
 </section>
@@ -144,7 +146,10 @@ footer{text-align:center;color:#858b96;font-size:11px;padding:20px 0 8px}
     <h2>Folgas variáveis 5x2</h2>
     <p class="subtitle" id="semanaTexto">Semana de 07/12 a 13/12/2026</p>
     <label for="semanaSelect">Semana</label>
-    <select id="semanaSelect"><option value="2026-12-07">07/12 a 13/12/2026</option></select>
+    <select id="semanaSelect">
+      <option value="2026-12-07">07/12 a 13/12/2026</option>
+      <option value="2026-12-14">14/12 a 20/12/2026</option>
+    </select>
     <label>Selecione o setor</label>
     <div class="sector-list" id="setores"></div>
     <div id="listaFolgas"></div>
@@ -187,6 +192,26 @@ const escalas = {
         {nome:"Monique", dia:"Sábado · 12/12"},
         {nome:"Marcia", dia:"Sábado · 12/12"},
         {nome:"Daiane", dia:"Sábado · 12/12"}
+      ],
+      "Açougue": [], "Frente de Caixa": [], "FFLV": [], "Mercearia": [], "Depósito": [], "Zeladoria": [], "Prevenção": [], "Bazar": [], "Adega": [], "Frios": [], "Online": []
+    }
+  },
+
+  "2026-12-14": {
+    nome: "14/12 a 20/12/2026",
+    setores: {
+      "Padaria": [
+        {nome:"Gloria", dia:"Segunda-feira · 14/12"},
+        {nome:"Julio", dia:"Segunda-feira · 14/12"},
+        {nome:"Yaima", dia:"Terça-feira · 15/12"},
+        {nome:"Luana", dia:"Quarta-feira · 16/12"},
+        {nome:"Jesus", dia:"Quinta-feira · 17/12"},
+        {nome:"Cesar", dia:"Quinta-feira · 17/12"},
+        {nome:"Yanelis", dia:"Sexta-feira · 18/12"},
+        {nome:"Edelaine", dia:"Sexta-feira · 18/12"},
+        {nome:"Andrea", dia:"Sábado · 19/12"},
+        {nome:"Felipe", dia:"Sábado · 19/12"},
+        {nome:"Yurina", dia:"Sábado · 19/12"}
       ],
       "Açougue": [], "Frente de Caixa": [], "FFLV": [], "Mercearia": [], "Depósito": [], "Zeladoria": [], "Prevenção": [], "Bazar": [], "Adega": [], "Frios": [], "Online": []
     }
