@@ -785,8 +785,6 @@ input, select {
 @media (min-width:600px) {
  .book-spread {flex-basis:min(100%,620px);}
  .book-page {height:520px;padding:22px 20px;}
-.recipe-doodle{height:82px;display:flex;align-items:center;justify-content:center;margin:1px auto 5px;max-width:130px;opacity:.96;}
-.recipe-doodle svg{width:100%;height:100%;overflow:visible;}
  .book-page h3 {font-size:19px!important;}
  .book-page h4 {font-size:14px!important;}
  .book-page p,.book-page li {font-size:13px!important;}
@@ -2000,26 +1998,6 @@ const contadorLivro = document.getElementById('contadorPaginas');
 const anteriorLivro = document.getElementById('paginaAnterior');
 const proximaLivro = document.getElementById('proximaPagina');
 
-function ilustracaoRabiscoReceita(nome) {
-  const desenhos = {
-    'Bolo de Milho': '<path d="M43 25 Q35 17 39 10 Q46 4 54 11 Q60 17 55 26"/><path d="M40 14 Q30 15 29 24 Q35 28 42 25 M54 14 Q65 15 66 24 Q60 28 54 25"/><path d="M38 27 Q48 31 58 27 L62 57 Q48 66 34 57 Z" fill="#f4d36e"/><path d="M38 34 Q48 39 59 34 M37 43 Q48 48 60 43 M36 52 Q48 57 61 52"/><path d="M29 61 Q48 69 67 61" />',
-    'Bolo de Banana ou Abacaxi Caramelado': '<path d="M22 54 L34 27 Q49 19 64 27 L77 54 Q50 68 22 54Z" fill="#e9b65c"/><path d="M34 28 Q49 35 64 28 M28 48 Q50 57 71 48"/><path d="M35 24 Q27 16 35 11 Q43 9 44 20 M53 23 Q48 12 58 9 Q67 12 62 24"/><path d="M40 38 Q49 34 57 39" />',
-    'Bolo de Limão': '<path d="M22 53 L35 28 Q49 20 64 28 L77 53 Q50 66 22 53Z" fill="#f0d77a"/><path d="M34 28 Q50 34 65 28 M27 48 Q49 57 72 48"/><path d="M59 15 Q73 6 78 18 Q76 31 62 31 Q52 25 59 15Z" fill="#c7d77a"/><path d="M64 17 Q70 19 73 24 M66 12 Q65 5 70 4"/>',
-    'Bolo de Laranja': '<path d="M22 53 L35 28 Q49 20 64 28 L77 53 Q50 66 22 53Z" fill="#e9b36a"/><path d="M34 28 Q50 35 65 28 M27 48 Q49 57 72 48"/><circle cx="68" cy="17" r="12" fill="#f3a34e"/><path d="M68 5 Q67 16 68 29 M57 17 Q68 16 79 17 M72 7 Q79 3 83 8"/>',
-    'Massa de Pizza': '<path d="M18 20 L75 34 L42 72 Z" fill="#e8b35e"/><path d="M18 20 Q44 13 75 34" /><path d="M25 25 Q46 20 66 34" stroke="#b65d3a"/><circle cx="42" cy="34" r="4" fill="#bd6547"/><circle cx="54" cy="43" r="4" fill="#bd6547"/><circle cx="39" cy="51" r="3" fill="#73905b"/><path d="M18 20 Q12 15 17 10 M75 34 Q82 31 84 25"/>',
-    'Toast Mediterrâneo': '<path d="M23 28 Q24 20 34 20 L69 22 Q78 24 76 34 L70 60 Q49 68 25 57Z" fill="#dba65d"/><path d="M29 30 Q48 23 69 31 L65 53 Q48 59 31 51Z" fill="#8baf79"/><circle cx="42" cy="37" r="5" fill="#bd684c"/><circle cx="58" cy="43" r="5" fill="#bd684c"/><path d="M38 48 Q49 39 62 50 M47 28 Q52 17 60 22"/>',
-    'Toast Presunto de Parma': '<path d="M22 30 Q24 20 35 21 L69 23 Q78 25 76 35 L70 60 Q49 67 25 57Z" fill="#dca65e"/><path d="M30 31 Q48 25 69 32 L65 52 Q47 59 30 51Z" fill="#f2d69a"/><path d="M32 37 Q38 28 47 35 Q55 27 62 37 Q67 44 57 49 Q47 55 38 48Z" fill="#c97978"/><path d="M42 31 Q45 24 51 28 M59 52 Q66 48 68 43"/>',
-    'Toast Margherita': '<path d="M22 30 Q24 20 35 21 L69 23 Q78 25 76 35 L70 60 Q49 67 25 57Z" fill="#dca65e"/><path d="M30 31 Q48 25 69 32 L65 52 Q47 59 30 51Z" fill="#d76d50"/><circle cx="42" cy="39" r="6" fill="#fff0d0"/><circle cx="58" cy="45" r="6" fill="#fff0d0"/><path d="M48 29 Q42 18 51 17 Q57 22 52 29 M34 49 Q26 43 31 38"/>',
-    'Panini Pão de Queijo': '<path d="M23 37 Q24 20 43 22 Q61 13 74 31 Q81 46 66 57 L32 57 Q18 51 23 37Z" fill="#e5b45f"/><path d="M27 39 Q48 30 71 38 M29 47 Q49 39 69 47"/><path d="M39 24 Q45 15 53 22 M57 23 Q65 17 69 27"/><circle cx="40" cy="40" r="2" fill="#9a693d"/><circle cx="57" cy="44" r="2" fill="#9a693d"/>',
-    'Omelete': '<path d="M20 45 Q22 22 48 20 Q75 21 78 44 Q72 65 48 64 Q24 62 20 45Z" fill="#f0cf70"/><path d="M28 43 Q40 29 53 39 Q65 46 72 38"/><circle cx="42" cy="39" r="3" fill="#8caa68"/><circle cx="57" cy="49" r="3" fill="#bd7654"/><path d="M35 52 Q49 59 64 51"/>',
-    'Sanduíche de Pão Francês com Ovo': '<path d="M20 43 Q22 22 47 22 Q72 22 78 42 Q75 55 50 58 Q27 59 20 43Z" fill="#dca45b"/><path d="M25 42 Q49 34 73 42 L69 49 Q48 57 27 49Z" fill="#7c9a5e"/><path d="M35 38 Q43 29 54 36 Q62 43 52 48 Q40 51 35 38Z" fill="#fff0c9"/><circle cx="46" cy="39" r="5" fill="#e9b84e"/><path d="M27 31 Q44 18 62 27"/>',
-    'Ovos Mexidos': '<path d="M20 48 Q23 28 48 26 Q73 28 78 48 Q75 63 49 64 Q24 63 20 48Z" fill="#d9e1d3"/><path d="M29 45 Q33 32 43 39 Q49 28 57 39 Q70 36 68 48 Q61 58 51 50 Q41 59 34 51Z" fill="#efc75e"/><path d="M35 36 Q40 32 44 37 M56 45 Q61 40 65 44"/><path d="M14 69 Q49 75 84 68"/>'
-  };
-  const chave = Object.keys(desenhos).find(k => nome.toLocaleLowerCase('pt-BR').includes(k.toLocaleLowerCase('pt-BR')));
-  if (!chave) return '';
-  return '<div class="recipe-doodle" aria-label="Ilustração de '+chave+'"><svg viewBox="0 0 100 82" role="img" aria-hidden="true"><g fill="none" stroke="#79583d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'+desenhos[chave]+'</g><path d="M9 18q-5-6 1-10m80 53q6 3 3 9" fill="none" stroke="#c69b68" stroke-width="1.8" stroke-linecap="round"/><path d="M12 68l3-3 3 3m63-53l3-3 3 3" fill="none" stroke="#c69b68" stroke-width="1.6" stroke-linecap="round"/></svg></div>';
-}
-
 function criarPaginaLivro(receita, indice) {
   const spread = document.createElement('div');
   spread.className = 'book-spread';
@@ -2035,13 +2013,6 @@ function criarPaginaLivro(receita, indice) {
     }
     destino.appendChild(no.cloneNode(true));
   });
-  const tituloReceita = esquerda.querySelector('h3');
-  if (tituloReceita) {
-    const desenho = document.createElement('div');
-    desenho.innerHTML = ilustracaoRabiscoReceita(tituloReceita.textContent.trim());
-    const ilustracao = desenho.firstElementChild;
-    if (ilustracao) esquerda.insertBefore(ilustracao, tituloReceita);
-  }
   if (!direita.childNodes.length) {
     direita.innerHTML = '<p style="text-align:center;margin-top:45%;font-family:Georgia,serif;color:#98734f">Consulte os ingredientes na página ao lado.</p>';
   }
