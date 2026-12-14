@@ -8,7 +8,7 @@
   "theme_color": "#3c1f0e",
   "icons": [
     {
-      "src": "./icon-padaria.svg",
+      "src": "./icon-padaria.svg?v=2",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
