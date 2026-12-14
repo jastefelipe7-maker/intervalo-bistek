@@ -1069,32 +1069,28 @@ input, select {
     <button type="button" class="back" onclick="abrir('inicio')">&larr; Início</button>
     <div class="panel">
       <h2>Calculadora de jornada</h2>
-      <p class="muted">Preencha os horários para calcular o total trabalhado, descontando o intervalo.</p>
+      <p class="muted">Descubra que horas você deve sair para completar <strong>8h24 de trabalho</strong>. Se informar os horários do intervalo, o cálculo considera a duração exata da sua pausa. Se deixar em branco, considera 1h10.</p>
 
       <div class="fields">
         <div>
-          <label for="entrada">Entrada</label>
+          <label for="entrada">Horário de entrada</label>
           <input id="entrada" type="time" value="07:00">
         </div>
         <div>
-          <label for="inicioPausa">Saída para intervalo</label>
-          <input id="inicioPausa" type="time" value="12:00">
+          <label for="inicioPausa">Saída para intervalo <span style="font-weight:500">(opcional)</span></label>
+          <input id="inicioPausa" type="time">
         </div>
         <div>
-          <label for="fimPausa">Retorno do intervalo</label>
-          <input id="fimPausa" type="time" value="13:10">
-        </div>
-        <div>
-          <label for="saidaFinal">Saída</label>
-          <input id="saidaFinal" type="time" value="16:24">
+          <label for="fimPausa">Retorno do intervalo <span style="font-weight:500">(opcional)</span></label>
+          <input id="fimPausa" type="time">
         </div>
       </div>
 
-      <button type="button" class="primary" id="calcularJornada">CALCULAR JORNADA</button>
+      <button type="button" class="primary" id="calcularJornada">CALCULAR HORÁRIO DE SAÍDA</button>
 
       <div class="result" id="resultadoJornada">
-        <small>TEMPO TOTAL TRABALHADO</small>
-        <strong id="totalJornada">8h14</strong>
+        <small>VOCÊ DEVE SAIR ÀS</small>
+        <strong id="totalJornada">16:34</strong>
         <p id="detalheJornada"></p>
       </div>
     </div>
@@ -1384,27 +1380,35 @@ function diff(a, b) {
 }
 
 document.getElementById('calcularJornada').addEventListener('click', () => {
-  const a = parseTime('entrada');
-  const b = parseTime('inicioPausa');
-  const c = parseTime('fimPausa');
-  const d = parseTime('saidaFinal');
-  if ([a, b, c, d].some(x => x === null)) {
-    alert('Preencha todos os horários.');
+  const entrada = parseTime('entrada');
+  const inicio = parseTime('inicioPausa');
+  const fim = parseTime('fimPausa');
+  if (entrada === null) {
+    alert('Informe o horário de entrada.');
     return;
   }
-  const antes = diff(a, b);
-  const pausa = diff(b, c);
-  const depois = diff(c, d);
-  if (antes === null || pausa === null || depois === null || antes === 0 || pausa === 0 || depois === 0) {
-    alert('Confira a sequência dos horários informados.');
+
+  let pausa = 70;
+  if ((inicio === null) !== (fim === null)) {
+    alert('Para calcular com o intervalo exato, informe tanto a saída para o intervalo quanto o horário de retorno. Ou deixe os dois em branco para considerar 1h10.');
     return;
   }
-  const total = antes + depois;
-  document.getElementById('totalJornada').textContent =
-    Math.floor(total / 60) + 'h' + String(total % 60).padStart(2, '0');
+  if (inicio !== null && fim !== null) {
+    pausa = diff(inicio, fim);
+    const antesDaPausa = diff(entrada, inicio);
+    if (pausa === null || pausa === 0 || antesDaPausa === null || antesDaPausa === 0) {
+      alert('Confira os horários de entrada e intervalo.');
+      return;
+    }
+  }
+
+  const jornadaTrabalhada = 8 * 60 + 24;
+  const saida = fmt(entrada + jornadaTrabalhada + pausa);
+  document.getElementById('totalJornada').textContent = saida;
   document.getElementById('detalheJornada').textContent =
-    'Intervalo: ' + Math.floor(pausa / 60) + 'h' + String(pausa % 60).padStart(2, '0') +
-    ' · Permanência total: ' + Math.floor((total + pausa) / 60) + 'h' + String((total + pausa) % 60).padStart(2, '0');
+    'Jornada: 8h24 trabalhadas · Intervalo considerado: ' +
+    Math.floor(pausa / 60) + 'h' + String(pausa % 60).padStart(2, '0') +
+    (inicio === null ? ' (padrão)' : ' · calculado pelos horários informados');
   document.getElementById('resultadoJornada').style.display = 'block';
 });
 </script>
