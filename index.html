@@ -1070,11 +1070,12 @@ input, select {
       </div>
 
       <div id="conteudoEscalaDomingo" style="display:none">
-        <div class="empty">
-          <span class="big">📅</span>
-          <strong>Escalas de domingo</strong><br>
-          A programação dos domingos será adicionada aqui. Ela ficará separada da escala de folga variável.
-        </div>
+        <label for="domingoSelect">Domingo</label>
+        <select id="domingoSelect">
+          <option value="2026-12-20">Domingo · 20/12/2026</option>
+          <option value="2026-12-27">Domingo · 27/12/2026</option>
+        </select>
+        <div id="listaEscalaDomingo"></div>
       </div>
     </div>
   </section>
@@ -1332,6 +1333,112 @@ document.getElementById("semanaSelect").addEventListener("change", () => {
 });
 montarSetores();
 mostrarFolgas();
+document.getElementById('domingoSelect').addEventListener('change', mostrarEscalaDomingo);
+mostrarEscalaDomingo();
+
+const escalasDomingo = {
+  "2026-12-20": {
+    nome: "20/12/2026",
+    setores: [
+      { nome: "Balcão", turnos: [
+        { nome: "Abertura", pessoas: ["Yaima", "Maybel"] },
+        { nome: "Fechamento", pessoas: ["Luana"] }
+      ]},
+      { nome: "Produção", turnos: [
+        { nome: "Abertura", pessoas: ["Jesus"] },
+        { nome: "Fechamento", pessoas: ["Cesar"] }
+      ]},
+      { nome: "Cafeteria", turnos: [
+        { nome: "Abertura", pessoas: ["Yanelis", "Felipe"] },
+        { nome: "Fechamento", pessoas: ["Andrea", "Noerelys"] }
+      ]},
+      { nome: "Cozinha", turnos: [
+        { nome: "", pessoas: ["Glorianys", "Edelaine", "Yurina"] }
+      ]},
+      { nome: "Sushi", turnos: [
+        { nome: "", pessoas: ["Julio"] }
+      ]}
+    ]
+  },
+  "2026-12-27": {
+    nome: "27/12/2026",
+    setores: [
+      { nome: "Balcão", turnos: [
+        { nome: "Abertura", pessoas: ["Libni", "Elidiane"] },
+        { nome: "Fechamento", pessoas: [] }
+      ]},
+      { nome: "Produção", turnos: [
+        { nome: "Abertura", pessoas: ["Yenifer"] },
+        { nome: "Fechamento", pessoas: ["Cesar", "Deodato"] }
+      ]},
+      { nome: "Cafeteria", turnos: [
+        { nome: "Abertura", pessoas: ["Monique", "Neide"] },
+        { nome: "Intermediário", pessoas: ["Felipe"] },
+        { nome: "Fechamento", pessoas: ["Daiane", "Juliana"] }
+      ]},
+      { nome: "Cozinha", turnos: [
+        { nome: "", pessoas: ["Marcia", "Wilfredo"] }
+      ]},
+      { nome: "Sushi", turnos: [
+        { nome: "", pessoas: ["Jerry"] }
+      ]}
+    ]
+  }
+};
+
+function mostrarEscalaDomingo() {
+  const data = document.getElementById("domingoSelect").value;
+  const escala = escalasDomingo[data];
+  const area = document.getElementById("listaEscalaDomingo");
+  area.innerHTML = "";
+  const titulo = document.createElement("h3");
+  titulo.textContent = "Escala de domingo · " + escala.nome;
+  titulo.style.margin = "20px 0 8px";
+  area.appendChild(titulo);
+
+  escala.setores.forEach(setor => {
+    const bloco = document.createElement("div");
+    bloco.style.marginTop = "16px";
+    const nomeSetor = document.createElement("h3");
+    nomeSetor.textContent = setor.nome;
+    nomeSetor.style.margin = "0 0 8px";
+    nomeSetor.style.color = "var(--brown-dark)";
+    bloco.appendChild(nomeSetor);
+
+    setor.turnos.forEach(turno => {
+      const subtitulo = document.createElement("p");
+      subtitulo.textContent = turno.nome || "Equipe";
+      subtitulo.style.margin = "8px 0 5px";
+      subtitulo.style.fontSize = "12px";
+      subtitulo.style.fontWeight = "800";
+      subtitulo.style.color = "var(--brown-mid)";
+      bloco.appendChild(subtitulo);
+
+      if (!turno.pessoas.length) {
+        const vazio = document.createElement("div");
+        vazio.className = "empty";
+        vazio.textContent = "Sem colaborador escalado neste turno.";
+        bloco.appendChild(vazio);
+      } else {
+        turno.pessoas.forEach(pessoa => {
+          const linha = document.createElement("div");
+          linha.className = "person";
+          const nome = document.createElement("strong");
+          nome.textContent = pessoa;
+          linha.appendChild(nome);
+          if (turno.nome) {
+            const turnoTag = document.createElement("span");
+            turnoTag.className = "day";
+            turnoTag.textContent = turno.nome;
+            linha.appendChild(turnoTag);
+          }
+          bloco.appendChild(linha);
+        });
+      }
+    });
+    area.appendChild(bloco);
+  });
+}
 
 function trocarAbaEscala(aba) {
   const variavel = aba === 'variavel';
