@@ -4,11 +4,11 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#101114",
-  "theme_color": "#101114",
+  "background_color": "#f6e6ce",
+  "theme_color": "#3c1f0e",
   "icons": [
     {
-      "src": "./icon.svg",
+      "src": "./icon-padaria.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
