@@ -733,6 +733,7 @@ input, select {
   background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 22px,rgba(113,145,169,.19) 23px,transparent 24px),linear-gradient(255deg,#fff9e9 0%,#fffdf4 78%,#f1e2c8 100%);
 }
 
+.recipe-doodle{height:76px;width:124px;margin:0 auto 7px;display:flex;align-items:center;justify-content:center;opacity:.96;pointer-events:none}.recipe-doodle svg{width:100%;height:100%;overflow:visible}
 .book-page h3 {font-size:15px!important;line-height:1.2;color:#603817;margin:5px 0 8px!important;}
 .book-page h4 {font-size:11px!important;margin:13px 0 7px!important;color:#603817;}
 .book-page p,.book-page li {font-size:10px!important;line-height:1.45!important;}
@@ -1998,6 +1999,20 @@ const contadorLivro = document.getElementById('contadorPaginas');
 const anteriorLivro = document.getElementById('paginaAnterior');
 const proximaLivro = document.getElementById('proximaPagina');
 
+function rabiscoDaReceita(nome) {
+  const n = nome.toLocaleLowerCase('pt-BR');
+  let desenho = '';
+  if (n.includes('milho')) desenho = '<path d="M39 18q-9 7-7 27 2 19 17 25 15-6 17-25 2-20-7-27z" fill="#e9c66b"/><path d="M39 19q-9-8-15-2 3 15 16 20m21-18q9-8 15-2-3 15-16 20"/><path d="M42 27l-2 32m9-35v38m9-35 2 32"/>';
+  else if (n.includes('banana') || n.includes('abacaxi') || n.includes('laranja') || n.includes('limão')) desenho = '<path d="M24 49q12 16 37 4 13-7 13-20-12 12-26 11-16-1-24-12-8 8 0 17z" fill="#e7b45e"/><path d="M28 47q22 10 43-12"/><circle cx="69" cy="19" r="10" fill="#e6c96d"/><path d="M69 8q-1-7 7-7m-7 18q-8-8-13-2"/>';
+  else if (n.includes('pizza')) desenho = '<path d="M20 17l58 14-36 43z" fill="#e9bb70"/><path d="M20 17q28-9 58 14" /><path d="M28 22l39 11" stroke="#bd7650"/><circle cx="45" cy="32" r="4" fill="#b85e48"/><circle cx="54" cy="48" r="4" fill="#b85e48"/><path d="M36 48q5-8 10-3m12-14q5-6 10-1"/>';
+  else if (n.includes('toast')) desenho = '<path d="M25 27q0-10 12-10h29q12 0 12 12v31q-26 15-54 0z" fill="#d9a65f"/><path d="M31 30q20-9 41 0v24q-20 10-41 0z" fill="#92a779"/><circle cx="43" cy="39" r="5" fill="#c87963"/><circle cx="59" cy="47" r="5" fill="#c87963"/><path d="M39 51q10-10 22 0"/>';
+  else if (n.includes('panini') || n.includes('pão de queijo')) desenho = '<path d="M22 43q0-22 25-24 27-2 32 22 1 20-27 23-29 2-30-21z" fill="#e7b85f"/><path d="M28 40q22-12 46 0m-44 9q22-10 43 0"/><path d="M39 23q7-11 15-1m4 3q8-8 12 2"/>';
+  else if (n.includes('omelete') || n.includes('ovo') || n.includes('ovos')) desenho = '<path d="M19 47q4-27 30-28 29 0 33 26-2 23-32 24-28 0-31-22z" fill="#f0d274"/><path d="M30 43q7-13 16-5 9-11 17-1 11-2 10 9-8 12-18 4-12 10-20 1z" fill="#e7b94e"/><circle cx="42" cy="42" r="2" fill="#8b9d66"/><circle cx="61" cy="48" r="2" fill="#8b9d66"/>';
+  else if (n.includes('sanduíche') || n.includes('sanduiche')) desenho = '<path d="M21 43q4-25 29-24 25 0 30 23-4 20-30 21-25-1-29-20z" fill="#dca65f"/><path d="M25 42q24-11 50 0l-4 8q-22 10-42 0z" fill="#809c68"/><path d="M34 38q8-13 18-2 9-7 16 3" stroke="#fff0c9" stroke-width="5"/>';
+  else desenho = '<path d="M22 49q2-22 27-25 26 2 29 25-5 17-29 17-23-1-27-17z" fill="#e7bd77"/><path d="M31 42q17-12 36 0m-33 9q15 9 31 0"/>';
+  return '<div class="recipe-doodle" aria-hidden="true"><svg viewBox="0 0 100 82"><g stroke="#79583d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none">'+desenho+'</g><path d="M12 19l3-4 3 4m66 43 3-4 3 4" fill="none" stroke="#c69b68" stroke-width="1.8" stroke-linecap="round"/></svg></div>';
+}
+
 function criarPaginaLivro(receita, indice) {
   const spread = document.createElement('div');
   spread.className = 'book-spread';
@@ -2013,6 +2028,13 @@ function criarPaginaLivro(receita, indice) {
     }
     destino.appendChild(no.cloneNode(true));
   });
+  const titulo = esquerda.querySelector('h3');
+  if (titulo) {
+    const moldura = document.createElement('div');
+    moldura.innerHTML = rabiscoDaReceita(titulo.textContent.trim());
+    const rabisco = moldura.firstElementChild;
+    if (rabisco) esquerda.insertBefore(rabisco, titulo);
+  }
   if (!direita.childNodes.length) {
     direita.innerHTML = '<p style="text-align:center;margin-top:45%;font-family:Georgia,serif;color:#98734f">Consulte os ingredientes na página ao lado.</p>';
   }
