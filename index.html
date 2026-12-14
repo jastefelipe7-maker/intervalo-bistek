@@ -2124,22 +2124,24 @@ function virarPaginaLivro(direcao) {
     });
   }
 }
-// O gesto horizontal usa a mesma animação 3D das setas, sem rolagem seca do carrossel.
+// Gesto horizontal no celular: captura o toque e chama a mesma virada 3D das setas.
 let inicioGestoLivro = null;
-livro.addEventListener('pointerdown', evento => {
-  if (evento.target.closest('button')) return;
-  inicioGestoLivro = { x:evento.clientX, y:evento.clientY, id:evento.pointerId };
-});
-livro.addEventListener('pointerup', evento => {
-  if (!inicioGestoLivro || inicioGestoLivro.id !== evento.pointerId) return;
-  const dx = evento.clientX - inicioGestoLivro.x;
-  const dy = evento.clientY - inicioGestoLivro.y;
+livro.addEventListener('touchstart', evento => {
+  if (evento.touches.length !== 1) { inicioGestoLivro = null; return; }
+  const toque = evento.touches[0];
+  inicioGestoLivro = { x:toque.clientX, y:toque.clientY };
+}, {passive:true});
+livro.addEventListener('touchend', evento => {
+  if (!inicioGestoLivro || !evento.changedTouches.length) return;
+  const toque = evento.changedTouches[0];
+  const dx = toque.clientX - inicioGestoLivro.x;
+  const dy = toque.clientY - inicioGestoLivro.y;
   inicioGestoLivro = null;
-  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+  if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy) * 1.15) {
     virarPaginaLivro(dx < 0 ? 1 : -1);
   }
-});
-livro.addEventListener('pointercancel', () => { inicioGestoLivro = null; });
+}, {passive:true});
+livro.addEventListener('touchcancel', () => { inicioGestoLivro = null; }, {passive:true});
 anteriorLivro.addEventListener('click',()=>virarPaginaLivro(-1));
 proximaLivro.addEventListener('click',()=>virarPaginaLivro(1));
 let rolagemLivroTimer;
