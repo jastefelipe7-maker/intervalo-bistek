@@ -1019,7 +1019,7 @@ input, select {
       <p class="muted">Descubra seu horário de retorno.</p>
 
       <label for="saida">Horário de saída</label>
-      <input id="saida" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" value="14:00">
+      <input id="saida" type="time" value="14:00">
 
       <p class="muted" style="margin-top:10px;margin-bottom:0">Intervalo padrão da Padaria: <strong>1h36</strong>.</p>
 
@@ -1079,15 +1079,15 @@ input, select {
       <div class="fields">
         <div>
           <label for="entrada">Horário de entrada</label>
-          <input id="entrada" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" value="07:00">
+          <input id="entrada" type="time" value="07:00">
         </div>
         <div>
           <label for="inicioPausa">Saída para intervalo <span style="font-weight:500">(opcional)</span></label>
-          <input id="inicioPausa" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off">
+          <input id="inicioPausa" type="time">
         </div>
         <div>
           <label for="fimPausa">Retorno do intervalo <span style="font-weight:500">(opcional)</span></label>
-          <input id="fimPausa" type="text" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off">
+          <input id="fimPausa" type="time">
         </div>
       </div>
 
@@ -1492,23 +1492,11 @@ function abrir(id) {
 const minutos = 96;
 
 function parseTime(id) {
-  const v = document.getElementById(id).value.trim();
+  const v = document.getElementById(id).value;
   if (!v) return null;
-  if (!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(v)) return NaN;
   const [h, m] = v.split(':').map(Number);
   return h * 60 + m;
 }
-
-// Campos de horário digitáveis, sem abrir o seletor/relógio do celular.
-['saida', 'entrada', 'inicioPausa', 'fimPausa'].forEach(id => {
-  const campo = document.getElementById(id);
-  campo.addEventListener('input', () => {
-    const digitos = campo.value.replace(/\\D/g, '').slice(0, 4);
-    campo.value = digitos.length > 2
-      ? digitos.slice(0, 2) + ':' + digitos.slice(2)
-      : digitos;
-  });
-});
 
 function fmt(n) {
   n = ((n % 1440) + 1440) % 1440;
