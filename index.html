@@ -734,8 +734,8 @@ input, select {
 }
 
 .book-page h3 {font-size:15px!important;line-height:1.2;color:#603817;margin:5px 0 8px!important;}
-.book-page .recipe-illustration {height:145px!important;min-height:145px!important;max-height:145px!important;width:100%!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:visible!important;margin:0 auto 12px!important;}
-.book-page .recipe-illustration img {display:block!important;width:auto!important;height:auto!important;max-width:125px!important;max-height:145px!important;object-fit:contain!important;object-position:center!important;flex:0 0 auto!important;}
+.book-page .recipe-illustration {height:82px!important;min-height:82px!important;max-height:82px!important;width:100%!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:visible!important;margin:0 auto 8px!important;}
+.book-page .recipe-illustration img {display:block!important;width:auto!important;height:auto!important;max-width:72px!important;max-height:78px!important;object-fit:contain!important;object-position:center!important;flex:0 0 auto!important;}
 .book-page h4 {font-size:11px!important;margin:13px 0 7px!important;color:#603817;}
 .book-page p,.book-page li {font-size:10px!important;line-height:1.45!important;}
 .book-page li {margin-bottom:5px!important;}
@@ -2033,20 +2033,20 @@ function criarPaginaLivro(receita, indice) {
   esquerda.querySelectorAll('.recipe-illustration').forEach(figura => {
     figura.style.setProperty('display', 'flex', 'important');
     figura.style.setProperty('width', '100%', 'important');
-    figura.style.setProperty('height', '142px', 'important');
-    figura.style.setProperty('min-height', '142px', 'important');
-    figura.style.setProperty('max-height', '142px', 'important');
+    figura.style.setProperty('height', '82px', 'important');
+    figura.style.setProperty('min-height', '82px', 'important');
+    figura.style.setProperty('max-height', '82px', 'important');
     figura.style.setProperty('align-items', 'center', 'important');
     figura.style.setProperty('justify-content', 'center', 'important');
     figura.style.setProperty('overflow', 'visible', 'important');
-    figura.style.setProperty('margin', '0 auto 12px', 'important');
+    figura.style.setProperty('margin', '0 auto 8px', 'important');
     const imagem = figura.querySelector('img');
     if (imagem) {
       imagem.style.setProperty('display', 'block', 'important');
       imagem.style.setProperty('width', 'auto', 'important');
       imagem.style.setProperty('height', 'auto', 'important');
-      imagem.style.setProperty('max-width', '118px', 'important');
-      imagem.style.setProperty('max-height', '142px', 'important');
+      imagem.style.setProperty('max-width', '72px', 'important');
+      imagem.style.setProperty('max-height', '78px', 'important');
       imagem.style.setProperty('object-fit', 'contain', 'important');
       imagem.style.setProperty('object-position', 'center', 'important');
       imagem.style.setProperty('flex', '0 0 auto', 'important');
