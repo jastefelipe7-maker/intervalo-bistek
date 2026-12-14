@@ -1069,7 +1069,7 @@ input, select {
     <button type="button" class="back" onclick="abrir('inicio')">&larr; Início</button>
     <div class="panel">
       <h2>Calculadora de jornada</h2>
-      <p class="muted">Descubra que horas você deve sair para completar <strong>8h24 de trabalho</strong>. Se informar os horários do intervalo, o cálculo considera a duração exata da sua pausa. Se deixar em branco, considera 1h10.</p>
+      <p class="muted">Descubra que horas você deve sair para completar <strong>8h24 de trabalho</strong>. Se informar os horários do intervalo, o cálculo considera a duração exata da sua pausa. Se informar apenas a entrada, considera automaticamente 1h36 de intervalo. Se preencher os horários de saída e retorno do intervalo, usa a duração exata da pausa.</p>
 
       <div class="fields">
         <div>
@@ -1388,9 +1388,9 @@ document.getElementById('calcularJornada').addEventListener('click', () => {
     return;
   }
 
-  let pausa = 70;
+  let pausa = 96;
   if ((inicio === null) !== (fim === null)) {
-    alert('Para calcular com o intervalo exato, informe tanto a saída para o intervalo quanto o horário de retorno. Ou deixe os dois em branco para considerar 1h10.');
+    alert('Para calcular com o intervalo exato, informe tanto a saída para o intervalo quanto o horário de retorno. Ou deixe os dois em branco para considerar 1h36.');
     return;
   }
   if (inicio !== null && fim !== null) {
