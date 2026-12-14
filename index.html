@@ -699,6 +699,30 @@ input, select {
   .mini-chip { font-size: 9px; }
   .choices { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* Carrossel horizontal de receitas */
+.receitas-carousel {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 2px 14px;
+  margin: 14px -2px 0;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #b88755 transparent;
+}
+.receitas-carousel > article {
+  flex: 0 0 min(88%, 420px);
+  min-width: 0;
+  margin-top: 0 !important;
+  scroll-snap-align: start;
+}
+@media (min-width: 700px) {
+  .receitas-carousel > article { flex-basis: min(46%, 440px); }
+}
 </style>
 </head>
 <body>
@@ -1116,6 +1140,7 @@ input, select {
         <button type="button" class="pill">Bolos</button>
       </div>
 
+      <div class="receitas-carousel" aria-label="Receitas: deslize para o lado para ver as próximas">
       <article class="panel" style="margin-top:14px;background:linear-gradient(180deg,#fffaf0 0%,#f7e7cc 100%);border-color:#d8b78e;">
         <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">
           <div>
@@ -1254,6 +1279,7 @@ input, select {
           <li>Prepare a calda e despeje sobre o bolo ainda quente.</li>
         </ol>
       </article>
+      </div>
     </div>
   </section>
 
