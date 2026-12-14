@@ -1076,6 +1076,7 @@ input, select {
 
       <div class="pills" aria-label="Tipo de escala">
         <button type="button" class="pill active" id="abaFolgaVariavel" onclick="trocarAbaEscala('variavel')">Folga variável</button>
+        <button type="button" class="pill" id="abaFolgaFixa" onclick="trocarAbaEscala('fixa')">Folgas fixas</button>
         <button type="button" class="pill" id="abaEscalaDomingo" onclick="trocarAbaEscala('domingo')">Escala de domingo</button>
       </div>
 
@@ -1089,6 +1090,12 @@ input, select {
         <label>Setor</label>
         <div class="sector-list" id="setores"></div>
         <div id="listaFolgas"></div>
+      </div>
+
+      <div id="conteudoFolgasFixas" style="display:none">
+        <h3 style="margin:20px 0 8px">Folgas fixas da equipe</h3>
+        <p class="muted">Dia de folga semanal de cada colaborador.</p>
+        <div id="listaFolgasFixas"></div>
       </div>
 
       <div id="conteudoEscalaDomingo" style="display:none">
@@ -1816,12 +1823,57 @@ function mostrarEscalaDomingo() {
 document.getElementById('domingoSelect').addEventListener('change', mostrarEscalaDomingo);
 mostrarEscalaDomingo();
 
+const folgasFixas = [
+  { nome: "Andrea", dia: "Quinta-feira" },
+  { nome: "Cesar", dia: "Segunda-feira" },
+  { nome: "Daiane", dia: "Quarta-feira" },
+  { nome: "Deodato", dia: "Terça-feira" },
+  { nome: "Edelaine", dia: "Terça-feira" },
+  { nome: "Elidiane", dia: "Quinta-feira" },
+  { nome: "Felipe", dia: "Terça-feira" },
+  { nome: "Glorianys", dia: "Quinta-feira" },
+  { nome: "Jerry", dia: "Terça-feira" },
+  { nome: "Jesus", dia: "Sexta-feira" },
+  { nome: "Julio", dia: "Quarta-feira" },
+  { nome: "Libni", dia: "Quarta-feira" },
+  { nome: "Luana", dia: "Sexta-feira" },
+  { nome: "Marcia", dia: "Quarta-feira" },
+  { nome: "Maybel", dia: "Segunda-feira" },
+  { nome: "Monique", dia: "Quarta-feira" },
+  { nome: "Noerelys", dia: "Terça-feira" },
+  { nome: "Wilfredo", dia: "Segunda-feira" },
+  { nome: "Yaima", dia: "Quarta-feira" },
+  { nome: "Yanelis", dia: "Quinta-feira" },
+  { nome: "Yenifer", dia: "Segunda-feira" },
+  { nome: "Yurina", dia: "Sexta-feira" }
+];
+
+function mostrarFolgasFixas() {
+  const area = document.getElementById('listaFolgasFixas');
+  area.innerHTML = '';
+  folgasFixas.forEach(pessoa => {
+    const linha = document.createElement('div');
+    linha.className = 'person';
+    const nome = document.createElement('strong');
+    nome.textContent = pessoa.nome;
+    const dia = document.createElement('span');
+    dia.className = 'day';
+    dia.textContent = pessoa.dia;
+    linha.append(nome, dia);
+    area.appendChild(linha);
+  });
+}
+mostrarFolgasFixas();
+
 function trocarAbaEscala(aba) {
   const variavel = aba === 'variavel';
+  const fixa = aba === 'fixa';
   document.getElementById('conteudoFolgaVariavel').style.display = variavel ? 'block' : 'none';
-  document.getElementById('conteudoEscalaDomingo').style.display = variavel ? 'none' : 'block';
+  document.getElementById('conteudoFolgasFixas').style.display = fixa ? 'block' : 'none';
+  document.getElementById('conteudoEscalaDomingo').style.display = (!variavel && !fixa) ? 'block' : 'none';
   document.getElementById('abaFolgaVariavel').classList.toggle('active', variavel);
-  document.getElementById('abaEscalaDomingo').classList.toggle('active', !variavel);
+  document.getElementById('abaFolgaFixa').classList.toggle('active', fixa);
+  document.getElementById('abaEscalaDomingo').classList.toggle('active', !variavel && !fixa);
 }
 
 function abrir(id) {
