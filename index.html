@@ -700,37 +700,54 @@ input, select {
   .choices { grid-template-columns: repeat(3, 1fr); }
 }
 
-/* Carrossel de receitas: deslize lateral como na galeria do celular */
-.receitas-carousel {
-  display: flex;
-  flex-flow: row nowrap;
-  gap: 14px;
-  margin: 14px -5px 0;
-  padding: 0 5px 12px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 5px;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-  touch-action: pan-x pan-y;
+/* Livro de receitas: páginas duplas com navegação por toque e botões */
+.book-spreads {
+  display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory;
+  scroll-behavior:smooth; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+  margin:16px -5px 0; padding:0 5px 12px; touch-action:pan-x pan-y;
 }
-.receitas-carousel::-webkit-scrollbar { display: none; }
-.receitas-carousel > article {
-  flex: 0 0 88%;
-  min-width: 0;
-  width: 88%;
-  max-width: 420px;
-  margin: 0 !important;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
+.book-spreads::-webkit-scrollbar { display:none; }
+.book-spread {
+  flex:0 0 100%; min-width:0; display:grid; grid-template-columns:1fr 1fr;
+  scroll-snap-align:start; scroll-snap-stop:always; border-radius:9px;
+  background:#b99568; padding:7px; gap:2px;
+  box-shadow:0 8px 18px rgba(67,34,15,.2);
+  perspective:1200px;
 }
-@media (min-width: 760px) {
-  .receitas-carousel > article { flex-basis: 360px; width: 360px; }
+.book-page {
+  position:relative; min-width:0; height:440px; overflow-y:auto;
+  padding:13px 10px 18px; color:#493321;
+  background:linear-gradient(105deg,#fff9e9 0%,#fffdf4 78%,#f1e2c8 100%);
+  box-shadow:inset 0 0 13px rgba(117,78,38,.09);
+  scrollbar-width:thin; scrollbar-color:#c9a776 transparent;
 }
-.pills .pill { cursor: pointer; transition: background .18s, color .18s, border-color .18s; }
-.pills .pill:focus-visible { outline: 3px solid #c68b45; outline-offset: 2px; }
+.book-page:first-child { border-radius:5px 0 0 5px; }
+.book-page:last-child { border-radius:0 5px 5px 0; background:linear-gradient(255deg,#fff9e9 0%,#fffdf4 78%,#f1e2c8 100%); }
+.book-page h3 {font-size:15px!important;line-height:1.2;color:#603817;margin:5px 0 8px!important;}
+.book-page h4 {font-size:11px!important;margin:13px 0 7px!important;color:#603817;}
+.book-page p,.book-page li {font-size:10px!important;line-height:1.45!important;}
+.book-page li {margin-bottom:5px!important;}
+.book-page [style*="display:grid"] {grid-template-columns:1fr!important;gap:5px!important;margin:9px 0!important;}
+.book-page [style*="background:#fff8ed"] {padding:6px!important;border:1px solid #f0e2c9;}
+.book-page [style*="font-size:12px"] {font-size:9px!important;}
+.book-page .muted {font-size:9px!important;margin:0!important;color:#98734f!important;}
+.book-page::after {content:"";position:sticky;display:block;bottom:-18px;height:12px;background:linear-gradient(transparent,rgba(117,78,38,.06));pointer-events:none;}
+.book-page-number {position:sticky;bottom:-12px;text-align:center;color:#a18661;font:10px Georgia,serif;padding-top:8px;background:linear-gradient(transparent,#fff9e9 45%);}
+.book-nav {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:7px 0 0;}
+.book-nav button {border:0;border-radius:50%;width:42px;height:42px;background:linear-gradient(145deg,#754c32,#43220f);color:#fff3d8;font-size:22px;box-shadow:0 3px 8px #754c3238;}
+.book-nav button:disabled {opacity:.35;}
+.book-counter {font-size:11px;font-weight:800;color:#754c32;}
+.book-caption {font:italic 12px Georgia,serif;color:#98734f;text-align:center;margin:7px 0 0;}
+.book-empty {padding:22px;text-align:center;color:#79583d;font-size:12px;}
+.pills .pill { cursor:pointer; transition:background .18s,color .18s,border-color .18s; }
+.pills .pill:focus-visible { outline:3px solid #c68b45; outline-offset:2px; }
+@media (min-width:600px) {
+ .book-spread {flex-basis:min(100%,620px);}
+ .book-page {height:520px;padding:22px 20px;}
+ .book-page h3 {font-size:19px!important;}
+ .book-page h4 {font-size:14px!important;}
+ .book-page p,.book-page li {font-size:13px!important;}
+}
 
 </style>
 </head>
@@ -1158,7 +1175,7 @@ input, select {
         <button type="button" class="pill" data-categoria="cafeteria" aria-pressed="false">Cafeteria</button>
       </div>
 
-      <div class="receitas-carousel" id="listaReceitas" aria-label="Lista de receitas">
+      <div class="book-spreads" id="listaReceitas" aria-label="Livro de receitas">
       <article class="panel" style="margin-top:14px;background:linear-gradient(180deg,#fffaf0 0%,#f7e7cc 100%);border-color:#d8b78e;">
         <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">
           <div>
@@ -1469,7 +1486,13 @@ input, select {
         </ol>
       </article>
       </div>
-    </div>
+
+      <div class="book-nav" aria-label="Navegação do livro">
+        <button type="button" id="paginaAnterior" aria-label="Página anterior">‹</button>
+        <span class="book-counter" id="contadorPaginas">1 / 12</span>
+        <button type="button" id="proximaPagina" aria-label="Próxima página">›</button>
+      </div>
+      <p class="book-caption">Deslize para o lado ou use as setas para virar as páginas</p>    </div>
   </section>
 
   <!-- ==================== TELA 5: MURAL DE COMUNICADOS ==================== -->
@@ -1926,34 +1949,103 @@ document.getElementById('copiar').addEventListener('click', async () => {
 });
 
 
+const receitasOriginais = [...document.querySelectorAll('#listaReceitas > article')];
+let receitasVisiveis = receitasOriginais.slice();
+let paginaLivroAtual = 0;
+const livro = document.getElementById('listaReceitas');
+const contadorLivro = document.getElementById('contadorPaginas');
+const anteriorLivro = document.getElementById('paginaAnterior');
+const proximaLivro = document.getElementById('proximaPagina');
+
+function criarPaginaLivro(receita, indice) {
+  const spread = document.createElement('div');
+  spread.className = 'book-spread';
+  const esquerda = document.createElement('div');
+  const direita = document.createElement('div');
+  esquerda.className = 'book-page';
+  direita.className = 'book-page';
+  let destino = esquerda;
+  [...receita.childNodes].forEach(no => {
+    if (no.nodeType === 1 && no.tagName === 'H4' &&
+        no.textContent.trim().toLocaleLowerCase('pt-BR').startsWith('modo de preparo')) {
+      destino = direita;
+    }
+    destino.appendChild(no.cloneNode(true));
+  });
+  if (!direita.childNodes.length) {
+    direita.innerHTML = '<p style="text-align:center;margin-top:45%;font-family:Georgia,serif;color:#98734f">Consulte os ingredientes na página ao lado.</p>';
+  }
+  const rodapeEsq = document.createElement('div');
+  rodapeEsq.className = 'book-page-number';
+  rodapeEsq.textContent = String(indice * 2 + 1);
+  const rodapeDir = document.createElement('div');
+  rodapeDir.className = 'book-page-number';
+  rodapeDir.textContent = String(indice * 2 + 2);
+  esquerda.appendChild(rodapeEsq);
+  direita.appendChild(rodapeDir);
+  spread.append(esquerda, direita);
+  return spread;
+}
+
+function atualizarNavegacaoLivro() {
+  const total = receitasVisiveis.length;
+  paginaLivroAtual = Math.max(0, Math.min(paginaLivroAtual, total - 1));
+  contadorLivro.textContent = total ? (paginaLivroAtual + 1) + ' / ' + total : '0 / 0';
+  anteriorLivro.disabled = paginaLivroAtual <= 0;
+  proximaLivro.disabled = paginaLivroAtual >= total - 1;
+}
+function irParaPaginaLivro(indice) {
+  if (!receitasVisiveis.length) return;
+  paginaLivroAtual = Math.max(0, Math.min(indice, receitasVisiveis.length - 1));
+  const pagina = livro.querySelectorAll('.book-spread')[paginaLivroAtual];
+  if (pagina) livro.scrollTo({left:pagina.offsetLeft - livro.offsetLeft,behavior:'smooth'});
+  atualizarNavegacaoLivro();
+}
+function renderizarLivro() {
+  livro.innerHTML = '';
+  if (!receitasVisiveis.length) {
+    livro.innerHTML = '<div class="book-empty">Ainda não há receitas cadastradas nesta categoria.</div>';
+    atualizarNavegacaoLivro();
+    return;
+  }
+  receitasVisiveis.forEach((receita,i) => livro.appendChild(criarPaginaLivro(receita,i)));
+  paginaLivroAtual = 0;
+  atualizarNavegacaoLivro();
+}
 document.querySelectorAll('#receitas .pills .pill').forEach(botao => {
   botao.addEventListener('click', () => {
     const categoria = botao.dataset.categoria;
     document.querySelectorAll('#receitas .pills .pill').forEach(p => {
       const ativo = p === botao;
-      p.classList.toggle('active', ativo);
-      p.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+      p.classList.toggle('active',ativo);
+      p.setAttribute('aria-pressed',ativo?'true':'false');
     });
-    const cards = [...document.querySelectorAll('#listaReceitas > article')];
-    let visiveis = 0;
-    cards.forEach(card => {
-      const etiqueta = (card.querySelector('span.muted')?.textContent || '').trim().toLocaleLowerCase('pt-BR');
-      const mostrar = categoria === 'todas' || etiqueta === categoria;
-      card.hidden = !mostrar;
-      if (mostrar) visiveis++;
+    receitasVisiveis = receitasOriginais.filter(receita => {
+      const etiqueta = (receita.querySelector('span.muted')?.textContent || '').trim().toLocaleLowerCase('pt-BR');
+      return categoria === 'todas' || etiqueta === categoria;
     });
-    let aviso = document.getElementById('semReceitasCategoria');
-    if (!aviso) {
-      aviso = document.createElement('p');
-      aviso.id = 'semReceitasCategoria';
-      aviso.className = 'muted';
-      aviso.style.cssText = 'text-align:center;padding:20px 12px;background:#fff8ed;border-radius:12px;';
-      document.getElementById('listaReceitas').appendChild(aviso);
-    }
-    aviso.hidden = visiveis > 0;
-    aviso.textContent = 'Ainda não há receitas cadastradas nesta categoria.';
+    renderizarLivro();
+    livro.scrollTo({left:0,behavior:'smooth'});
   });
 });
+anteriorLivro.addEventListener('click',()=>irParaPaginaLivro(paginaLivroAtual-1));
+proximaLivro.addEventListener('click',()=>irParaPaginaLivro(paginaLivroAtual+1));
+let rolagemLivroTimer;
+livro.addEventListener('scroll',()=>{
+  clearTimeout(rolagemLivroTimer);
+  rolagemLivroTimer=setTimeout(()=>{
+    const spreads=[...livro.querySelectorAll('.book-spread')];
+    if(!spreads.length)return;
+    let maisProximo=0,distancia=Infinity;
+    spreads.forEach((p,i)=>{
+      const d=Math.abs(p.offsetLeft-livro.offsetLeft-livro.scrollLeft);
+      if(d<distancia){distancia=d;maisProximo=i;}
+    });
+    paginaLivroAtual=maisProximo;
+    atualizarNavegacaoLivro();
+  },90);
+});
+renderizarLivro();
 
 function diff(a, b) {
   if (a === null || b === null) return null;
