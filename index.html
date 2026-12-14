@@ -1333,9 +1333,6 @@ document.getElementById("semanaSelect").addEventListener("change", () => {
 });
 montarSetores();
 mostrarFolgas();
-document.getElementById('domingoSelect').addEventListener('change', mostrarEscalaDomingo);
-mostrarEscalaDomingo();
-
 const escalasDomingo = {
   "2026-12-20": {
     nome: "20/12/2026",
@@ -1439,6 +1436,9 @@ function mostrarEscalaDomingo() {
     area.appendChild(bloco);
   });
 }
+
+document.getElementById('domingoSelect').addEventListener('change', mostrarEscalaDomingo);
+mostrarEscalaDomingo();
 
 function trocarAbaEscala(aba) {
   const variavel = aba === 'variavel';
