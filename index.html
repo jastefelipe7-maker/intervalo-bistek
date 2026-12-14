@@ -52,6 +52,11 @@ input,select{width:100%;background:#171a20;border:1px solid #4b5260;border-radiu
 .secondary{border:1px solid #737987;background:#303642;color:#fff;border-radius:10px;padding:11px 15px;font-weight:700}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .empty{padding:24px 16px;text-align:center;color:var(--muted);border:1px dashed #4b5260;border-radius:15px;font-size:13px;line-height:1.55}
+.sector-list{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}
+.sector-button{padding:12px 8px;background:#20242d;color:white;border:1px solid #505764;border-radius:11px;font-weight:700}
+.sector-button.selected{background:var(--gold);border-color:var(--gold);color:#17191e}
+.person{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 12px;margin-top:9px;background:#171a20;border:1px solid #393e49;border-radius:11px}
+.day{color:var(--gold);font-size:12px;font-weight:800;text-align:right}
 .empty .big{font-size:30px;display:block;margin-bottom:8px}
 .pills{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.pill{border:1px solid #505764;background:#20242d;color:#eee;border-radius:999px;padding:9px 13px;font-size:12px}.pill.active{background:var(--gold);border-color:var(--gold);color:#17191e;font-weight:800}
 .bottom-nav{position:fixed;z-index:10;bottom:0;left:0;right:0;padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:#1b1e25ed;backdrop-filter:blur(16px);border-top:1px solid #393e49;display:grid;grid-template-columns:repeat(5,1fr)}
@@ -93,9 +98,9 @@ footer{text-align:center;color:#777e89;font-size:10px;padding:14px 0 20px}
 </section>
 
 <section class="screen" id="escala"><button class="back" onclick="abrir('inicio')">← Início</button><div class="panel">
- <h2>Escala semanal 5x2</h2><p class="muted">Consulte os dias de folga da equipe da Padaria.</p>
- <label for="semana">Semana</label><input id="semana" type="week">
- <div class="empty" style="margin-top:16px"><span class="big">🗓️</span><strong>Escala aguardando cadastro</strong><br>Assim que a escala oficial da semana for cadastrada, ela aparecerá aqui para toda a equipe.</div>
+ <h2>Escala semanal 5x2</h2><p class="muted">Folgas variáveis da equipe, organizadas por semana e setor.</p>
+ <label for="semanaSelect">Semana</label><select id="semanaSelect"><option value="2026-12-07">07/12 a 13/12/2026</option><option value="2026-12-14">14/12 a 20/12/2026</option></select>
+ <label>Setor</label><div class="sector-list" id="setores"></div><div id="listaFolgas"></div>
  </div></section>
 
 <section class="screen" id="jornada"><button class="back" onclick="abrir('inicio')">← Início</button><div class="panel">
@@ -130,6 +135,45 @@ footer{text-align:center;color:#777e89;font-size:10px;padding:14px 0 20px}
  <button class="nav" data-screen="codigos" onclick="abrir('codigos')"><span>⌕</span>Mais</button>
 </nav>
 <script>
+
+// Escala 5x2 — dados restaurados da versão anterior
+const escalas = {
+ "2026-12-07": {nome:"07/12 a 13/12/2026", setores:{
+  "Padaria":[
+   {nome:"Yenifer",dia:"Terça-feira · 08/12"},{nome:"Neide",dia:"Terça-feira · 08/12"},
+   {nome:"Deodato",dia:"Quarta-feira · 09/12"},{nome:"Libni",dia:"Quinta-feira · 10/12"},
+   {nome:"Jerry",dia:"Quinta-feira · 10/12"},{nome:"Wilfredo",dia:"Sexta-feira · 11/12"},
+   {nome:"Elidiane",dia:"Sexta-feira · 11/12"},{nome:"Monique",dia:"Sábado · 12/12"},
+   {nome:"Marcia",dia:"Sábado · 12/12"},{nome:"Daiane",dia:"Sábado · 12/12"}
+  ]
+ }},
+ "2026-12-14": {nome:"14/12 a 20/12/2026", setores:{
+  "Padaria":[
+   {nome:"Gloria",dia:"Segunda-feira · 14/12"},{nome:"Julio",dia:"Segunda-feira · 14/12"},
+   {nome:"Yaima",dia:"Terça-feira · 15/12"},{nome:"Luana",dia:"Quarta-feira · 16/12"},
+   {nome:"Jesus",dia:"Quinta-feira · 17/12"},{nome:"Cesar",dia:"Quinta-feira · 17/12"},
+   {nome:"Yanelis",dia:"Sexta-feira · 18/12"},{nome:"Edelaine",dia:"Sexta-feira · 18/12"},
+   {nome:"Andrea",dia:"Sábado · 19/12"},{nome:"Felipe",dia:"Sábado · 19/12"},
+   {nome:"Yurina",dia:"Sábado · 19/12"}
+  ]
+ }}
+};
+let setorAtual="Padaria";
+function montarSetores(){
+ const setores=Object.keys(escalas[document.getElementById("semanaSelect").value].setores);
+ const area=document.getElementById("setores");area.innerHTML="";
+ setores.forEach(setor=>{const b=document.createElement("button");b.className="sector-button"+(setor===setorAtual?" selected":"");b.textContent=setor;b.onclick=()=>{setorAtual=setor;montarSetores();mostrarFolgas();};area.appendChild(b);});
+}
+function mostrarFolgas(){
+ const semana=escalas[document.getElementById("semanaSelect").value];
+ const pessoas=semana.setores[setorAtual]||[];const area=document.getElementById("listaFolgas");area.innerHTML="";
+ const titulo=document.createElement("h3");titulo.textContent=setorAtual+" · "+semana.nome;titulo.style.margin="20px 0 8px";area.appendChild(titulo);
+ if(!pessoas.length){const vazio=document.createElement("div");vazio.className="empty";vazio.textContent="A escala deste setor ainda não foi cadastrada para esta semana.";area.appendChild(vazio);return;}
+ pessoas.forEach(p=>{const linha=document.createElement("div");linha.className="person";const nome=document.createElement("strong");nome.textContent=p.nome;const dia=document.createElement("span");dia.className="day";dia.textContent=p.dia;linha.append(nome,dia);area.appendChild(linha);});
+}
+document.getElementById("semanaSelect").addEventListener("change",()=>{setorAtual="Padaria";montarSetores();mostrarFolgas();});
+montarSetores();mostrarFolgas();
+
 function abrir(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));window.scrollTo({top:0,behavior:'smooth'});}
 let minutos=70;
 document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{minutos=Number(b.dataset.min);document.querySelectorAll('.choice').forEach(x=>x.classList.toggle('selected',x===b));document.getElementById('resultado').style.display='none';}));
