@@ -846,11 +846,7 @@ input, select {
           </div>
         </div>
         <div class="card-chips" onclick="event.stopPropagation()">
-          <button type="button" class="mini-chip" onclick="atalhoIntervalo(70)">1h10</button>
-          <button type="button" class="mini-chip" onclick="atalhoIntervalo(90)">1h30</button>
-          <button type="button" class="mini-chip" onclick="atalhoIntervalo(96)">1h36</button>
-          <button type="button" class="mini-chip" onclick="atalhoIntervalo(110)">1h50</button>
-          <button type="button" class="mini-chip" onclick="atalhoIntervalo(120)">2h</button>
+          <span class="mini-chip">Intervalo fixo · 1h36</span>
         </div>
       </div>
 
@@ -1025,14 +1021,7 @@ input, select {
       <label for="saida">Horário de saída</label>
       <input id="saida" type="time" value="14:00">
 
-      <label>Duração do intervalo</label>
-      <div class="choices" id="duracoesBox">
-        <button type="button" class="choice selected" data-min="70">1h10</button>
-        <button type="button" class="choice" data-min="90">1h30</button>
-        <button type="button" class="choice" data-min="96">1h36</button>
-        <button type="button" class="choice" data-min="110">1h50</button>
-        <button type="button" class="choice" data-min="120">2h</button>
-      </div>
+      <p class="muted" style="margin-top:10px;margin-bottom:0">Intervalo padrão da Padaria: <strong>1h36</strong>.</p>
 
       <button type="button" class="primary" id="calcular">CALCULAR RETORNO</button>
 
@@ -1500,19 +1489,7 @@ function abrir(id) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-let minutos = 70;
-
-function selecionarDuracao(min) {
-  minutos = min;
-  document.querySelectorAll('.choice').forEach(x => {
-    x.classList.toggle('selected', Number(x.dataset.min) === min);
-  });
-  document.getElementById('resultado').style.display = 'none';
-}
-
-document.querySelectorAll('.choice').forEach(b => {
-  b.addEventListener('click', () => selecionarDuracao(Number(b.dataset.min)));
-});
+const minutos = 96;
 
 function parseTime(id) {
   const v = document.getElementById(id).value;
@@ -1535,17 +1512,12 @@ function calcularIntervalo() {
   const retorno = fmt(t + minutos);
   document.getElementById('retorno').textContent = retorno;
   document.getElementById('detalhe').textContent =
-    'Saída ' + fmt(t) + ' · Intervalo ' + Math.floor(minutos / 60) + 'h' + String(minutos % 60).padStart(2, '0');
+    'Saída ' + fmt(t) + ' · Intervalo fixo de 1h36';
   document.getElementById('resultado').style.display = 'block';
 }
 
-function atalhoIntervalo(min) {
-  const agora = new Date();
-  document.getElementById('saida').value =
-    String(agora.getHours()).padStart(2, '0') + ':' + String(agora.getMinutes()).padStart(2, '0');
-  selecionarDuracao(min);
+function atalhoIntervalo() {
   abrir('intervalo');
-  calcularIntervalo();
 }
 
 document.getElementById('calcular').addEventListener('click', calcularIntervalo);
