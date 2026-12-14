@@ -700,20 +700,34 @@ input, select {
   .choices { grid-template-columns: repeat(3, 1fr); }
 }
 
-/* Carrossel horizontal de receitas */
+/* Carrossel de receitas: deslize lateral como na galeria do celular */
 .receitas-carousel {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
+  flex-flow: row nowrap;
   gap: 14px;
-  margin-top: 14px;
+  margin: 14px -5px 0;
+  padding: 0 5px 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 5px;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
 }
+.receitas-carousel::-webkit-scrollbar { display: none; }
 .receitas-carousel > article {
+  flex: 0 0 88%;
   min-width: 0;
-  width: 100%;
-  margin-top: 0 !important;
+  width: 88%;
+  max-width: 420px;
+  margin: 0 !important;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 @media (min-width: 760px) {
-  .receitas-carousel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .receitas-carousel > article { flex-basis: 360px; width: 360px; }
 }
 .pills .pill { cursor: pointer; transition: background .18s, color .18s, border-color .18s; }
 .pills .pill:focus-visible { outline: 3px solid #c68b45; outline-offset: 2px; }
