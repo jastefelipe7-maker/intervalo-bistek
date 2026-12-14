@@ -702,9 +702,9 @@ input, select {
 
 /* Livro de receitas: páginas duplas com navegação por toque e botões */
 .book-spreads {
-  display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory;
-  scroll-behavior:smooth; scrollbar-width:none; -webkit-overflow-scrolling:touch;
-  margin:16px -5px 0; padding:0 5px 12px; touch-action:pan-x pan-y;
+  display:flex; gap:18px; overflow-x:hidden; scroll-snap-type:none;
+  scroll-behavior:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+  margin:16px -5px 0; padding:0 5px 12px; touch-action:pan-y;
 }
 .book-spreads::-webkit-scrollbar { display:none; }
 .book-spread {
@@ -723,6 +723,16 @@ input, select {
 }
 .book-page:first-child { border-radius:5px 0 0 5px; }
 .book-page:last-child { border-radius:0 5px 5px 0; background:linear-gradient(255deg,#fff9e9 0%,#fffdf4 78%,#f1e2c8 100%); }
+/* Papel de caderno: pautas discretas e margem lateral */
+.book-page {
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 22px,rgba(113,145,169,.19) 23px,transparent 24px),linear-gradient(105deg,#fff9e9 0%,#fffdf4 78%,#f1e2c8 100%);
+  background-attachment:local;
+  padding-left:16px;
+}
+.book-page:last-child {
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 22px,rgba(113,145,169,.19) 23px,transparent 24px),linear-gradient(255deg,#fff9e9 0%,#fffdf4 78%,#f1e2c8 100%);
+}
+
 .book-page h3 {font-size:15px!important;line-height:1.2;color:#603817;margin:5px 0 8px!important;}
 .book-page h4 {font-size:11px!important;margin:13px 0 7px!important;color:#603817;}
 .book-page p,.book-page li {font-size:10px!important;line-height:1.45!important;}
@@ -754,6 +764,14 @@ input, select {
   box-shadow:0 5px 16px rgba(67,34,15,.24);color:#493321;
 }
 .book-flip-face.back {transform:rotateY(180deg);background:linear-gradient(255deg,#fff9e9,#fffdf4 78%,#ead8b9);}
+.book-flip-face {
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 22px,rgba(113,145,169,.19) 23px,transparent 24px),linear-gradient(105deg,#fff9e9,#fffdf4 78%,#ead8b9);
+  padding-left:16px;
+}
+.book-flip-face.back {
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 22px,rgba(113,145,169,.19) 23px,transparent 24px),linear-gradient(255deg,#fff9e9,#fffdf4 78%,#ead8b9);
+}
+
 .book-flip-face h3 {font-size:15px!important;line-height:1.2;color:#603817;margin:5px 0 8px!important;}
 .book-flip-face h4 {font-size:11px!important;margin:13px 0 7px!important;color:#603817;}
 .book-flip-face p,.book-flip-face li {font-size:10px!important;line-height:1.45!important;}
@@ -2106,6 +2124,22 @@ function virarPaginaLivro(direcao) {
     });
   }
 }
+// O gesto horizontal usa a mesma animação 3D das setas, sem rolagem seca do carrossel.
+let inicioGestoLivro = null;
+livro.addEventListener('pointerdown', evento => {
+  if (evento.target.closest('button')) return;
+  inicioGestoLivro = { x:evento.clientX, y:evento.clientY, id:evento.pointerId };
+});
+livro.addEventListener('pointerup', evento => {
+  if (!inicioGestoLivro || inicioGestoLivro.id !== evento.pointerId) return;
+  const dx = evento.clientX - inicioGestoLivro.x;
+  const dy = evento.clientY - inicioGestoLivro.y;
+  inicioGestoLivro = null;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+    virarPaginaLivro(dx < 0 ? 1 : -1);
+  }
+});
+livro.addEventListener('pointercancel', () => { inicioGestoLivro = null; });
 anteriorLivro.addEventListener('click',()=>virarPaginaLivro(-1));
 proximaLivro.addEventListener('click',()=>virarPaginaLivro(1));
 let rolagemLivroTimer;
