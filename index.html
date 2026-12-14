@@ -1998,7 +1998,7 @@ function irParaPaginaLivro(indice) {
   if (!receitasVisiveis.length) return;
   paginaLivroAtual = Math.max(0, Math.min(indice, receitasVisiveis.length - 1));
   const pagina = livro.querySelectorAll('.book-spread')[paginaLivroAtual];
-  if (pagina) livro.scrollTo({left:pagina.offsetLeft - livro.offsetLeft,behavior:'smooth'});
+  if (pagina) { const primeira = livro.querySelector('.book-spread'); livro.scrollTo({left:pagina.offsetLeft - (primeira ? primeira.offsetLeft : 0),behavior:'smooth'}); }
   atualizarNavegacaoLivro();
 }
 function renderizarLivro() {
