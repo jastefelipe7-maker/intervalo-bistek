@@ -2027,6 +2027,31 @@ function criarPaginaLivro(receita, indice) {
     }
     destino.appendChild(no.cloneNode(true));
   });
+
+  // Aplica o enquadramento diretamente nos elementos clonados da página.
+  // Assim a figura não depende das regras de CSS da receita original.
+  esquerda.querySelectorAll('.recipe-illustration').forEach(figura => {
+    figura.style.setProperty('display', 'flex', 'important');
+    figura.style.setProperty('width', '100%', 'important');
+    figura.style.setProperty('height', '142px', 'important');
+    figura.style.setProperty('min-height', '142px', 'important');
+    figura.style.setProperty('max-height', '142px', 'important');
+    figura.style.setProperty('align-items', 'center', 'important');
+    figura.style.setProperty('justify-content', 'center', 'important');
+    figura.style.setProperty('overflow', 'visible', 'important');
+    figura.style.setProperty('margin', '0 auto 12px', 'important');
+    const imagem = figura.querySelector('img');
+    if (imagem) {
+      imagem.style.setProperty('display', 'block', 'important');
+      imagem.style.setProperty('width', 'auto', 'important');
+      imagem.style.setProperty('height', 'auto', 'important');
+      imagem.style.setProperty('max-width', '118px', 'important');
+      imagem.style.setProperty('max-height', '142px', 'important');
+      imagem.style.setProperty('object-fit', 'contain', 'important');
+      imagem.style.setProperty('object-position', 'center', 'important');
+      imagem.style.setProperty('flex', '0 0 auto', 'important');
+    }
+  });
   if (!direita.childNodes.length) {
     direita.innerHTML = '<p style="text-align:center;margin-top:45%;font-family:Georgia,serif;color:#98734f">Consulte os ingredientes na página ao lado.</p>';
   }
