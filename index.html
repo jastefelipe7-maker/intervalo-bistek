@@ -3,185 +3,1410 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#17191e">
+<meta name="theme-color" content="#3c1f0e">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
 <title>Intervalo — Padaria Loja 16</title>
 <style>
-:root{color-scheme:light;--bg:#f5efe5;--panel:#fffaf2;--panel2:#f0e4d2;--line:#e4d4bd;--brown:#4b3024;--brown2:#6a4632;--caramel:#b87943;--gold:#d5a15d;--muted:#8b7665;--white:#fffdf8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--brown);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh;padding:0 0 calc(88px + env(safe-area-inset-bottom))}
-button,input,select{font:inherit}button{cursor:pointer}
-main{width:min(100%,760px);margin:auto;padding:0 17px}
-.hero{position:relative;overflow:hidden;margin:0 -17px 20px;padding:28px 22px 25px;background:linear-gradient(135deg,#ead8bd 0%,#f4e8d5 58%,#dfbd91 100%);border-bottom:1px solid #d8c09f}
-.hero:after{content:"🥖";position:absolute;right:10px;bottom:-16px;font-size:105px;opacity:.24;transform:rotate(-13deg)}
-.brand{position:relative;z-index:1;display:flex;align-items:center;gap:13px}
-.brand-mark{width:56px;height:56px;border-radius:18px;background:#fff8ec;color:var(--brown);display:grid;place-items:center;font-size:29px;box-shadow:0 6px 18px #6b45251a;border:1px solid #ddc6a6}
-.brand h1{font-family:Georgia,serif;font-size:clamp(29px,7vw,39px);line-height:1;margin:0;font-weight:700;letter-spacing:-1px;color:#4a3024}
-.brand h1 span{color:#b87943}
-.brand p{margin:7px 0 0;color:#805d43;font-size:11px;font-weight:800;letter-spacing:2px}
-.welcome{position:relative;z-index:1;margin:22px 0 0;font-family:Georgia,serif;font-size:16px;color:#684a36}
-.date-line{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:11px;margin:0 0 17px;letter-spacing:.4px}
-.date-line b{color:var(--caramel);font-weight:800}
-.section-head{display:flex;align-items:end;justify-content:space-between;margin:21px 2px 13px}
-.section-head h2{font-family:Georgia,serif;font-size:21px;margin:0;letter-spacing:-.3px;color:var(--brown)}.section-head p{font-size:11px;color:var(--muted);margin:0}
-.feature{display:flex;align-items:center;gap:15px;padding:17px;border:1px solid #dfc7a8;background:linear-gradient(120deg,#fffaf2,#f1e3d0);border-radius:20px;margin-bottom:13px;box-shadow:0 7px 18px #60442a0d;color:var(--brown)}
-.feature .symbol{width:59px;height:59px;flex:0 0 59px;border-radius:17px;background:#e7c69d;color:#563a28;display:grid;place-items:center;font-size:30px}
-.feature-copy{min-width:0;flex:1}.feature h3{font-family:Georgia,serif;font-size:18px;margin:0 0 5px;color:var(--brown)}.feature p{font-size:12px;line-height:1.4;color:var(--muted);margin:0}
-.arrow{font-size:29px;color:var(--caramel);font-weight:400}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.tile{min-height:145px;text-align:left;padding:15px 14px;border-radius:18px;border:1px solid #e5d6c2;background:#fffaf3;color:var(--brown);box-shadow:0 5px 14px #60442a0a}
-.tile:active,.feature:active{transform:scale(.985)}
-.tile-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:12px;background:#f0e2cf;color:#825638}
-.tile:nth-child(1) .tile-icon{background:#e8d8bf;color:#79522f}.tile:nth-child(2) .tile-icon{background:#e7dfce;color:#6d6445}.tile:nth-child(3) .tile-icon{background:#ead9c9;color:#865d48}.tile:nth-child(4) .tile-icon{background:#f0dfd2;color:#965d3d}.tile:nth-child(5) .tile-icon{background:#e5dfcf;color:#746b49}
-.tile h3{font-family:Georgia,serif;font-size:15px;line-height:1.2;margin:0 0 6px;color:var(--brown)}.tile p{font-size:11px;line-height:1.35;color:var(--muted);margin:0}
-.important{margin:19px 0 24px;border:1px solid #dec29d;border-radius:17px;padding:15px;background:#efe1ce;display:flex;gap:12px;align-items:center}
-.important .megaphone{font-size:26px;color:var(--caramel)}.important strong{color:#754a2e;display:block;margin-bottom:4px;font-family:Georgia,serif}.important p{font-size:11px;color:#795f4a;line-height:1.4;margin:0}
-.screen{display:none;padding-top:18px}.screen.active{display:block}
-.back{border:0;background:none;color:var(--caramel);padding:4px 0 15px;font-size:13px;font-weight:800}
-.panel{background:#fffaf3;border:1px solid #e5d6c2;border-radius:20px;padding:19px;margin-bottom:14px;box-shadow:0 5px 16px #60442a08}
-.panel h2{font-family:Georgia,serif;font-size:22px;margin:0 0 6px;color:var(--brown)}.muted{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 17px}
-label{display:block;font-size:12px;font-weight:800;margin:17px 0 8px;color:#684a36}
-input,select{width:100%;background:#fffdf9;border:1px solid #ddcbb4;border-radius:11px;color:var(--brown);padding:13px;font-size:16px;min-height:48px}
-.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.choice{border:1px solid #ddc7aa;background:#f8efe3;color:#795333;padding:11px 5px;border-radius:11px;font-weight:800}
-.choice.selected{background:#9a6943;border-color:#9a6943;color:#fffaf2}
-.primary{width:100%;border:0;border-radius:12px;background:#8f5d3d;color:#fffaf2;font-weight:900;padding:15px;margin-top:18px}
-.result{display:none;text-align:center;margin-top:17px;padding:18px;background:#f1e5d4;border:1px solid #d9bd98;border-radius:15px}
-.result small{color:#8b603b;font-size:11px;font-weight:900;letter-spacing:1px}.result strong{display:block;font-size:40px;margin:7px 0;color:#70462d}
-.result p{font-size:12px;color:#795f4a;margin:0 0 12px}
-.secondary{border:1px solid #c8ae8e;background:#fffaf2;color:#704a31;border-radius:10px;padding:11px 15px;font-weight:800}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.empty{padding:23px 15px;text-align:center;color:var(--muted);border:1px dashed #d5c1a7;border-radius:14px;font-size:12px;line-height:1.55;background:#fdf8f0}
-.sector-list{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}
-.sector-button{padding:12px 8px;background:#f8efe3;color:#704a31;border:1px solid #ddc7aa;border-radius:10px;font-weight:800}
-.sector-button.selected{background:#8f5d3d;border-color:#8f5d3d;color:#fffaf2}
-.person{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 12px;margin-top:9px;background:#fbf4e9;border:1px solid #e8dac7;border-radius:10px;color:var(--brown)}
-.day{color:#9a6943;font-size:11px;font-weight:900;text-align:right}
-.empty .big{font-size:29px;display:block;margin-bottom:8px}
-.pills{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.pill{border:1px solid #ddc7aa;background:#f8efe3;color:#704a31;border-radius:999px;padding:9px 13px;font-size:11px}.pill.active{background:#8f5d3d;border-color:#8f5d3d;color:#fffaf2;font-weight:800}
-.bottom-nav{position:fixed;z-index:10;bottom:0;left:0;right:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#fffaf2ed;backdrop-filter:blur(14px);border-top:1px solid #e3d4c1;display:grid;grid-template-columns:repeat(5,1fr)}
-.nav{border:0;background:none;color:#947e69;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;padding:5px 0}.nav span:first-child{font-size:21px}.nav.active{color:#8f5d3d;font-weight:900}
-footer{text-align:center;color:#a28e78;font-size:10px;padding:14px 0 20px}
-@media(min-width:600px){.hero{border-radius:0 0 24px 24px}.grid{grid-template-columns:repeat(3,1fr)}.tile{min-height:150px}}
-@media(max-width:360px){main{padding:0 12px}.hero{margin-left:-12px;margin-right:-12px}.feature{padding:14px}.feature .symbol{width:52px;height:52px;flex-basis:52px}.choices{grid-template-columns:repeat(2,1fr)}}
+:root {
+  color-scheme: light;
+  --bg: #f6e6ce;
+  --bg-grad: radial-gradient(circle at 50% 20%, #fbf0de 0%, #f3dfc2 60%, #ebd1ad 100%);
+  --card: #fdf7ee;
+  --card-border: #e5cfa9;
+  --brown-dark: #43220f;
+  --brown-mid: #5e3319;
+  --brown-text: #3d2110;
+  --muted: #6b4e38;
+  --orange: #e67e12;
+  --orange-dark: #c96608;
+  --gold: #f5c342;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+  margin: 0;
+  background: var(--bg-grad);
+  background-color: var(--bg);
+  color: var(--brown-text);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  padding: 0 0 calc(96px + env(safe-area-inset-bottom));
+}
+
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+
+/* ================= HERO / BANNER ================= */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 26px 20px 38px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 82% 55%, rgba(235, 148, 45, 0.35) 0%, transparent 55%),
+    linear-gradient(105deg, #2d1407 0%, #46210c 55%, #693414 100%);
+  box-shadow: 0 6px 20px rgba(45, 20, 7, 0.25);
+}
+
+.hero-art {
+  position: absolute;
+  right: -12px;
+  bottom: -10px;
+  width: 215px;
+  height: 185px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.logo-lockup {
+  display: inline-block;
+  position: relative;
+  padding-top: 18px;
+  padding-left: 14px;
+}
+
+.chef-hat-svg {
+  position: absolute;
+  top: -6px;
+  left: 34px;
+  width: 54px;
+  height: 44px;
+  transform: rotate(-14deg);
+}
+
+.wheat-svg {
+  position: absolute;
+  left: -8px;
+  top: 12px;
+  width: 62px;
+  height: 82px;
+}
+
+.rays-svg {
+  position: absolute;
+  right: -24px;
+  top: 10px;
+  width: 28px;
+  height: 36px;
+}
+
+.logo-title {
+  margin: 0;
+  font-size: clamp(38px, 9.5vw, 48px);
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -1.2px;
+  line-height: 0.95;
+  color: #ffffff;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+  padding-left: 28px;
+}
+
+.swoosh-svg {
+  display: block;
+  width: 235px;
+  height: 18px;
+  margin: 2px 0 0 18px;
+}
+
+.logo-subtitle {
+  margin: 0 0 0 64px;
+  font-size: 16px;
+  font-weight: 800;
+  font-style: italic;
+  color: #fff8eb;
+  transform: rotate(-3deg);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.hero-tagline {
+  margin: 14px 0 0 10px;
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  line-height: 1.05;
+  color: #fff6e5;
+  transform: rotate(-3deg);
+  max-width: 230px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.hero-tagline span {
+  display: block;
+  color: #f8c644;
+  padding-left: 16px;
+}
+
+/* ================= MAIN CONTAINER ================= */
+main {
+  width: min(100%, 740px);
+  margin: 0 auto;
+  padding: 0 14px;
+}
+
+/* ================= DATE PILL BAR ================= */
+.date-bar {
+  position: relative;
+  z-index: 5;
+  margin: -20px 0 14px;
+  background: linear-gradient(180deg, #fbf0de 0%, #f3dfc1 100%);
+  border: 1.5px solid #dec196;
+  border-radius: 16px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 5px 14px rgba(67, 34, 15, 0.12);
+}
+
+.date-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.date-cal-icon {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  color: var(--brown-dark);
+}
+
+.v-divider {
+  width: 1.5px;
+  height: 26px;
+  background: #cbb089;
+  flex-shrink: 0;
+}
+
+#dataAtualTexto {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--brown-dark);
+  line-height: 1.25;
+}
+
+.date-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.motto-script {
+  font-family: 'Caveat', cursive;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 0.95;
+  color: var(--brown-dark);
+  text-align: center;
+  transform: rotate(-3deg);
+}
+
+/* ================= 2-COLUMN CARDS GRID ================= */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.app-card {
+  background: linear-gradient(180deg, #fffcf7 0%, #faeedb 100%);
+  border: 1.5px solid #e4caa3;
+  border-radius: 20px;
+  padding: 13px 11px 12px;
+  box-shadow: 0 4px 10px rgba(74, 41, 18, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.app-card:active {
+  transform: scale(0.98);
+}
+
+.card-main {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.card-3d-icon {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 3px 4px rgba(55, 28, 10, 0.18));
+}
+
+.card-3d-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.card-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.card-text h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--brown-dark);
+  letter-spacing: -0.2px;
+}
+
+.card-text p {
+  margin: 4px 0 0;
+  font-size: 11px;
+  line-height: 1.28;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.orange-arrow {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #f39523 0%, #df6e09 100%);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 4px rgba(180, 83, 9, 0.3);
+}
+
+.orange-arrow svg {
+  width: 13px;
+  height: 13px;
+}
+
+.card-chips {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.mini-chip {
+  flex: 1;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fae08c 0%, #f2c249 100%);
+  color: #3d200d;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 4px 2px;
+  text-align: center;
+  box-shadow: inset 0 -1px 0 rgba(160, 105, 12, 0.25);
+}
+
+.mini-chip:active {
+  filter: brightness(0.94);
+}
+
+/* ================= AVISO IMPORTANTE BANNER ================= */
+.notice-banner {
+  margin: 13px 0 10px;
+  background: linear-gradient(135deg, #522911 0%, #3d1d0b 100%);
+  border: 2px solid #e0a93b;
+  border-radius: 20px;
+  padding: 13px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(55, 25, 9, 0.22);
+}
+
+.notice-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,0.35));
+}
+
+.notice-divider {
+  width: 1.5px;
+  height: 42px;
+  background: rgba(245, 195, 66, 0.45);
+  flex-shrink: 0;
+}
+
+.notice-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.notice-copy h4 {
+  margin: 0 0 3px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #f8c644;
+}
+
+.notice-copy p {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.32;
+  color: #f7ead8;
+}
+
+.notice-btn {
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fbd259 0%, #eeb529 100%);
+  color: #381b09;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 8px 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* ================= INTERNAL SCREENS ================= */
+.screen { display: none; padding-top: 14px; }
+.screen.active { display: block; }
+#inicio.screen { padding-top: 0; }
+
+.back {
+  border: 1.5px solid #dec196;
+  background: #fdf7ee;
+  border-radius: 999px;
+  color: var(--brown-dark);
+  padding: 7px 14px;
+  margin-bottom: 12px;
+  font-size: 12.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.panel {
+  background: linear-gradient(180deg, #fffcf7 0%, #faeedb 100%);
+  border: 1.5px solid #e4caa3;
+  border-radius: 22px;
+  padding: 19px;
+  margin-bottom: 14px;
+  box-shadow: 0 5px 16px rgba(67, 34, 15, 0.08);
+}
+
+.panel h2 {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 0 5px;
+  color: var(--brown-dark);
+}
+
+.muted {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.45;
+  margin: 0 0 16px;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  margin: 15px 0 7px;
+  color: var(--brown-mid);
+}
+
+input, select {
+  width: 100%;
+  background: #fffdf9;
+  border: 1.5px solid #d9be96;
+  border-radius: 12px;
+  color: var(--brown-dark);
+  padding: 12px 13px;
+  font-size: 16px;
+  font-weight: 600;
+  min-height: 48px;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+}
+
+.choice {
+  border: 1.5px solid #dec196;
+  background: #fdf4e3;
+  color: var(--brown-dark);
+  padding: 11px 4px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.choice.selected {
+  background: linear-gradient(180deg, #f39523 0%, #df6e09 100%);
+  border-color: #c96608;
+  color: #fff;
+}
+
+.primary {
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #522911 0%, #3d1d0b 100%);
+  color: #f8c644;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  padding: 15px;
+  margin-top: 18px;
+  box-shadow: 0 4px 12px rgba(61, 29, 11, 0.25);
+}
+
+.result {
+  display: none;
+  text-align: center;
+  margin-top: 17px;
+  padding: 18px;
+  background: #f5e5cb;
+  border: 1.5px solid #d8b888;
+  border-radius: 16px;
+}
+
+.result small {
+  color: var(--brown-mid);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.result strong {
+  display: block;
+  font-size: 40px;
+  font-weight: 800;
+  margin: 6px 0;
+  color: var(--brown-dark);
+}
+
+.result p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+
+.secondary {
+  border: 1.5px solid #c9a776;
+  background: #fffcf7;
+  color: var(--brown-dark);
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 800;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.empty {
+  padding: 23px 15px;
+  text-align: center;
+  color: var(--muted);
+  border: 1.5px dashed #d5b98e;
+  border-radius: 15px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  background: #fffaf1;
+}
+
+.empty .big {
+  font-size: 29px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.sector-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin: 12px 0;
+}
+
+.sector-button {
+  padding: 12px 8px;
+  background: #fdf4e3;
+  color: var(--brown-dark);
+  border: 1.5px solid #dec196;
+  border-radius: 12px;
+  font-weight: 800;
+}
+
+.sector-button.selected {
+  background: #43220f;
+  border-color: #43220f;
+  color: #f8c644;
+}
+
+.person {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 14px;
+  margin-top: 9px;
+  background: #fffaf1;
+  border: 1.5px solid #e5cfa9;
+  border-radius: 12px;
+  color: var(--brown-dark);
+}
+
+.day {
+  color: var(--orange-dark);
+  font-size: 11.5px;
+  font-weight: 800;
+  text-align: right;
+}
+
+.pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+
+.pill {
+  border: 1.5px solid #dec196;
+  background: #fdf4e3;
+  color: var(--brown-dark);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pill.active {
+  background: #43220f;
+  border-color: #43220f;
+  color: #f8c644;
+  font-weight: 800;
+}
+
+/* ================= DARK BROWN BOTTOM NAV ================= */
+.bottom-nav-wrap {
+  position: fixed;
+  z-index: 20;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 6px 10px calc(8px + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.bottom-nav {
+  pointer-events: auto;
+  max-width: 720px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #4b2712 0%, #361909 100%);
+  border: 1.5px solid #6b3c1e;
+  border-radius: 20px;
+  padding: 8px 4px 7px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  box-shadow: 0 8px 22px rgba(38, 17, 6, 0.38);
+}
+
+.nav {
+  position: relative;
+  border: 0;
+  background: none;
+  color: #f4e6d4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 0 6px;
+}
+
+.nav:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 12%;
+  height: 76%;
+  width: 1px;
+  background: rgba(255, 232, 200, 0.16);
+}
+
+.nav svg {
+  width: 22px;
+  height: 22px;
+}
+
+.nav.active {
+  color: #f8c644;
+  font-weight: 800;
+}
+
+.nav.active::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 62%;
+  height: 3.5px;
+  border-radius: 999px;
+  background: #f8c644;
+}
+
+@media (max-width: 375px) {
+  .cards-grid { gap: 8px; }
+  .app-card { padding: 11px 9px; }
+  .card-3d-icon { width: 44px; height: 44px; }
+  .card-text h3 { font-size: 13px; }
+  .mini-chip { font-size: 9px; }
+  .choices { grid-template-columns: repeat(3, 1fr); }
+}
 </style>
 </head>
 <body>
-<div class="hero">
- <div class="brand"><div class="brand-mark">♨</div><div><h1>Intervalo<span>.</span></h1><p>PADARIA · LOJA 16</p></div></div>
- <p class="welcome">Tudo o que a equipe da Padaria precisa, em um só lugar.</p>
-</div>
+
+<!-- ==================== CABEÇALHO / HERO ==================== -->
+<header class="hero">
+  <svg class="hero-art" viewBox="0 0 240 200" fill="none" aria-hidden="true">
+    <g stroke="#f5b841" stroke-width="2" stroke-linecap="round">
+      <path d="M15 182 Q75 162 140 175"/>
+      <ellipse cx="55" cy="166" rx="8" ry="3.5" transform="rotate(-22 55 166)" fill="#e89e25"/>
+      <ellipse cx="72" cy="163" rx="8" ry="3.5" transform="rotate(-18 72 163)" fill="#f5b841"/>
+      <ellipse cx="89" cy="162" rx="8" ry="3.5" transform="rotate(-12 89 162)" fill="#e89e25"/>
+      <ellipse cx="62" cy="176" rx="8" ry="3.5" transform="rotate(14 62 176)" fill="#d68616"/>
+      <ellipse cx="80" cy="174" rx="8" ry="3.5" transform="rotate(12 80 174)" fill="#e89e25"/>
+    </g>
+    <ellipse cx="145" cy="88" rx="34" ry="26" fill="url(#breadGrad1)" transform="rotate(-15 145 88)"/>
+    <path d="M132 76 Q145 72 156 80" stroke="#7c360b" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="195" cy="84" rx="36" ry="28" fill="url(#breadGrad2)" transform="rotate(12 195 84)"/>
+    <path d="M182 70 Q196 68 208 77" stroke="#7c360b" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="172" cy="108" rx="42" ry="30" fill="url(#breadGrad1)"/>
+    <path d="M152 98 Q172 91 190 101" stroke="#853b0d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M158 108 Q174 103 188 111" stroke="#853b0d" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M106 112 C108 158, 135 184, 178 184 C215 184, 236 164, 242 126 L106 112 Z" fill="url(#basketGrad)" stroke="#5c2809" stroke-width="2.5"/>
+    <path d="M104 112 Q174 128 242 124" stroke="#c97b32" stroke-width="7" stroke-linecap="round"/>
+    <path d="M114 134 Q176 148 238 144" stroke="#682e0b" stroke-width="2.5" stroke-dasharray="10 6"/>
+    <path d="M124 154 Q178 166 232 162" stroke="#682e0b" stroke-width="2.5" stroke-dasharray="10 6"/>
+    <defs>
+      <linearGradient id="breadGrad1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f7b348"/>
+        <stop offset="65%" stop-color="#d46e17"/>
+        <stop offset="100%" stop-color="#8c3b09"/>
+      </linearGradient>
+      <linearGradient id="breadGrad2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f9c264"/>
+        <stop offset="100%" stop-color="#b85610"/>
+      </linearGradient>
+      <linearGradient id="basketGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#b36222"/>
+        <stop offset="100%" stop-color="#5e2908"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="hero-content">
+    <div class="logo-lockup">
+      <svg class="chef-hat-svg" viewBox="0 0 64 52" fill="none">
+        <path d="M18 36 C10 35, 6 27, 11 20 C14 15, 20 15, 22 17 C24 10, 35 8, 41 14 C46 11, 55 14, 55 22 C56 29, 50 35, 44 36 L42 45 L20 45 Z" fill="#3b1b0a" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M21 38 L42 38" stroke="#ffffff" stroke-width="2.5"/>
+      </svg>
+
+      <svg class="wheat-svg" viewBox="0 0 70 90" fill="none">
+        <path d="M58 84 Q24 62 12 14" stroke="#f8c644" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="14" cy="20" rx="4" ry="9" transform="rotate(-25 14 20)" fill="#f8c644"/>
+        <ellipse cx="22" cy="30" rx="4" ry="9" transform="rotate(-35 22 30)" fill="#f8c644"/>
+        <ellipse cx="11" cy="36" rx="4" ry="9" transform="rotate(18 11 36)" fill="#e89f24"/>
+        <ellipse cx="30" cy="42" rx="4" ry="9" transform="rotate(-42 30 42)" fill="#f8c644"/>
+        <ellipse cx="17" cy="48" rx="4" ry="9" transform="rotate(14 17 48)" fill="#e89f24"/>
+        <ellipse cx="39" cy="54" rx="4" ry="9" transform="rotate(-48 39 54)" fill="#f8c644"/>
+        <ellipse cx="25" cy="60" rx="4" ry="9" transform="rotate(10 25 60)" fill="#e89f24"/>
+      </svg>
+
+      <svg class="rays-svg" viewBox="0 0 32 40" fill="none">
+        <line x1="4" y1="14" x2="18" y2="5" stroke="#f8c644" stroke-width="4" stroke-linecap="round"/>
+        <line x1="6" y1="23" x2="25" y2="21" stroke="#f8c644" stroke-width="4" stroke-linecap="round"/>
+        <line x1="4" y1="31" x2="16" y2="36" stroke="#f8c644" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+
+      <h1 class="logo-title">Intervalo</h1>
+
+      <svg class="swoosh-svg" viewBox="0 0 240 20" fill="none">
+        <path d="M4 16 Q115 2 234 9" stroke="#f8c644" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+
+      <p class="logo-subtitle">Padaria Loja 16</p>
+    </div>
+
+    <p class="hero-tagline">
+      Organização e rotina
+      <span>da nossa equipe!</span>
+    </p>
+  </div>
+</header>
+
 <main>
-<section class="screen active" id="inicio">
- <div class="date-line">✦ <b>PADARIA LOJA 16</b> <span>·</span> Ferramentas da equipe</div>
- <div class="section-head"><h2>Atalhos rápidos</h2><p>Escolha uma ferramenta</p></div>
- <button class="feature" style="width:100%;text-align:left" onclick="abrir('intervalo')"><span class="symbol">◷</span><span class="feature-copy"><h3>Calculadora de intervalo</h3><p>Informe sua saída e descubra o horário de retorno.</p></span><span class="arrow">›</span></button>
- <div class="grid">
-  <button class="tile" onclick="abrir('escala')"><span class="tile-icon">▦</span><h3>Escala semanal 5x2</h3><p>Consulte as folgas da equipe.</p></button>
-  <button class="tile" onclick="abrir('jornada')"><span class="tile-icon">▣</span><h3>Calculadora de jornada</h3><p>Calcule o total de horas trabalhadas.</p></button>
-  <button class="tile" onclick="abrir('receitas')"><span class="tile-icon">♨</span><h3>Receitas</h3><p>Consulte receitas por categoria.</p></button>
-  <button class="tile" onclick="abrir('comunicados')"><span class="tile-icon">◉</span><h3>Mural de comunicados</h3><p>Orientações e avisos da liderança.</p></button>
-  <button class="tile" onclick="abrir('codigos')"><span class="tile-icon">⌕</span><h3>Códigos da balança</h3><p>Pesquise por nome ou código.</p></button>
- </div>
- <div class="important"><span class="megaphone">📣</span><div><strong>Espaço da Padaria</strong><p>Ferramentas e informações para facilitar a rotina da nossa equipe.</p></div></div>
-</section>
+  <!-- ==================== TELA INICIAL ==================== -->
+  <section class="screen active" id="inicio">
+    <div class="date-bar">
+      <div class="date-bar-left">
+        <svg class="date-cal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="17" rx="3"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+          <rect x="7" y="13" width="2.5" height="2.5" fill="currentColor"/>
+          <rect x="11" y="13" width="2.5" height="2.5" fill="currentColor"/>
+          <rect x="15" y="13" width="2.5" height="2.5" fill="currentColor"/>
+          <rect x="7" y="17" width="2.5" height="2.5" fill="currentColor"/>
+          <rect x="11" y="17" width="2.5" height="2.5" fill="currentColor"/>
+        </svg>
+        <span class="v-divider"></span>
+        <span id="dataAtualTexto">Segunda-feira, 15 de Dezembro de 2026</span>
+      </div>
+      <div class="date-bar-right">
+        <span class="v-divider"></span>
+        <div class="motto-script">Juntos somos<br>mais fortes!</div>
+      </div>
+    </div>
 
-<section class="screen" id="intervalo">
- <button class="back" onclick="abrir('inicio')">← Início</button><div class="panel">
- <h2>Calculadora de intervalo</h2><p class="muted">Descubra seu horário de retorno.</p>
- <label for="saida">Horário de saída</label><input id="saida" type="time" value="14:00">
- <label>Duração do intervalo</label><div class="choices">
- <button class="choice selected" data-min="70">1h10</button><button class="choice" data-min="90">1h30</button><button class="choice" data-min="96">1h36</button><button class="choice" data-min="110">1h50</button><button class="choice" data-min="120">2h</button></div>
- <button class="primary" id="calcular">CALCULAR RETORNO</button>
- <div class="result" id="resultado"><small>SEU RETORNO É ÀS</small><strong id="retorno">15:10</strong><p id="detalhe"></p><button class="secondary" id="copiar">Copiar horário</button></div>
- </div>
-</section>
+    <div class="cards-grid">
+      <!-- 1. Calculadora de Intervalo -->
+      <div class="app-card" onclick="abrir('intervalo')">
+        <div class="card-main">
+          <div class="card-3d-icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="33" r="26" fill="#9c4908"/>
+              <circle cx="32" cy="31" r="26" fill="url(#clockRim)" stroke="#4d2206" stroke-width="2.5"/>
+              <circle cx="32" cy="31" r="20" fill="url(#clockFace)" stroke="#b35c0e" stroke-width="1.5"/>
+              <circle cx="32" cy="15" r="1.6" fill="#3d1c06"/>
+              <circle cx="32" cy="47" r="1.6" fill="#3d1c06"/>
+              <circle cx="16" cy="31" r="1.6" fill="#3d1c06"/>
+              <circle cx="48" cy="31" r="1.6" fill="#3d1c06"/>
+              <path d="M32 31 L32 19" stroke="#3d1c06" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M32 31 L40 36" stroke="#3d1c06" stroke-width="3.2" stroke-linecap="round"/>
+              <circle cx="32" cy="31" r="3" fill="#3d1c06"/>
+              <defs>
+                <linearGradient id="clockRim" x1="10" y1="6" x2="54" y2="56">
+                  <stop offset="0%" stop-color="#ffd257"/>
+                  <stop offset="100%" stop-color="#d9740c"/>
+                </linearGradient>
+                <radialGradient id="clockFace" cx="40%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#ffe78c"/>
+                  <stop offset="100%" stop-color="#f2a224"/>
+                </radialGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="card-text">
+            <div class="card-title-row">
+              <h3>Calculadora de Intervalo</h3>
+              <span class="orange-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </div>
+            <p>Informe o horário de saída e veja seu retorno.</p>
+          </div>
+        </div>
+        <div class="card-chips" onclick="event.stopPropagation()">
+          <button type="button" class="mini-chip" onclick="atalhoIntervalo(70)">1h10</button>
+          <button type="button" class="mini-chip" onclick="atalhoIntervalo(90)">1h30</button>
+          <button type="button" class="mini-chip" onclick="atalhoIntervalo(96)">1h36</button>
+          <button type="button" class="mini-chip" onclick="atalhoIntervalo(110)">1h50</button>
+          <button type="button" class="mini-chip" onclick="atalhoIntervalo(120)">2h</button>
+        </div>
+      </div>
 
-<section class="screen" id="escala"><button class="back" onclick="abrir('inicio')">← Início</button><div class="panel">
- <h2>Escala semanal 5x2</h2><p class="muted">Folgas variáveis da equipe, organizadas por semana e setor.</p>
- <label for="semanaSelect">Semana</label><select id="semanaSelect"><option value="2026-12-07">07/12 a 13/12/2026</option><option value="2026-12-14">14/12 a 20/12/2026</option></select>
- <label>Setor</label><div class="sector-list" id="setores"></div><div id="listaFolgas"></div>
- </div></section>
+      <!-- 2. Escala Semanal 5x2 -->
+      <div class="app-card" onclick="abrir('escala')">
+        <div class="card-main">
+          <div class="card-3d-icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <rect x="8" y="12" width="44" height="44" rx="9" fill="#9ca3af"/>
+              <rect x="8" y="10" width="44" height="44" rx="9" fill="#ffffff" stroke="#3d2110" stroke-width="2.2"/>
+              <path d="M8 19 C8 14, 12 10, 17 10 L43 10 C48 10, 52 14, 52 19 L52 23 L8 23 Z" fill="#dc2626"/>
+              <rect x="17" y="6" width="5" height="9" rx="2.5" fill="#4b5563" stroke="#222" stroke-width="1.5"/>
+              <rect x="38" y="6" width="5" height="9" rx="2.5" fill="#4b5563" stroke="#222" stroke-width="1.5"/>
+              <rect x="14" y="28" width="6" height="5" rx="1.2" fill="#9ca3af"/>
+              <rect x="23" y="28" width="6" height="5" rx="1.2" fill="#9ca3af"/>
+              <rect x="32" y="28" width="6" height="5" rx="1.2" fill="#9ca3af"/>
+              <rect x="41" y="28" width="6" height="5" rx="1.2" fill="#9ca3af"/>
+              <rect x="14" y="36" width="6" height="5" rx="1.2" fill="#9ca3af"/>
+              <rect x="23" y="36" width="6" height="5" rx="1.2" fill="#9ca3af"/>
+              <rect x="32" y="36" width="6" height="5" rx="1.2" fill="#9ca3af"/>
+              <rect x="14" y="44" width="6" height="5" rx="1.2" fill="#9ca3af"/>
+              <rect x="23" y="44" width="6" height="5" rx="1.2" fill="#9ca3af"/>
+              <circle cx="47" cy="47" r="11" fill="#ef4444" stroke="#ffffff" stroke-width="2"/>
+              <path d="M42.5 47 L45.8 50.3 L52 44" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="card-text">
+            <div class="card-title-row">
+              <h3>Escala Semanal 5x2</h3>
+              <span class="orange-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </div>
+            <p>Confira a escala da equipe da Padaria.</p>
+          </div>
+        </div>
+      </div>
 
-<section class="screen" id="jornada"><button class="back" onclick="abrir('inicio')">← Início</button><div class="panel">
- <h2>Calculadora de jornada</h2><p class="muted">Preencha os horários para calcular o total trabalhado, descontando o intervalo.</p>
- <div class="fields"><div><label for="entrada">Entrada</label><input id="entrada" type="time" value="07:00"></div><div><label for="inicioPausa">Saída para intervalo</label><input id="inicioPausa" type="time" value="12:00"></div><div><label for="fimPausa">Retorno do intervalo</label><input id="fimPausa" type="time" value="13:10"></div><div><label for="saidaFinal">Saída</label><input id="saidaFinal" type="time" value="16:24"></div></div>
- <button class="primary" id="calcularJornada">CALCULAR JORNADA</button><div class="result" id="resultadoJornada"><small>TEMPO TOTAL TRABALHADO</small><strong id="totalJornada">8h14</strong><p id="detalheJornada"></p></div>
- </div></section>
+      <!-- 3. Calculadora de Jornada -->
+      <div class="app-card" onclick="abrir('jornada')">
+        <div class="card-main">
+          <div class="card-3d-icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <rect x="13" y="7" width="38" height="50" rx="8" fill="#1f2937" stroke="#111827" stroke-width="2.2"/>
+              <rect x="18" y="12" width="28" height="11" rx="3" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>
+              <rect x="18" y="28" width="7" height="6" rx="1.5" fill="#f3f4f6"/>
+              <rect x="28.5" y="28" width="7" height="6" rx="1.5" fill="#f3f4f6"/>
+              <rect x="39" y="28" width="7" height="6" rx="1.5" fill="#f59e0b"/>
+              <rect x="18" y="37" width="7" height="6" rx="1.5" fill="#f3f4f6"/>
+              <rect x="28.5" y="37" width="7" height="6" rx="1.5" fill="#f3f4f6"/>
+              <rect x="18" y="46" width="7" height="6" rx="1.5" fill="#f3f4f6"/>
+              <rect x="28.5" y="46" width="7" height="6" rx="1.5" fill="#f3f4f6"/>
+              <rect x="39" y="37" width="7" height="15" rx="2" fill="#f59e0b"/>
+            </svg>
+          </div>
+          <div class="card-text">
+            <div class="card-title-row">
+              <h3>Calculadora de Jornada</h3>
+              <span class="orange-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </div>
+            <p>Calcule horários e sua jornada de trabalho.</p>
+          </div>
+        </div>
+      </div>
 
-<section class="screen" id="receitas"><button class="back" onclick="abrir('inicio')">← Início</button><div class="panel">
- <h2>Receitas da Padaria</h2><p class="muted">Receitas organizadas para consulta da equipe.</p>
- <div class="pills"><button class="pill active">Todas</button><button class="pill">Pães</button><button class="pill">Salgados</button><button class="pill">Doces</button><button class="pill">Bolos</button></div>
- <div class="empty"><span class="big">📖</span><strong>Receitas serão adicionadas aqui</strong><br>O espaço está pronto para receber as fichas técnicas e quantidades da Padaria.</div>
- </div></section>
+      <!-- 4. Receitas -->
+      <div class="app-card" onclick="abrir('receitas')">
+        <div class="card-main">
+          <div class="card-3d-icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M12 12 L42 8 L46 50 L16 55 Z" fill="#6b3414" stroke="#3b1a07" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M16 52 L45 47 L46 53 L17 57 Z" fill="#f5ebd8" stroke="#3b1a07" stroke-width="1.8"/>
+              <path d="M11 12 L39 8 L43 48 L15 52 Z" fill="#9a4e1e" stroke="#3b1a07" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M22 33 C19 32, 18 28, 20 26 C21 24, 23 24, 24 25 C25 22, 29 22, 31 24 C33 23, 36 24, 36 27 C36 30, 34 32, 32 33 L31 36 L23 36 Z" fill="#ffffff"/>
+              <ellipse cx="48" cy="21" rx="6.5" ry="9" transform="rotate(24 48 21)" fill="#e0943a" stroke="#5c2b0c" stroke-width="2"/>
+              <path d="M44 29 L33 54" stroke="#d9872b" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M44 29 L33 54" stroke="#5c2b0c" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="card-text">
+            <div class="card-title-row">
+              <h3>Receitas</h3>
+              <span class="orange-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </div>
+            <p>Receitas organizadas por categoria.</p>
+          </div>
+        </div>
+      </div>
 
-<section class="screen" id="comunicados"><button class="back" onclick="abrir('inicio')">← Início</button><div class="panel">
- <h2>Mural de comunicados</h2><p class="muted">Avisos e orientações da liderança para a equipe.</p>
- <div class="empty"><span class="big">📣</span><strong>Nenhum comunicado publicado</strong><br>Quando houver novos avisos, eles ficarão disponíveis neste espaço.</div>
- </div></section>
+      <!-- 5. Mural de Comunicados -->
+      <div class="app-card" onclick="abrir('comunicados')">
+        <div class="card-main">
+          <div class="card-3d-icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M18 37 L22 50 C23 52, 26 52, 27 50 L25 36 Z" fill="#374151" stroke="#111827" stroke-width="2"/>
+              <path d="M12 27 L42 15 L42 43 L12 34 Z" fill="#f9fafb" stroke="#374151" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M10 26 L18 23 L18 36 L10 34 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+              <ellipse cx="42" cy="29" rx="5.5" ry="14" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/>
+              <line x1="50" y1="21" x2="57" y2="17" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+              <line x1="51" y1="29" x2="59" y2="29" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+              <line x1="50" y1="37" x2="57" y2="41" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="card-text">
+            <div class="card-title-row">
+              <h3>Mural de Comunicados</h3>
+              <span class="orange-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </div>
+            <p>Fique por dentro dos avisos da liderança.</p>
+          </div>
+        </div>
+      </div>
 
-<section class="screen" id="codigos"><button class="back" onclick="abrir('inicio')">← Início</button><div class="panel">
- <h2>Pesquisa de códigos da balança</h2><p class="muted">Encontre um produto pelo nome ou pelo código.</p>
- <label for="buscaCodigo">Nome do produto ou código</label><input id="buscaCodigo" type="search" placeholder="Ex.: pão francês ou 1234">
- <div class="empty" style="margin-top:16px"><span class="big">⌕</span><strong>Base de códigos aguardando cadastro</strong><br>Assim que a lista de produtos for adicionada, você poderá pesquisar e copiar os códigos por aqui.</div>
- </div></section>
-<footer>INTERVALO · PADARIA LOJA 16</footer>
+      <!-- 6. Pesquisa de Códigos da Balança -->
+      <div class="app-card" onclick="abrir('codigos')">
+        <div class="card-main">
+          <div class="card-3d-icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <ellipse cx="32" cy="18" rx="22" ry="6" fill="#e5e7eb" stroke="#4b5563" stroke-width="2"/>
+              <rect x="28" y="23" width="8" height="6" fill="#9ca3af"/>
+              <path d="M11 32 C11 29, 14 28, 18 28 L46 28 C50 28, 53 29, 53 32 L56 49 C56 52, 53 54, 49 54 L15 54 C11 54, 8 52, 8 49 Z" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+              <path d="M9 48 L55 48 L55 51 C55 53, 52 54, 49 54 L15 54 C12 54, 9 53, 9 51 Z" fill="#1f2937"/>
+              <rect x="14" y="35" width="26" height="10" rx="2" fill="#1e3a4c" stroke="#111827" stroke-width="1.5"/>
+              <text x="27" y="42.5" text-anchor="middle" fill="#7dd3fc" font-size="7.5" font-weight="800" font-family="monospace">0.000</text>
+              <circle cx="46" cy="37" r="2.2" fill="#f59e0b"/>
+              <circle cx="46" cy="43" r="2.2" fill="#ef4444"/>
+            </svg>
+          </div>
+          <div class="card-text">
+            <div class="card-title-row">
+              <h3>Pesquisa de Códigos da Balança</h3>
+              <span class="orange-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </div>
+            <p>Busque por nome ou código, favorite e copie.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Banner de Aviso Importante -->
+    <div class="notice-banner" onclick="abrir('comunicados')">
+      <svg class="notice-icon" viewBox="0 0 64 64" fill="none">
+        <path d="M18 37 L22 50 C23 52, 26 52, 27 50 L25 36 Z" fill="#b45309" stroke="#451a03" stroke-width="2"/>
+        <path d="M12 27 L43 14 L43 44 L12 34 Z" fill="#facc15" stroke="#713f12" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M9 26 L17 23 L17 36 L9 34 Z" fill="#eab308" stroke="#713f12" stroke-width="2"/>
+        <ellipse cx="43" cy="29" rx="5.5" ry="15" fill="#fde047" stroke="#713f12" stroke-width="2"/>
+      </svg>
+      <span class="notice-divider"></span>
+      <div class="notice-copy">
+        <h4>Aviso Importante</h4>
+        <p>Mantenha o foco, cumpra os horários e conte sempre com o time da Padaria!</p>
+      </div>
+      <button type="button" class="notice-btn">Ver mais &rsaquo;</button>
+    </div>
+  </section>
+
+  <!-- ==================== TELA 1: CALCULADORA DE INTERVALO ==================== -->
+  <section class="screen" id="intervalo">
+    <button type="button" class="back" onclick="abrir('inicio')">&larr; Início</button>
+    <div class="panel">
+      <h2>Calculadora de intervalo</h2>
+      <p class="muted">Descubra seu horário de retorno.</p>
+
+      <label for="saida">Horário de saída</label>
+      <input id="saida" type="time" value="14:00">
+
+      <label>Duração do intervalo</label>
+      <div class="choices" id="duracoesBox">
+        <button type="button" class="choice selected" data-min="70">1h10</button>
+        <button type="button" class="choice" data-min="90">1h30</button>
+        <button type="button" class="choice" data-min="96">1h36</button>
+        <button type="button" class="choice" data-min="110">1h50</button>
+        <button type="button" class="choice" data-min="120">2h</button>
+      </div>
+
+      <button type="button" class="primary" id="calcular">CALCULAR RETORNO</button>
+
+      <div class="result" id="resultado">
+        <small>SEU RETORNO É ÀS</small>
+        <strong id="retorno">15:10</strong>
+        <p id="detalhe"></p>
+        <button type="button" class="secondary" id="copiar">Copiar horário</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TELA 2: ESCALA SEMANAL 5x2 ==================== -->
+  <section class="screen" id="escala">
+    <button type="button" class="back" onclick="abrir('inicio')">&larr; Início</button>
+    <div class="panel">
+      <h2>Escala semanal 5x2</h2>
+      <p class="muted">Folgas variáveis da equipe, organizadas por semana e setor.</p>
+
+      <label for="semanaSelect">Semana</label>
+      <select id="semanaSelect">
+        <option value="2026-12-07">07/12 a 13/12/2026</option>
+        <option value="2026-12-14">14/12 a 20/12/2026</option>
+      </select>
+
+      <label>Setor</label>
+      <div class="sector-list" id="setores"></div>
+      <div id="listaFolgas"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TELA 3: CALCULADORA DE JORNADA ==================== -->
+  <section class="screen" id="jornada">
+    <button type="button" class="back" onclick="abrir('inicio')">&larr; Início</button>
+    <div class="panel">
+      <h2>Calculadora de jornada</h2>
+      <p class="muted">Preencha os horários para calcular o total trabalhado, descontando o intervalo.</p>
+
+      <div class="fields">
+        <div>
+          <label for="entrada">Entrada</label>
+          <input id="entrada" type="time" value="07:00">
+        </div>
+        <div>
+          <label for="inicioPausa">Saída para intervalo</label>
+          <input id="inicioPausa" type="time" value="12:00">
+        </div>
+        <div>
+          <label for="fimPausa">Retorno do intervalo</label>
+          <input id="fimPausa" type="time" value="13:10">
+        </div>
+        <div>
+          <label for="saidaFinal">Saída</label>
+          <input id="saidaFinal" type="time" value="16:24">
+        </div>
+      </div>
+
+      <button type="button" class="primary" id="calcularJornada">CALCULAR JORNADA</button>
+
+      <div class="result" id="resultadoJornada">
+        <small>TEMPO TOTAL TRABALHADO</small>
+        <strong id="totalJornada">8h14</strong>
+        <p id="detalheJornada"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TELA 4: RECEITAS ==================== -->
+  <section class="screen" id="receitas">
+    <button type="button" class="back" onclick="abrir('inicio')">&larr; Início</button>
+    <div class="panel">
+      <h2>Receitas da Padaria</h2>
+      <p class="muted">Receitas organizadas para consulta da equipe.</p>
+
+      <div class="pills">
+        <button type="button" class="pill active">Todas</button>
+        <button type="button" class="pill">Pães</button>
+        <button type="button" class="pill">Salgados</button>
+        <button type="button" class="pill">Doces</button>
+        <button type="button" class="pill">Bolos</button>
+      </div>
+
+      <div class="empty">
+        <span class="big">📖</span>
+        <strong>Receitas serão adicionadas aqui</strong><br>
+        O espaço está pronto para receber as fichas técnicas e quantidades da Padaria.
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TELA 5: MURAL DE COMUNICADOS ==================== -->
+  <section class="screen" id="comunicados">
+    <button type="button" class="back" onclick="abrir('inicio')">&larr; Início</button>
+    <div class="panel">
+      <h2>Mural de comunicados</h2>
+      <p class="muted">Avisos e orientações da liderança para a equipe.</p>
+
+      <div class="empty">
+        <span class="big">📣</span>
+        <strong>Nenhum comunicado publicado</strong><br>
+        Quando houver novos avisos, eles ficarão disponíveis neste espaço.
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TELA 6: CÓDIGOS DA BALANÇA ==================== -->
+  <section class="screen" id="codigos">
+    <button type="button" class="back" onclick="abrir('inicio')">&larr; Início</button>
+    <div class="panel">
+      <h2>Pesquisa de códigos da balança</h2>
+      <p class="muted">Encontre um produto pelo nome ou pelo código.</p>
+
+      <label for="buscaCodigo">Nome do produto ou código</label>
+      <input id="buscaCodigo" type="search" placeholder="Ex.: pão francês ou 1234">
+
+      <div class="empty" style="margin-top:16px">
+        <span class="big">⌕</span>
+        <strong>Base de códigos aguardando cadastro</strong><br>
+        Assim que a lista de produtos for adicionada, você poderá pesquisar e copiar os códigos por aqui.
+      </div>
+    </div>
+  </section>
 </main>
-<nav class="bottom-nav" aria-label="Navegação principal">
- <button class="nav active" data-screen="inicio" onclick="abrir('inicio')"><span>⌂</span>Início</button>
- <button class="nav" data-screen="escala" onclick="abrir('escala')"><span>▦</span>Escala</button>
- <button class="nav" data-screen="receitas" onclick="abrir('receitas')"><span>♨</span>Receitas</button>
- <button class="nav" data-screen="comunicados" onclick="abrir('comunicados')"><span>◉</span>Mural</button>
- <button class="nav" data-screen="codigos" onclick="abrir('codigos')"><span>⌕</span>Mais</button>
-</nav>
+
+<!-- ==================== MENU INFERIOR FIXO ==================== -->
+<div class="bottom-nav-wrap">
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <button type="button" class="nav active" data-screen="inicio" onclick="abrir('inicio')">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 3L3 10.5V20a1 1 0 001 1h5v-6h6v6h5a1 1 0 001-1v-9.5L12 3z"/>
+      </svg>
+      <span>Início</span>
+    </button>
+
+    <button type="button" class="nav" data-screen="escala" onclick="abrir('escala')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="17" rx="3"/>
+        <line x1="16" y1="2" x2="16" y2="6"/>
+        <line x1="8" y1="2" x2="8" y2="6"/>
+        <line x1="3" y1="10" x2="21" y2="10"/>
+        <rect x="7" y="13" width="2" height="2" fill="currentColor"/>
+        <rect x="11" y="13" width="2" height="2" fill="currentColor"/>
+        <rect x="15" y="13" width="2" height="2" fill="currentColor"/>
+        <rect x="7" y="17" width="2" height="2" fill="currentColor"/>
+        <rect x="11" y="17" width="2" height="2" fill="currentColor"/>
+      </svg>
+      <span>Escala</span>
+    </button>
+
+    <button type="button" class="nav" data-screen="receitas" onclick="abrir('receitas')">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M6 15a4 4 0 01-1.2-7.8A5 5 0 0114.5 5a4.5 4.5 0 014.3 6.2A4 4 0 0118 15v3a1 1 0 01-1 1H7a1 1 0 01-1-1v-3z"/>
+      </svg>
+      <span>Receitas</span>
+    </button>
+
+    <button type="button" class="nav" data-screen="comunicados" onclick="abrir('comunicados')">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.5 1.3 4.8 3.4 6.3L4 21l4.1-1.6c1.2.4 2.5.6 3.9.6 5.5 0 10-3.8 10-8.5S17.5 3 12 3zm-4 9.5a1.3 1.3 0 110-2.6 1.3 1.3 0 010 2.6zm4 0a1.3 1.3 0 110-2.6 1.3 1.3 0 010 2.6zm4 0a1.3 1.3 0 110-2.6 1.3 1.3 0 010 2.6z"/>
+      </svg>
+      <span>Mural</span>
+    </button>
+
+    <button type="button" class="nav" data-screen="codigos" onclick="abrir('codigos')">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19.4 13c.1-.3.1-.7.1-1s0-.7-.1-1l2.1-1.6a.5.5 0 00.1-.6l-2-3.5a.5.5 0 00-.6-.2l-2.5 1a7.3 7.3 0 00-1.7-1l-.4-2.6a.5.5 0 00-.5-.4h-4a.5.5 0 00-.5.4l-.4 2.6a7.3 7.3 0 00-1.7 1l-2.5-1a.5.5 0 00-.6.2l-2 3.5a.5.5 0 00.1.6L4.6 11c-.1.3-.1.7-.1 1s0 .7.1 1l-2.1 1.6a.5.5 0 00-.1.6l2 3.5a.5.5 0 00.6.2l2.5-1c.5.4 1.1.7 1.7 1l.4 2.6a.5.5 0 00.5.4h4a.5.5 0 00.5-.4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1a.5.5 0 00.6-.2l2-3.5a.5.5 0 00-.1-.6L19.4 13zM12 15.5A3.5 3.5 0 1115.5 12 3.5 3.5 0 0112 15.5z"/>
+      </svg>
+      <span>Mais</span>
+    </button>
+  </nav>
+</div>
+
 <script>
+function atualizarDataTopo() {
+  const agora = new Date();
+  const opcoes = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+  let texto = agora.toLocaleDateString('pt-BR', opcoes);
+  texto = texto.charAt(0).toUpperCase() + texto.slice(1);
+  document.getElementById('dataAtualTexto').textContent = texto;
+}
+atualizarDataTopo();
 
-// Escala 5x2 — dados restaurados da versão anterior
 const escalas = {
- "2026-12-07": {nome:"07/12 a 13/12/2026", setores:{
-  "Padaria":[
-   {nome:"Yenifer",dia:"Terça-feira · 08/12"},{nome:"Neide",dia:"Terça-feira · 08/12"},
-   {nome:"Deodato",dia:"Quarta-feira · 09/12"},{nome:"Libni",dia:"Quinta-feira · 10/12"},
-   {nome:"Jerry",dia:"Quinta-feira · 10/12"},{nome:"Wilfredo",dia:"Sexta-feira · 11/12"},
-   {nome:"Elidiane",dia:"Sexta-feira · 11/12"},{nome:"Monique",dia:"Sábado · 12/12"},
-   {nome:"Marcia",dia:"Sábado · 12/12"},{nome:"Daiane",dia:"Sábado · 12/12"}
-  ]
- }},
- "2026-12-14": {nome:"14/12 a 20/12/2026", setores:{
-  "Padaria":[
-   {nome:"Gloria",dia:"Segunda-feira · 14/12"},{nome:"Julio",dia:"Segunda-feira · 14/12"},
-   {nome:"Yaima",dia:"Terça-feira · 15/12"},{nome:"Luana",dia:"Quarta-feira · 16/12"},
-   {nome:"Jesus",dia:"Quinta-feira · 17/12"},{nome:"Cesar",dia:"Quinta-feira · 17/12"},
-   {nome:"Yanelis",dia:"Sexta-feira · 18/12"},{nome:"Edelaine",dia:"Sexta-feira · 18/12"},
-   {nome:"Andrea",dia:"Sábado · 19/12"},{nome:"Felipe",dia:"Sábado · 19/12"},
-   {nome:"Yurina",dia:"Sábado · 19/12"}
-  ]
- }}
+  "2026-12-07": {
+    nome: "07/12 a 13/12/2026",
+    setores: {
+      "Padaria": [
+        { nome: "Yenifer", dia: "Terça-feira · 08/12" },
+        { nome: "Neide", dia: "Terça-feira · 08/12" },
+        { nome: "Deodato", dia: "Quarta-feira · 09/12" },
+        { nome: "Libni", dia: "Quinta-feira · 10/12" },
+        { nome: "Jerry", dia: "Quinta-feira · 10/12" },
+        { nome: "Wilfredo", dia: "Sexta-feira · 11/12" },
+        { nome: "Elidiane", dia: "Sexta-feira · 11/12" },
+        { nome: "Monique", dia: "Sábado · 12/12" },
+        { nome: "Marcia", dia: "Sábado · 12/12" },
+        { nome: "Daiane", dia: "Sábado · 12/12" }
+      ]
+    }
+  },
+  "2026-12-14": {
+    nome: "14/12 a 20/12/2026",
+    setores: {
+      "Padaria": [
+        { nome: "Gloria", dia: "Segunda-feira · 14/12" },
+        { nome: "Julio", dia: "Segunda-feira · 14/12" },
+        { nome: "Yaima", dia: "Terça-feira · 15/12" },
+        { nome: "Luana", dia: "Quarta-feira · 16/12" },
+        { nome: "Jesus", dia: "Quinta-feira · 17/12" },
+        { nome: "Cesar", dia: "Quinta-feira · 17/12" },
+        { nome: "Yanelis", dia: "Sexta-feira · 18/12" },
+        { nome: "Edelaine", dia: "Sexta-feira · 18/12" },
+        { nome: "Andrea", dia: "Sábado · 19/12" },
+        { nome: "Felipe", dia: "Sábado · 19/12" },
+        { nome: "Yurina", dia: "Sábado · 19/12" }
+      ]
+    }
+  }
 };
-let setorAtual="Padaria";
-function montarSetores(){
- const setores=Object.keys(escalas[document.getElementById("semanaSelect").value].setores);
- const area=document.getElementById("setores");area.innerHTML="";
- setores.forEach(setor=>{const b=document.createElement("button");b.className="sector-button"+(setor===setorAtual?" selected":"");b.textContent=setor;b.onclick=()=>{setorAtual=setor;montarSetores();mostrarFolgas();};area.appendChild(b);});
-}
-function mostrarFolgas(){
- const semana=escalas[document.getElementById("semanaSelect").value];
- const pessoas=semana.setores[setorAtual]||[];const area=document.getElementById("listaFolgas");area.innerHTML="";
- const titulo=document.createElement("h3");titulo.textContent=setorAtual+" · "+semana.nome;titulo.style.margin="20px 0 8px";area.appendChild(titulo);
- if(!pessoas.length){const vazio=document.createElement("div");vazio.className="empty";vazio.textContent="A escala deste setor ainda não foi cadastrada para esta semana.";area.appendChild(vazio);return;}
- pessoas.forEach(p=>{const linha=document.createElement("div");linha.className="person";const nome=document.createElement("strong");nome.textContent=p.nome;const dia=document.createElement("span");dia.className="day";dia.textContent=p.dia;linha.append(nome,dia);area.appendChild(linha);});
-}
-document.getElementById("semanaSelect").addEventListener("change",()=>{setorAtual="Padaria";montarSetores();mostrarFolgas();});
-montarSetores();mostrarFolgas();
 
-function abrir(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));window.scrollTo({top:0,behavior:'smooth'});}
-let minutos=70;
-document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{minutos=Number(b.dataset.min);document.querySelectorAll('.choice').forEach(x=>x.classList.toggle('selected',x===b));document.getElementById('resultado').style.display='none';}));
-function parseTime(id){const v=document.getElementById(id).value;if(!v)return null;const [h,m]=v.split(':').map(Number);return h*60+m;}
-function fmt(n){n=((n%1440)+1440)%1440;return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');}
-document.getElementById('calcular').addEventListener('click',()=>{const t=parseTime('saida');if(t===null){alert('Informe o horário de saída.');return;}const retorno=fmt(t+minutos);document.getElementById('retorno').textContent=retorno;document.getElementById('detalhe').textContent='Saída '+fmt(t)+' · Intervalo '+Math.floor(minutos/60)+'h'+String(minutos%60).padStart(2,'0');document.getElementById('resultado').style.display='block';});
-document.getElementById('copiar').addEventListener('click',async()=>{const t=document.getElementById('retorno').textContent;try{await navigator.clipboard.writeText(t);document.getElementById('copiar').textContent='Copiado!';}catch(e){alert('Horário de retorno: '+t);}});
-function diff(a,b){if(a===null||b===null)return null;let d=b-a;if(d<0)d+=1440;return d;}
-document.getElementById('calcularJornada').addEventListener('click',()=>{const a=parseTime('entrada'),b=parseTime('inicioPausa'),c=parseTime('fimPausa'),d=parseTime('saidaFinal');if([a,b,c,d].some(x=>x===null)){alert('Preencha todos os horários.');return;}const antes=diff(a,b),pausa=diff(b,c),depois=diff(c,d);if(antes===null||pausa===null||depois===null||antes===0||pausa===0||depois===0){alert('Confira a sequência dos horários informados.');return;}const total=antes+depois;document.getElementById('totalJornada').textContent=Math.floor(total/60)+'h'+String(total%60).padStart(2,'0');document.getElementById('detalheJornada').textContent='Intervalo: '+Math.floor(pausa/60)+'h'+String(pausa%60).padStart(2,'0')+' · Permanência total: '+Math.floor((total+pausa)/60)+'h'+String((total+pausa)%60).padStart(2,'0');document.getElementById('resultadoJornada').style.display='block';});
+let setorAtual = "Padaria";
+
+function montarSetores() {
+  const setores = Object.keys(escalas[document.getElementById("semanaSelect").value].setores);
+  const area = document.getElementById("setores");
+  area.innerHTML = "";
+  setores.forEach(setor => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "sector-button" + (setor === setorAtual ? " selected" : "");
+    b.textContent = setor;
+    b.onclick = () => {
+      setorAtual = setor;
+      montarSetores();
+      mostrarFolgas();
+    };
+    area.appendChild(b);
+  });
+}
+
+function mostrarFolgas() {
+  const semana = escalas[document.getElementById("semanaSelect").value];
+  const pessoas = semana.setores[setorAtual] || [];
+  const area = document.getElementById("listaFolgas");
+  area.innerHTML = "";
+  const titulo = document.createElement("h3");
+  titulo.textContent = setorAtual + " · " + semana.nome;
+  titulo.style.margin = "20px 0 8px";
+  area.appendChild(titulo);
+  if (!pessoas.length) {
+    const vazio = document.createElement("div");
+    vazio.className = "empty";
+    vazio.textContent = "A escala deste setor ainda não foi cadastrada para esta semana.";
+    area.appendChild(vazio);
+    return;
+  }
+  pessoas.forEach(p => {
+    const linha = document.createElement("div");
+    linha.className = "person";
+    const nome = document.createElement("strong");
+    nome.textContent = p.nome;
+    const dia = document.createElement("span");
+    dia.className = "day";
+    dia.textContent = p.dia;
+    linha.append(nome, dia);
+    area.appendChild(linha);
+  });
+}
+
+document.getElementById("semanaSelect").addEventListener("change", () => {
+  setorAtual = "Padaria";
+  montarSetores();
+  mostrarFolgas();
+});
+montarSetores();
+mostrarFolgas();
+
+function abrir(id) {
+  document.querySelectorAll('.screen').forEach(x => x.classList.toggle('active', x.id === id));
+  document.querySelectorAll('.nav').forEach(x => x.classList.toggle('active', x.dataset.screen === id));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+let minutos = 70;
+
+function selecionarDuracao(min) {
+  minutos = min;
+  document.querySelectorAll('.choice').forEach(x => {
+    x.classList.toggle('selected', Number(x.dataset.min) === min);
+  });
+  document.getElementById('resultado').style.display = 'none';
+}
+
+document.querySelectorAll('.choice').forEach(b => {
+  b.addEventListener('click', () => selecionarDuracao(Number(b.dataset.min)));
+});
+
+function parseTime(id) {
+  const v = document.getElementById(id).value;
+  if (!v) return null;
+  const [h, m] = v.split(':').map(Number);
+  return h * 60 + m;
+}
+
+function fmt(n) {
+  n = ((n % 1440) + 1440) % 1440;
+  return String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
+}
+
+function calcularIntervalo() {
+  const t = parseTime('saida');
+  if (t === null) {
+    alert('Informe o horário de saída.');
+    return;
+  }
+  const retorno = fmt(t + minutos);
+  document.getElementById('retorno').textContent = retorno;
+  document.getElementById('detalhe').textContent =
+    'Saída ' + fmt(t) + ' · Intervalo ' + Math.floor(minutos / 60) + 'h' + String(minutos % 60).padStart(2, '0');
+  document.getElementById('resultado').style.display = 'block';
+}
+
+function atalhoIntervalo(min) {
+  const agora = new Date();
+  document.getElementById('saida').value =
+    String(agora.getHours()).padStart(2, '0') + ':' + String(agora.getMinutes()).padStart(2, '0');
+  selecionarDuracao(min);
+  abrir('intervalo');
+  calcularIntervalo();
+}
+
+document.getElementById('calcular').addEventListener('click', calcularIntervalo);
+
+document.getElementById('copiar').addEventListener('click', async () => {
+  const t = document.getElementById('retorno').textContent;
+  try {
+    await navigator.clipboard.writeText(t);
+    document.getElementById('copiar').textContent = 'Copiado!';
+  } catch (e) {
+    alert('Horário de retorno: ' + t);
+  }
+});
+
+function diff(a, b) {
+  if (a === null || b === null) return null;
+  let d = b - a;
+  if (d < 0) d += 1440;
+  return d;
+}
+
+document.getElementById('calcularJornada').addEventListener('click', () => {
+  const a = parseTime('entrada');
+  const b = parseTime('inicioPausa');
+  const c = parseTime('fimPausa');
+  const d = parseTime('saidaFinal');
+  if ([a, b, c, d].some(x => x === null)) {
+    alert('Preencha todos os horários.');
+    return;
+  }
+  const antes = diff(a, b);
+  const pausa = diff(b, c);
+  const depois = diff(c, d);
+  if (antes === null || pausa === null || depois === null || antes === 0 || pausa === 0 || depois === 0) {
+    alert('Confira a sequência dos horários informados.');
+    return;
+  }
+  const total = antes + depois;
+  document.getElementById('totalJornada').textContent =
+    Math.floor(total / 60) + 'h' + String(total % 60).padStart(2, '0');
+  document.getElementById('detalheJornada').textContent =
+    'Intervalo: ' + Math.floor(pausa / 60) + 'h' + String(pausa % 60).padStart(2, '0') +
+    ' · Permanência total: ' + Math.floor((total + pausa) / 60) + 'h' + String((total + pausa) % 60).padStart(2, '0');
+  document.getElementById('resultadoJornada').style.display = 'block';
+});
 </script>
-</body></html>
+</body>
+</html>
