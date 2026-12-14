@@ -879,7 +879,7 @@ input, select {
           </div>
           <div class="card-text">
             <div class="card-title-row">
-              <h3>Escala Semanal 5x2</h3>
+              <h3>Escala Semanal</h3>
               <span class="orange-arrow">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
               </span>
@@ -1045,22 +1045,37 @@ input, select {
     </div>
   </section>
 
-  <!-- ==================== TELA 2: ESCALA SEMANAL 5x2 ==================== -->
+  <!-- ==================== TELA 2: ESCALA SEMANAL ==================== -->
   <section class="screen" id="escala">
     <button type="button" class="back" onclick="abrir('inicio')">&larr; Início</button>
     <div class="panel">
-      <h2>Escala semanal 5x2</h2>
-      <p class="muted">Folgas variáveis da equipe, organizadas por semana e setor.</p>
+      <h2>Escala semanal</h2>
+      <p class="muted">Consulte as folgas variáveis e as escalas de domingo da equipe.</p>
 
-      <label for="semanaSelect">Semana</label>
-      <select id="semanaSelect">
-        <option value="2026-12-07">07/12 a 13/12/2026</option>
-        <option value="2026-12-14">14/12 a 20/12/2026</option>
-      </select>
+      <div class="pills" aria-label="Tipo de escala">
+        <button type="button" class="pill active" id="abaFolgaVariavel" onclick="trocarAbaEscala('variavel')">Folga variável</button>
+        <button type="button" class="pill" id="abaEscalaDomingo" onclick="trocarAbaEscala('domingo')">Escala de domingo</button>
+      </div>
 
-      <label>Setor</label>
-      <div class="sector-list" id="setores"></div>
-      <div id="listaFolgas"></div>
+      <div id="conteudoFolgaVariavel">
+        <label for="semanaSelect">Semana</label>
+        <select id="semanaSelect">
+          <option value="2026-12-07">07/12 a 13/12/2026</option>
+          <option value="2026-12-14">14/12 a 20/12/2026</option>
+        </select>
+
+        <label>Setor</label>
+        <div class="sector-list" id="setores"></div>
+        <div id="listaFolgas"></div>
+      </div>
+
+      <div id="conteudoEscalaDomingo" style="display:none">
+        <div class="empty">
+          <span class="big">📅</span>
+          <strong>Escalas de domingo</strong><br>
+          A programação dos domingos será adicionada aqui. Ela ficará separada da escala de folga variável.
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1317,6 +1332,14 @@ document.getElementById("semanaSelect").addEventListener("change", () => {
 });
 montarSetores();
 mostrarFolgas();
+
+function trocarAbaEscala(aba) {
+  const variavel = aba === 'variavel';
+  document.getElementById('conteudoFolgaVariavel').style.display = variavel ? 'block' : 'none';
+  document.getElementById('conteudoEscalaDomingo').style.display = variavel ? 'none' : 'block';
+  document.getElementById('abaFolgaVariavel').classList.toggle('active', variavel);
+  document.getElementById('abaEscalaDomingo').classList.toggle('active', !variavel);
+}
 
 function abrir(id) {
   document.querySelectorAll('.screen').forEach(x => x.classList.toggle('active', x.id === id));
