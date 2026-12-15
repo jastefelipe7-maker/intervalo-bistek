@@ -1,5 +1,5 @@
 
-const CACHE = 'intervalo-bistek-v6';
+const CACHE = 'intervalo-bistek-v7';
 
 const FILES = [
   './',
