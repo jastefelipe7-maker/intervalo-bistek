@@ -717,390 +717,215 @@ input, select {
   .choices { grid-template-columns: repeat(3, 1fr); }
 }
 
-/* ===== Livro de receitas — referência visual enviada pelo usuário ===== */
-#receitas { color:#4a2a18; }
-#receitas > .back { display:none; }
+/* ===== Livro de receitas — acabamento editorial baseado na referência ===== */
+#receitas {color:#4b2c1b;}
 #receitas > .panel {
-  margin:0 -14px 0;
-  padding:24px 16px 28px;
-  border:0;
-  border-radius:0;
-  box-shadow:none;
+  margin:0 -14px;
+  padding:26px 16px 30px;
+  border:0;border-radius:0;box-shadow:none;
   background:
-    radial-gradient(ellipse at 12% 18%,rgba(255,255,255,.72),transparent 44%),
-    radial-gradient(ellipse at 88% 72%,rgba(211,181,139,.13),transparent 48%),
-    linear-gradient(135deg,#fbf7ed 0%,#f7f0e3 52%,#f4ead9 100%);
+    radial-gradient(ellipse at 15% 8%,rgba(255,255,255,.72),transparent 48%),
+    radial-gradient(ellipse at 88% 82%,rgba(220,195,160,.17),transparent 48%),
+    linear-gradient(135deg,#fbf7ee 0%,#f7f0e4 58%,#f5ecdf 100%);
 }
 #receitas > .panel > h2 {
-  position:relative;
-  margin:0 0 4px 0;
-  color:#4b2a18;
-  font:700 clamp(25px,6vw,34px)/1.18 'Lora',Georgia,serif;
+  position:relative;margin:0 0 4px;
+  color:#4a2918;
+  font:700 clamp(27px,7vw,36px)/1.12 'Lora',Georgia,serif;
   letter-spacing:-.045em;
 }
 #receitas > .panel > h2::after {
-  content:"♧";
+  content:"";
   display:inline-block;
-  margin-left:8px;
-  color:#947253;
-  font:28px Georgia,serif;
-  transform:rotate(-24deg);
+  width:27px;height:23px;margin-left:8px;vertical-align:top;
+  border:2px solid #98795d;border-radius:55% 55% 42% 42%;
+  clip-path:polygon(0 18%,25% 0,45% 14%,65% 0,100% 20%,88% 70%,75% 70%,72% 100%,30% 100%,27% 70%,12% 70%);
+  transform:rotate(15deg);
 }
 #receitas > .panel > .muted {
-  margin:0 0 18px;
-  color:#735941;
-  font:500 14px/1.4 'Plus Jakarta Sans',sans-serif;
+  margin:0 0 19px;color:#705642;
+  font:500 14px/1.45 'Plus Jakarta Sans',sans-serif;
 }
-#receitas .pills {
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px 8px;
-  margin:0 0 22px;
-}
+#receitas .pills {display:flex;flex-wrap:wrap;gap:9px 8px;margin:0 0 22px;}
 #receitas .pills .pill {
-  min-height:39px;
-  padding:7px 17px;
-  border:2px solid #dfcbb0;
-  border-radius:999px;
-  background:rgba(255,252,245,.58);
-  color:#57351f;
-  font:700 14px 'Plus Jakarta Sans',sans-serif;
-  box-shadow:none;
+  min-height:40px;padding:7px 17px;
+  border:2px solid #dfcbb5;border-radius:999px;
+  background:rgba(255,252,246,.55);color:#57351f;
+  font:700 14px 'Plus Jakarta Sans',sans-serif;box-shadow:none;
 }
 #receitas .pills .pill.active {
-  border-color:#4b2816;
-  background:linear-gradient(145deg,#61371f,#3e200f);
-  color:#fff9ef;
+  border-color:#4a2816;background:linear-gradient(145deg,#653b23,#3e210f);color:#fff9ef;
 }
 #listaReceitas.book-spreads {
-  display:flex;
-  gap:18px;
-  margin:0 -3px;
-  padding:8px 3px 14px;
-  overflow-x:hidden;
-  scroll-behavior:auto;
-  scrollbar-width:none;
-  touch-action:pan-y;
+  display:flex;gap:18px;margin:0 -3px;padding:8px 3px 14px;
+  overflow-x:hidden;scroll-behavior:auto;scrollbar-width:none;touch-action:pan-y;
 }
-#listaReceitas::-webkit-scrollbar {display:none;}
+#listaReceitas::-webkit-scrollbar{display:none;}
 #listaReceitas .book-spread {
-  position:relative;
-  isolation:isolate;
-  flex:0 0 100%;
-  min-width:0;
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  gap:0;
-  padding:10px;
-  overflow:visible;
-  border:1px solid #59351f;
-  border-radius:13px;
+  position:relative;isolation:isolate;flex:0 0 100%;min-width:0;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;
+  padding:9px;overflow:visible;border:1px solid #583722;border-radius:15px;
   background:
-    linear-gradient(90deg,rgba(255,255,255,.15),transparent 12%,rgba(0,0,0,.16) 49%,rgba(255,255,255,.1) 51%,transparent 88%,rgba(0,0,0,.2)),
-    linear-gradient(145deg,#875a3c 0%,#5d3824 48%,#422414 100%);
-  box-shadow:0 3px 0 #3b2113,0 11px 22px rgba(62,37,19,.24),inset 0 1px 3px rgba(255,239,211,.34);
+    repeating-linear-gradient(7deg,rgba(255,220,180,.025) 0 1px,rgba(30,14,7,.035) 1px 3px),
+    linear-gradient(90deg,rgba(255,255,255,.17),transparent 10%,rgba(0,0,0,.24) 49%,rgba(255,255,255,.14) 51%,transparent 89%,rgba(0,0,0,.23)),
+    linear-gradient(145deg,#80543a 0%,#5b3522 48%,#3f2113 100%);
+  box-shadow:0 2px 0 #351c10,0 12px 23px rgba(61,37,21,.27),inset 0 1px 3px rgba(255,239,211,.35);
 }
 #listaReceitas .book-spread::before {
-  content:"";
-  position:absolute;
-  z-index:5;
-  top:10px;bottom:10px;left:50%;
-  width:20px;
-  transform:translateX(-50%);
-  background:linear-gradient(90deg,rgba(53,29,16,.08),rgba(53,29,16,.24) 35%,rgba(255,244,220,.56) 50%,rgba(53,29,16,.18) 68%,rgba(255,255,255,.03));
+  content:"";position:absolute;z-index:8;top:9px;bottom:9px;left:50%;width:17px;transform:translateX(-50%);
+  background:linear-gradient(90deg,rgba(39,19,9,.15),rgba(39,19,9,.3) 36%,rgba(255,245,224,.65) 50%,rgba(54,29,15,.22) 66%,rgba(255,255,255,.04));
   pointer-events:none;
 }
 #listaReceitas .book-spread::after {
-  content:"";
-  position:absolute;
-  z-index:8;
-  top:10px;
-  left:calc(50% - 7px);
-  width:14px;
-  height:190px;
-  background:linear-gradient(90deg,#8f171d,#c33b3e 45%,#e06a62 52%,#8e171d);
-  clip-path:polygon(0 0,100% 0,100% 100%,50% 91%,0 100%);
-  filter:drop-shadow(2px 3px 2px rgba(30,12,6,.35));
-  pointer-events:none;
+  content:"";position:absolute;z-index:10;top:10px;left:calc(50% - 7px);width:14px;height:47%;
+  background:linear-gradient(90deg,#86191d 0%,#b52c30 28%,#d15a51 52%,#a32127 75%,#741419 100%);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 92%,0 100%);
+  filter:drop-shadow(2px 3px 2px rgba(25,9,5,.4));pointer-events:none;
 }
 #listaReceitas .book-page {
-  position:relative;
-  min-width:0;
-  height:520px;
-  overflow-y:auto;
-  padding:18px 13px 28px;
-  color:#4b3424;
-  border:0;
-  background-color:#fff9ec;
-  background-image:
-    radial-gradient(ellipse at 18% 12%,rgba(218,190,150,.16),transparent 42%),
-    radial-gradient(ellipse at 85% 88%,rgba(211,184,145,.14),transparent 45%),
+  position:relative;min-width:0;height:390px;overflow-y:auto;
+  padding:17px 12px 27px;color:#4c3525;border:0;
+  background:
+    radial-gradient(ellipse at 20% 15%,rgba(207,176,132,.14),transparent 44%),
+    radial-gradient(ellipse at 90% 90%,rgba(205,174,132,.12),transparent 43%),
     linear-gradient(180deg,#fffdf6 0%,#fff8e9 100%);
-  box-shadow:inset 0 0 20px rgba(126,86,45,.09);
-  scrollbar-width:thin;
-  scrollbar-color:#d1b48a transparent;
+  box-shadow:inset 0 0 17px rgba(126,86,45,.1);
+  scrollbar-width:thin;scrollbar-color:#d1b48a transparent;
 }
 #listaReceitas .book-page:first-child {
-  border-radius:8px 0 0 8px;
-  padding-right:18px;
-  background-image:
-    radial-gradient(ellipse at 15% 15%,rgba(218,190,150,.15),transparent 45%),
-    linear-gradient(90deg,#f0e1c8 0%,#fff9ec 10%,#fffdf6 100%);
+  border-radius:9px 0 0 9px;padding-right:17px;
+  background-image:radial-gradient(ellipse at 15% 15%,rgba(207,176,132,.14),transparent 44%),linear-gradient(90deg,#e9d9bf 0%,#fff9ec 10%,#fffdf6 100%);
 }
 #listaReceitas .book-page:last-child {
-  border-radius:0 8px 8px 0;
-  padding-left:18px;
-  background-image:
-    radial-gradient(ellipse at 85% 15%,rgba(218,190,150,.15),transparent 45%),
-    linear-gradient(270deg,#f0e1c8 0%,#fff9ec 10%,#fffdf6 100%);
+  border-radius:0 9px 9px 0;padding-left:17px;
+  background-image:radial-gradient(ellipse at 85% 15%,rgba(207,176,132,.14),transparent 44%),linear-gradient(270deg,#e9d9bf 0%,#fff9ec 10%,#fffdf6 100%);
 }
-#listaReceitas .book-page .recipe-illustration {
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  width:100%!important;
-  height:170px!important;
-  min-height:170px!important;
-  max-height:170px!important;
-  margin:0 auto 12px!important;
-  padding:7px!important;
-  overflow:visible!important;
-  border:1px solid #e6d5b8;
-  border-radius:12px;
-  background:linear-gradient(145deg,#f4ead7,#fffdf7);
-  box-shadow:0 3px 7px rgba(89,62,35,.13),inset 0 1px 4px rgba(108,72,37,.08);
+#listaReceitas .recipe-art-frame {
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:112px!important;min-height:112px!important;max-height:112px!important;
+  margin:0 auto 10px!important;padding:6px!important;overflow:hidden!important;
+  border:1px solid #e6d5b9;border-radius:9px;
+  background:linear-gradient(145deg,#f5ead6,#fffdf7);
+  box-shadow:0 2px 4px rgba(89,62,35,.16),inset 0 1px 4px rgba(108,72,37,.08);
 }
-#listaReceitas .book-page .recipe-illustration img {
-  display:block!important;
-  width:auto!important;height:auto!important;
-  max-width:100%!important;max-height:156px!important;
-  object-fit:contain!important;object-position:center!important;
+#listaReceitas .recipe-art-frame img {max-width:100%!important;max-height:100%!important;object-fit:contain!important;}
+#listaReceitas .recipe-meta {display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 6px;margin:0 0 10px;}
+#listaReceitas .recipe-meta .muted {
+  flex:0 0 100%;margin:0!important;color:#987452!important;
+  font:700 10px 'Plus Jakarta Sans',sans-serif!important;letter-spacing:.11em!important;
 }
-#listaReceitas .book-page .muted {
-  display:inline-block;
-  margin:0 0 5px!important;
-  color:#96714e!important;
-  font:700 10px 'Plus Jakarta Sans',sans-serif!important;
-  letter-spacing:.12em!important;
+#listaReceitas .recipe-meta h3 {
+  flex:0 0 100%;margin:0!important;color:#4a2918!important;
+  font:700 clamp(17px,4.2vw,22px)/1.13 'Lora',Georgia,serif!important;letter-spacing:-.025em;
 }
-#listaReceitas .book-page h3 {
-  margin:2px 0 7px!important;
-  color:#4b2a18!important;
-  font:700 clamp(17px,4vw,22px)/1.18 'Lora',Georgia,serif!important;
-  letter-spacing:-.025em;
+#listaReceitas .recipe-meta p {
+  flex:1 1 auto;margin:0!important;padding:6px 9px;border-radius:999px;
+  background:#e9ead7;color:#5d6045!important;
+  font:500 10px/1.25 'Plus Jakarta Sans',sans-serif!important;
 }
-#listaReceitas .book-page > div[style*="justify-content:space-between"] {
-  align-items:flex-start!important;
-  gap:5px!important;
+#listaReceitas .recipe-meta > span:not(.muted) {
+  flex:0 0 auto;display:inline-block;padding:6px 9px!important;
+  border:1px solid #ead8ba;border-radius:999px!important;background:#f3e4c9!important;
+  color:#795634!important;font:600 10px 'Plus Jakarta Sans',sans-serif!important;
 }
-#listaReceitas .book-page > div[style*="justify-content:space-between"] p {
-  display:inline-block;
-  margin:0!important;
-  padding:6px 9px;
-  border-radius:999px;
-  background:#e9ead7;
-  color:#5c6043!important;
-  font-size:10px!important;
-  font-weight:600!important;
-  line-height:1.25!important;
+#listaReceitas .recipe-times {
+  display:grid!important;grid-template-columns:1fr!important;gap:6px!important;margin:9px 0 13px!important;
 }
-#listaReceitas .book-page > div[style*="justify-content:space-between"] > span:not(.muted) {
-  flex-shrink:0;
-  padding:6px 9px!important;
-  border:1px solid #ead8ba;
-  border-radius:999px!important;
-  background:#f4e6cb!important;
-  color:#795634!important;
-  font-size:10px!important;
+#listaReceitas .recipe-times > div {
+  position:relative;min-height:42px;display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;
+  gap:0;padding:5px 7px 5px 38px!important;border:1px solid #dfc9ae!important;border-radius:9px!important;
+  background:rgba(255,252,245,.72)!important;text-align:left!important;
 }
-#listaReceitas .book-page [style*="display:grid"] {
-  display:grid!important;
-  grid-template-columns:1fr!important;
-  gap:7px!important;
-  margin:12px 0!important;
+#listaReceitas .recipe-times > div::before {
+  position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#9b7653;font-size:19px;line-height:1;
 }
-#listaReceitas .book-page [style*="display:grid"] > div {
-  position:relative;
-  min-height:49px;
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  justify-content:center;
-  gap:1px;
-  padding:7px 8px 7px 39px!important;
-  border:1px solid #e8d8c0!important;
-  border-radius:10px!important;
-  background:rgba(255,252,245,.76)!important;
-  text-align:left!important;
+#listaReceitas .recipe-times > div:nth-child(1)::before{content:"▣";}
+#listaReceitas .recipe-times > div:nth-child(2)::before{content:"◴";}
+#listaReceitas .recipe-times > div:nth-child(3)::before{content:"◷";}
+#listaReceitas .recipe-times strong {display:block!important;color:#56351f!important;font:700 14px 'Plus Jakarta Sans',sans-serif!important;}
+#listaReceitas .recipe-times small {display:block!important;color:#866749!important;font:500 10px 'Plus Jakarta Sans',sans-serif!important;}
+#listaReceitas .recipe-ingredients-grid {
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;margin:8px 0 12px!important;
 }
-#listaReceitas .book-page [style*="display:grid"] > div::before {
-  position:absolute;
-  left:11px;top:50%;
-  transform:translateY(-50%);
-  color:#9a7651;
-  font-size:19px;
+#listaReceitas .recipe-ingredients-grid > div {
+  padding:6px!important;border:1px solid #ecdfca;border-radius:7px;background:rgba(255,252,245,.58);
 }
-#listaReceitas .book-page [style*="display:grid"] > div:nth-child(1)::before {content:"▣";}
-#listaReceitas .book-page [style*="display:grid"] > div:nth-child(2)::before {content:"◴";}
-#listaReceitas .book-page [style*="display:grid"] > div:nth-child(3)::before {content:"◷";}
-#listaReceitas .book-page [style*="display:grid"] > div strong {
-  display:block!important;
-  color:#603b20!important;
-  font:700 14px 'Plus Jakarta Sans',sans-serif!important;
-}
-#listaReceitas .book-page [style*="display:grid"] > div small {
-  display:block!important;
-  color:#89694a!important;
-  font:500 10px 'Plus Jakarta Sans',sans-serif!important;
-}
+#listaReceitas .recipe-ingredients-grid strong {font-size:11px!important;color:#69472b;}
+#listaReceitas .recipe-ingredients-grid small {font-size:9px!important;color:#80694f;}
 #listaReceitas .book-page h4 {
-  margin:15px 0 9px!important;
-  color:#57351f!important;
-  font:700 19px 'Lora',Georgia,serif!important;
+  margin:12px 0 7px!important;color:#56351f!important;
+  font:700 17px 'Lora',Georgia,serif!important;
 }
-#listaReceitas .book-page h4:has(+ ol)::after {
-  content:"";
-  display:block;
-  width:65px;height:2px;
-  margin:8px auto 0;
-  background:linear-gradient(90deg,transparent,#c6a47b,transparent);
+#listaReceitas .recipe-prep-title {
+  margin:3px 0 20px!important;text-align:center;
+  font:700 19px 'Lora',Georgia,serif!important;color:#4b2a18!important;
 }
-#listaReceitas .book-page ol {
-  list-style:none!important;
-  counter-reset:recipe-step;
-  padding:0!important;
-  margin:0!important;
-}
-#listaReceitas .book-page ol li {
+#listaReceitas .recipe-prep-title::after {
+  content:"";display:block;width:90px;height:13px;margin:6px auto 0;
+  background:
+    radial-gradient(circle at 50% 50%,#b99a76 0 2px,transparent 2.5px),
+    linear-gradient(90deg,transparent 0%,#c7a987 22%,transparent 44%,transparent 56%,#c7a987 78%,transparent 100%);
   position:relative;
-  counter-increment:recipe-step;
-  margin:0!important;
-  padding:9px 0 9px 30px!important;
-  border-bottom:1px solid rgba(191,166,130,.38);
-  color:#4d3929;
-  font:500 12px/1.45 'Plus Jakarta Sans',sans-serif!important;
 }
-#listaReceitas .book-page ol li::before {
-  content:counter(recipe-step) ".";
-  position:absolute;
-  left:0;top:9px;
-  color:#94704b;
-  font:600 13px 'Lora',Georgia,serif;
+#listaReceitas .recipe-steps {list-style:none!important;counter-reset:recipe-step;padding:0!important;margin:0!important;}
+#listaReceitas .recipe-steps li {
+  position:relative;counter-increment:recipe-step;margin:0!important;
+  padding:7px 0 7px 24px!important;border-bottom:1px solid rgba(190,164,128,.48);
+  color:#493629;font:500 11px/1.35 'Plus Jakarta Sans',sans-serif!important;
 }
-#listaReceitas .book-page p[style*="border-top"] {
-  position:relative;
-  margin:14px 0 5px!important;
-  padding:12px 10px 11px 35px!important;
-  border:1px solid #ead9b9!important;
-  border-radius:10px;
-  background:#f6e8c9;
-  color:#725333!important;
-  font:500 11px/1.45 'Plus Jakarta Sans',sans-serif!important;
+#listaReceitas .recipe-steps li::before {
+  content:counter(recipe-step) ".";position:absolute;left:0;top:7px;
+  color:#8b6848;font:500 12px 'Lora',Georgia,serif;
 }
-#listaReceitas .book-page p[style*="border-top"]::before {
-  content:"♧";
-  position:absolute;left:11px;top:11px;
-  color:#a27b4d;font-size:17px;
+#listaReceitas .recipe-tip {
+  position:relative;margin:12px 0 5px!important;padding:9px 8px 9px 29px!important;
+  border:1px solid #ead8b5!important;border-radius:9px;background:#f5e6c3;
+  color:#705132!important;font:500 10px/1.35 'Plus Jakarta Sans',sans-serif!important;
 }
+#listaReceitas .recipe-tip::before {content:"♧";position:absolute;left:9px;top:9px;color:#a17b4e;font-size:16px;}
 #listaReceitas .book-page-number {
-  position:sticky;
-  bottom:-20px;
-  z-index:2;
-  padding:10px 0 0!important;
+  position:sticky;bottom:-20px;z-index:2;padding:8px 0 0!important;
   background:linear-gradient(transparent,#fff9ec 48%)!important;
-  color:#987654!important;
-  text-align:center;
-  font:12px 'Lora',Georgia,serif!important;
+  color:#987654!important;text-align:center;font:11px 'Lora',Georgia,serif!important;
 }
-#listaReceitas .book-page:last-child::after {
-  content:"";
-  position:sticky;
-  display:block;
-  float:right;
-  right:0;bottom:-1px;
-  width:42px;height:42px;
-  margin-top:-38px;margin-right:-18px;
+#listaReceitas .book-page-right::after {
+  content:"";position:sticky;display:block;float:right;right:0;bottom:-1px;
+  width:34px;height:34px;margin-top:-32px;margin-right:-17px;
   background:linear-gradient(135deg,#e8d6b8 0%,#fff9ec 48%,#d3b993 100%);
-  clip-path:polygon(100% 0,100% 100%,0 100%);
-  filter:drop-shadow(-2px -2px 3px rgba(89,57,29,.18));
-  pointer-events:none;
+  clip-path:polygon(100% 0,100% 100%,0 100%);filter:drop-shadow(-2px -2px 3px rgba(89,57,29,.18));
 }
-#listaReceitas .book-flip-sheet {
-  position:absolute;top:10px;bottom:10px;
-  width:calc(50% - 5px);z-index:50;
-  display:block;transform-style:preserve-3d;
-  -webkit-transform-style:preserve-3d;
-  pointer-events:none;will-change:transform;
+#listaReceitas .book-flip-sheet {position:absolute;top:9px;bottom:9px;width:calc(50% - 5px);z-index:50;display:block;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;pointer-events:none;will-change:transform;}
+#listaReceitas .book-flip-sheet.forward{right:9px;transform-origin:left center;}
+#listaReceitas .book-flip-sheet.backward{left:9px;transform-origin:right center;}
+#listaReceitas .book-flip-face{position:absolute;inset:0;overflow:hidden;padding:17px 12px 27px;border:0;background:linear-gradient(180deg,#fffdf6,#fff8e9)!important;color:#4b3424;box-shadow:0 5px 16px rgba(67,34,15,.24);backface-visibility:hidden;}
+#listaReceitas .book-flip-face.back{transform:rotateY(180deg);}
+#listaReceitas .book-flip-face h3,#listaReceitas .book-flip-face h4{color:#4b2a18!important;font-family:'Lora',Georgia,serif!important;}
+#listaReceitas .book-flip-face ol{list-style:none!important;counter-reset:recipe-step;padding:0!important;}
+#listaReceitas .book-flip-face ol li{position:relative;counter-increment:recipe-step;padding:7px 0 7px 24px;border-bottom:1px solid rgba(190,164,128,.48);}
+#listaReceitas .book-flip-face ol li::before{content:counter(recipe-step) ".";position:absolute;left:0;top:7px;color:#8b6848;}
+#receitas .book-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 0;padding:0 12px;}
+#receitas .book-nav button{width:43px;height:43px;border:2px solid #dfc9aa;border-radius:50%;background:rgba(255,252,245,.72);color:#9b7955;font-size:25px;line-height:1;box-shadow:none;}
+#receitas .book-nav button:disabled{opacity:.45;}
+#receitas .book-counter{color:#56351f;font:700 14px 'Plus Jakarta Sans',sans-serif;}
+#receitas .book-caption{margin:10px 0 0;color:#94765c;text-align:center;font:italic 13px 'Plus Jakarta Sans',sans-serif;}
+#listaReceitas .book-empty{padding:24px;text-align:center;color:#79583d;font-size:12px;}
+@media(min-width:600px){
+ #receitas>.panel{padding:30px 24px 36px;}
+ #listaReceitas .book-spread{flex-basis:min(100%,860px);padding:13px;}
+ #listaReceitas .book-page{height:590px;padding:25px 22px 32px;}
+ #listaReceitas .recipe-art-frame{height:190px!important;min-height:190px!important;max-height:190px!important;}
+ #listaReceitas .recipe-meta h3{font-size:27px!important;}
+ #listaReceitas .recipe-prep-title{font-size:25px!important;}
+ #listaReceitas .recipe-steps li{font-size:14px!important;padding-top:11px!important;padding-bottom:11px!important;}
 }
-#listaReceitas .book-flip-sheet.forward {right:10px;transform-origin:left center;}
-#listaReceitas .book-flip-sheet.backward {left:10px;transform-origin:right center;}
-#listaReceitas .book-flip-face {
-  position:absolute;inset:0;overflow:hidden;
-  padding:18px 13px 28px;
-  border:0;
-  background:linear-gradient(180deg,#fffdf6,#fff8e9)!important;
-  color:#4b3424;
-  box-shadow:0 5px 16px rgba(67,34,15,.24);
-  backface-visibility:hidden;
-}
-#listaReceitas .book-flip-face.back {transform:rotateY(180deg);}
-#listaReceitas .book-flip-face h3,#listaReceitas .book-flip-face h4 {
-  color:#4b2a18!important;
-  font-family:'Lora',Georgia,serif!important;
-}
-#listaReceitas .book-flip-face ol {list-style:none!important;counter-reset:recipe-step;padding:0!important;}
-#listaReceitas .book-flip-face ol li {
-  position:relative;counter-increment:recipe-step;
-  padding:9px 0 9px 30px;border-bottom:1px solid rgba(191,166,130,.38);
-}
-#listaReceitas .book-flip-face ol li::before {
-  content:counter(recipe-step) ".";
-  position:absolute;left:0;top:9px;color:#94704b;
-}
-#receitas .book-nav {
-  display:flex;align-items:center;justify-content:space-between;
-  gap:12px;margin:10px 0 0;padding:0 12px;
-}
-#receitas .book-nav button {
-  width:43px;height:43px;
-  border:2px solid #dfc9aa;border-radius:50%;
-  background:rgba(255,252,245,.72);
-  color:#9b7955;font-size:25px;line-height:1;
-  box-shadow:none;
-}
-#receitas .book-nav button:disabled {opacity:.45;}
-#receitas .book-counter {
-  color:#56351f;
-  font:700 14px 'Plus Jakarta Sans',sans-serif;
-}
-#receitas .book-caption {
-  margin:10px 0 0;
-  color:#94765c;
-  text-align:center;
-  font:italic 13px 'Plus Jakarta Sans',sans-serif;
-}
-#listaReceitas .book-empty {
-  padding:24px;text-align:center;color:#79583d;font-size:12px;
-}
-@media (min-width:600px) {
-  #receitas > .panel {padding:30px 24px 36px;}
-  #listaReceitas .book-spread {flex-basis:min(100%,860px);padding:13px;}
-  #listaReceitas .book-page {height:690px;padding:26px 24px 34px;}
-  #listaReceitas .book-page .recipe-illustration {height:230px!important;min-height:230px!important;max-height:230px!important;}
-  #listaReceitas .book-page .recipe-illustration img {max-height:214px!important;}
-  #listaReceitas .book-page h3 {font-size:27px!important;}
-  #listaReceitas .book-page h4 {font-size:23px!important;}
-  #listaReceitas .book-page ol li {font-size:15px!important;padding-top:12px!important;padding-bottom:12px!important;}
-}
-@media (max-width:380px) {
-  #listaReceitas .book-page {height:500px;padding:14px 9px 24px;}
-  #listaReceitas .book-page:first-child {padding-right:13px;}
-  #listaReceitas .book-page:last-child {padding-left:13px;}
-  #listaReceitas .book-page .recipe-illustration {height:135px!important;min-height:135px!important;max-height:135px!important;}
-  #listaReceitas .book-page .recipe-illustration img {max-height:122px!important;}
-  #listaReceitas .book-page h3 {font-size:16px!important;}
-  #listaReceitas .book-page h4 {font-size:16px!important;}
-  #listaReceitas .book-page ol li {font-size:10px!important;}
+@media(max-width:380px){
+ #listaReceitas .book-page{height:365px;padding:13px 9px 24px;}
+ #listaReceitas .book-page:first-child{padding-right:13px;}
+ #listaReceitas .book-page:last-child{padding-left:13px;}
+ #listaReceitas .recipe-art-frame{height:102px!important;min-height:102px!important;max-height:102px!important;}
+ #listaReceitas .recipe-meta h3{font-size:16px!important;}
+ #listaReceitas .recipe-prep-title{font-size:17px!important;}
+ #listaReceitas .recipe-steps li{font-size:10px!important;line-height:1.3!important;padding-top:6px!important;padding-bottom:6px!important;}
 }
 </style>
 </head>
@@ -2255,8 +2080,8 @@ function criarPaginaLivro(receita, indice) {
   spread.className = 'book-spread';
   const esquerda = document.createElement('div');
   const direita = document.createElement('div');
-  esquerda.className = 'book-page';
-  direita.className = 'book-page';
+  esquerda.className = 'book-page book-page-left';
+  direita.className = 'book-page book-page-right';
   let destino = esquerda;
   [...receita.childNodes].forEach(no => {
     if (no.nodeType === 1 && no.tagName === 'H4' &&
@@ -2266,32 +2091,54 @@ function criarPaginaLivro(receita, indice) {
     destino.appendChild(no.cloneNode(true));
   });
 
-  // Aplica o enquadramento diretamente nos elementos clonados da página.
-  // Assim a figura não depende das regras de CSS da receita original.
-  esquerda.querySelectorAll('.recipe-illustration').forEach(figura => {
-    figura.style.setProperty('display', 'flex', 'important');
-    figura.style.setProperty('width', '100%', 'important');
-    figura.style.setProperty('height', '112px', 'important');
-    figura.style.setProperty('min-height', '112px', 'important');
-    figura.style.setProperty('max-height', '112px', 'important');
-    figura.style.setProperty('align-items', 'center', 'important');
-    figura.style.setProperty('justify-content', 'center', 'important');
-    figura.style.setProperty('overflow', 'visible', 'important');
-    figura.style.setProperty('margin', '0 auto 8px', 'important');
+  const figura = esquerda.querySelector('.recipe-illustration');
+  if (figura) {
+    figura.classList.add('recipe-art-frame');
     const imagem = figura.querySelector('img');
     if (imagem) {
-      imagem.style.setProperty('display', 'block', 'important');
-      imagem.style.setProperty('width', 'auto', 'important');
-      imagem.style.setProperty('height', 'auto', 'important');
-      imagem.style.setProperty('max-width', '108px', 'important');
-      imagem.style.setProperty('max-height', '108px', 'important');
-      imagem.style.setProperty('object-fit', 'contain', 'important');
-      imagem.style.setProperty('object-position', 'center', 'important');
-      imagem.style.setProperty('flex', '0 0 auto', 'important');
+      imagem.style.setProperty('display','block','important');
+      imagem.style.setProperty('width','auto','important');
+      imagem.style.setProperty('height','auto','important');
+      imagem.style.setProperty('max-width','100%','important');
+      imagem.style.setProperty('max-height','100%','important');
+      imagem.style.setProperty('object-fit','contain','important');
+    }
+  }
+
+  const titulo = esquerda.querySelector('h3');
+  const categoria = titulo ? [...esquerda.querySelectorAll('span.muted')].find(el => el.compareDocumentPosition(titulo) & Node.DOCUMENT_POSITION_FOLLOWING) : esquerda.querySelector('span.muted');
+  const subtitulo = titulo ? [...esquerda.querySelectorAll('p')].find(el => el.compareDocumentPosition(titulo) & Node.DOCUMENT_POSITION_FOLLOWING) : null;
+  const rendimento = [...esquerda.querySelectorAll('span')].find(el => el !== categoria && !el.classList.contains('muted') && (el.getAttribute('style') || '').includes('border-radius'));
+  const meta = document.createElement('div');
+  meta.className = 'recipe-meta';
+  [categoria,titulo,subtitulo,rendimento].forEach(el => {
+    if (el) { el.remove(); meta.appendChild(el); }
+  });
+  if (figura && meta.childNodes.length) figura.insertAdjacentElement('afterend',meta);
+  else if (meta.childNodes.length) esquerda.prepend(meta);
+
+  const grids = [...esquerda.querySelectorAll('div[style*="display:grid"]')];
+  grids.forEach(grid => {
+    const itens = [...grid.children];
+    const rotulos = itens.map(el => (el.querySelector('small')?.textContent || '').trim().toLocaleLowerCase('pt-BR'));
+    if (itens.length === 3 && rotulos.some(t => /pré|pre|forno|tempo total|cozimento/.test(t))) {
+      grid.classList.add('recipe-times');
+      grid.querySelectorAll(':scope > div').forEach((el,i) => el.classList.add('recipe-time-card','time-'+(i+1)));
+      if (meta.parentNode) meta.insertAdjacentElement('afterend',grid);
+    } else {
+      grid.classList.add('recipe-ingredients-grid');
     }
   });
+
+  const tituloPreparo = direita.querySelector('h4');
+  if (tituloPreparo) tituloPreparo.classList.add('recipe-prep-title');
+  const lista = direita.querySelector('ol');
+  if (lista) lista.classList.add('recipe-steps');
+  const dica = direita.querySelector('p[style*="border-top"]');
+  if (dica) dica.classList.add('recipe-tip');
+
   if (!direita.childNodes.length) {
-    direita.innerHTML = '<p style="text-align:center;margin-top:45%;font-family:Georgia,serif;color:#98734f">Consulte os ingredientes na página ao lado.</p>';
+    direita.innerHTML = '<p class="recipe-empty-note">Consulte os ingredientes na página ao lado.</p>';
   }
   const rodapeEsq = document.createElement('div');
   rodapeEsq.className = 'book-page-number';
@@ -2304,7 +2151,6 @@ function criarPaginaLivro(receita, indice) {
   spread.append(esquerda, direita);
   return spread;
 }
-
 function atualizarNavegacaoLivro() {
   const total = receitasVisiveis.length;
   paginaLivroAtual = Math.max(0, Math.min(paginaLivroAtual, total - 1));
