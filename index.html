@@ -931,16 +931,57 @@ input, select {
 }
 
 
-/* ================= NOSSAS PRODUÇÕES ================= */
-#productionPosts .production-post{overflow:hidden;border:1px solid var(--card-border);border-radius:16px;background:#fffaf2;margin-bottom:14px;box-shadow:0 5px 14px rgba(75,42,15,.08)}
-#productionPosts .production-post img{display:block;width:100%;max-height:420px;object-fit:contain;background:#ead8bd}
-#productionPosts .production-post-copy{padding:13px 14px}
-#productionPosts .production-post-copy strong{display:block;color:var(--brown-dark);font-size:14px}
-#productionPosts .production-post-copy p{font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0;color:var(--brown-text)}
-#productionPosts .production-post-copy small{font-size:11px;color:var(--muted)}
-#productionPosts .production-admin-actions{display:flex;gap:8px;padding:0 14px 14px}
-#productionPosts .production-admin-actions button{flex:1}
-#productionPosts .production-empty{padding:22px 12px;text-align:center;color:var(--muted);font-size:13px;background:#fffaf2;border:1px dashed var(--card-border);border-radius:14px}
+/* ================= MURAL DE PRODUÇÕES — GRADE COMPACTA ================= */
+#producoes{padding-top:18px}
+#producoes>.back{display:none}
+.production-brand{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid #dfc8a8;border-radius:999px;background:#f7ecd9;color:#765437;font:800 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:.07em;text-transform:uppercase}
+.production-brand:before{content:"";width:7px;height:7px;border-radius:50%;background:#94643b}
+.production-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:15px 0 17px}
+.production-heading-copy{min-width:0;flex:1}
+.production-heading h2{margin:0;color:#43220f;font:700 clamp(21px,5.5vw,27px)/1.1 'Lora',Georgia,serif;letter-spacing:-.035em}
+.production-heading p{margin:5px 0 0;color:#8a7159;font:500 11px 'Plus Jakarta Sans',sans-serif}
+.production-heading-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.production-publish-open{min-height:40px;padding:0 13px;border:0;border-radius:12px;background:#43220f;color:#fff8ec;font:800 12px 'Plus Jakarta Sans',sans-serif;box-shadow:0 3px 8px rgba(67,34,15,.18)}
+.production-refresh{display:grid;place-items:center;width:40px;height:40px;border:1px solid #d9c3a3;border-radius:12px;background:#fffaf2;color:#57371f}
+.production-refresh svg{width:18px;height:18px}
+#productionPosts.production-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:0}
+#productionPosts .production-post{min-width:0;overflow:hidden;border:1px solid #e7d6bd;border-radius:15px;background:#fffaf2;box-shadow:0 4px 12px rgba(75,42,15,.075)}
+#productionPosts .production-photo-button{display:block;width:100%;aspect-ratio:1/1;padding:0;border:0;background:#ead8bd;overflow:hidden}
+#productionPosts .production-photo-button img{display:block;width:100%;height:100%;object-fit:cover}
+#productionPosts .production-post-copy{padding:9px 10px 10px}
+#productionPosts .production-post-copy strong{display:-webkit-box;overflow:hidden;color:#43220f;font:800 12px/1.35 'Plus Jakarta Sans',sans-serif;overflow-wrap:anywhere;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:2.7em}
+#productionPosts .production-post-copy .production-author{display:block;margin-top:5px;color:#82684e;font:500 10px/1.3 'Plus Jakarta Sans',sans-serif;overflow-wrap:anywhere}
+#productionPosts .production-post-copy small{display:block;margin-top:4px;color:#a18b73;font:500 9px/1.3 'Plus Jakarta Sans',sans-serif}
+#productionPosts .production-admin-actions{display:flex;gap:6px;padding:0 9px 9px}
+#productionPosts .production-admin-actions button{flex:1;min-width:0;padding:7px 5px;font-size:10px}
+#productionPosts .production-empty{grid-column:1/-1;padding:24px 14px;text-align:center;color:#80684f;font-size:12px;line-height:1.5;background:#fffaf2;border:1px dashed #dfc8a8;border-radius:14px}
+.production-admin-details{margin-top:20px!important;padding:13px 14px!important;border:1px solid #e7d6bd!important;border-radius:14px!important;background:rgba(255,250,242,.72)!important;box-shadow:none!important}
+.production-admin-details summary{color:#80684f;font-size:11px;font-weight:700;cursor:pointer}
+.production-admin-details[open] summary{margin-bottom:8px}
+.production-modal{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;padding:16px 12px calc(16px + env(safe-area-inset-bottom));background:rgba(35,20,10,.56);backdrop-filter:blur(3px)}
+.production-modal.open{display:flex}
+.production-modal-sheet{width:min(100%,520px);max-height:min(88vh,760px);overflow-y:auto;padding:19px 18px 20px;border:1px solid #e4cfb0;border-radius:22px;background:linear-gradient(180deg,#fffaf2,#f5e8d5);box-shadow:0 18px 55px rgba(25,13,5,.32)}
+.production-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+.production-modal-head h3{margin:0;color:#43220f;font:700 21px 'Lora',Georgia,serif}
+.production-modal-close{display:grid;place-items:center;width:34px;height:34px;border:1px solid #ddc8a9;border-radius:50%;background:#fffaf2;color:#5e4029;font-size:21px;line-height:1}
+.production-modal .muted{margin:0 0 12px;font-size:11px}
+.production-modal label{margin:13px 0 6px}
+.production-modal textarea{width:100%;padding:12px;border:1.5px solid #d9be96;border-radius:12px;background:#fffdf9;color:#43220f;font:500 14px 'Plus Jakarta Sans',sans-serif;resize:vertical}
+.production-modal input[type=file]{padding:10px;font-size:12px}
+.production-modal .primary{margin-top:15px}
+.production-modal .production-feedback{min-height:16px;margin:9px 0 0;font-size:11px}
+.production-lightbox{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:18px 12px calc(18px + env(safe-area-inset-bottom));background:rgba(20,12,7,.92)}
+.production-lightbox.open{display:flex}
+.production-lightbox-sheet{position:relative;width:min(100%,680px);max-height:94vh;display:flex;flex-direction:column;align-items:stretch;overflow:hidden;border-radius:16px;background:#fffaf2;box-shadow:0 18px 55px rgba(0,0,0,.4)}
+.production-lightbox-close{position:absolute;z-index:2;top:10px;right:10px;display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(255,255,255,.6);border-radius:50%;background:rgba(45,26,13,.72);color:white;font-size:23px}
+.production-lightbox-image-wrap{display:flex;align-items:center;justify-content:center;min-height:0;max-height:70vh;padding:10px;background:#21170f}
+.production-lightbox-image{display:block;max-width:100%;max-height:68vh;width:auto;height:auto;object-fit:contain}
+.production-lightbox-copy{overflow-y:auto;padding:13px 15px 16px;color:#43220f}
+.production-lightbox-copy strong{display:block;font-size:14px;line-height:1.4}
+.production-lightbox-copy p{margin:7px 0 0;color:#604832;font-size:12px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.production-lightbox-copy small{display:block;margin-top:8px;color:#967d63;font-size:10px}
+@media(max-width:360px){.production-heading{gap:7px}.production-heading h2{font-size:20px}.production-publish-open{padding:0 10px;font-size:11px}.production-heading-actions{gap:5px}}
+
 
 </style>
 </head>
@@ -1685,36 +1726,26 @@ input, select {
 
   <!-- ==================== TELA: NOSSAS PRODUÇÕES ==================== -->
   <section class="screen" id="producoes">
-    <button type="button" class="back" onclick="abrir('inicio')">&larr; Início</button>
-    <div class="panel">
-      <h2>Nossas Produções</h2>
-      <p class="muted">Um espaço para compartilhar o trabalho da nossa equipe. Todas as fotos publicadas ficam visíveis para quem acessa o aplicativo.</p>
-
-      <form id="productionForm" class="production-form" style="margin-top:16px">
-        <label for="productionName">Seu nome</label>
-        <input id="productionName" type="text" maxlength="60" placeholder="Escreva seu nome" required>
-        <label for="productionCaption" style="margin-top:12px">Legenda</label>
-        <textarea id="productionCaption" maxlength="500" rows="3" placeholder="Conte um pouco sobre essa produção (opcional)" style="width:100%;padding:13px;border:1px solid var(--card-border);border-radius:13px;background:#fffaf2;color:var(--brown-text);resize:vertical"></textarea>
-        <label for="productionPhoto" style="margin-top:12px">Foto da produção</label>
-        <input id="productionPhoto" type="file" accept="image/jpeg,image/png,image/webp" required style="width:100%;margin:8px 0 14px">
-        <button type="submit" class="primary" id="productionSubmit" style="width:100%">Publicar foto</button>
-        <p id="productionFeedback" class="muted" role="status" aria-live="polite" style="font-size:12px;margin:10px 0 0">Escolha uma foto, informe seu nome e publique.</p>
-      </form>
-    </div>
-
-    <div class="panel" style="margin-top:14px">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-        <div><h3 style="margin:0;color:var(--brown-dark)">Galeria da Padaria</h3><p class="muted" style="font-size:12px;margin:4px 0 0">As publicações mais recentes aparecem primeiro.</p></div>
-        <button type="button" class="secondary" id="refreshProductionPosts" style="padding:9px 12px">Atualizar</button>
+    <div class="production-brand">Intervalo - Padaria Loja 16</div>
+    <div class="production-heading">
+      <div class="production-heading-copy">
+        <h2>Mural de Produções</h2>
+        <p>Galeria da Padaria · Últimas postagens</p>
       </div>
-      <div id="productionPosts" style="margin-top:14px">
-        <p class="muted">Carregando publicações...</p>
+      <div class="production-heading-actions">
+        <button type="button" class="production-publish-open" id="openProductionModal">+ Publicar</button>
+        <button type="button" class="production-refresh" id="refreshProductionPosts" aria-label="Atualizar publicações" title="Atualizar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/></svg>
+        </button>
       </div>
     </div>
+    <div id="productionPosts" class="production-grid">
+      <div class="production-empty">Carregando publicações...</div>
+    </div>
 
-    <details class="panel" style="margin-top:14px">
-      <summary style="font-weight:800;color:var(--brown-dark);cursor:pointer">Acesso do administrador</summary>
-      <p class="muted" style="font-size:12px;margin:10px 0">Somente a conta administradora poderá editar ou apagar publicações. Para ativar a administração, crie sua conta e depois a liderança será autorizada.</p>
+    <details class="production-admin-details">
+      <summary>Acesso do administrador</summary>
+      <p class="muted" style="font-size:12px;margin:10px 0">Somente a conta administradora poderá editar ou apagar publicações.</p>
       <form id="productionAdminForm">
         <label for="productionAdminEmail">E-mail</label>
         <input id="productionAdminEmail" type="email" autocomplete="username" value="jastefelipe7@gmail.com" required>
@@ -1730,6 +1761,38 @@ input, select {
       <p id="productionAdminStatus" class="muted" role="status" aria-live="polite" style="font-size:12px;margin:10px 0 0">Não conectado.</p>
     </details>
   </section>
+
+  <div class="production-modal" id="productionModal" aria-hidden="true">
+    <div class="production-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="productionModalTitle">
+      <div class="production-modal-head">
+        <h3 id="productionModalTitle">Publicar produção</h3>
+        <button type="button" class="production-modal-close" id="closeProductionModal" aria-label="Fechar">×</button>
+      </div>
+      <p class="muted">Compartilhe uma foto do trabalho da equipe.</p>
+      <form id="productionForm">
+        <label for="productionName">Seu nome</label>
+        <input id="productionName" type="text" maxlength="60" placeholder="Escreva seu nome" required>
+        <label for="productionCaption">Legenda</label>
+        <textarea id="productionCaption" maxlength="500" rows="3" placeholder="Conte um pouco sobre essa produção (opcional)"></textarea>
+        <label for="productionPhoto">Foto da produção</label>
+        <input id="productionPhoto" type="file" accept="image/jpeg,image/png,image/webp" required>
+        <button type="submit" class="primary" id="productionSubmit" style="width:100%">Publicar foto</button>
+        <p id="productionFeedback" class="production-feedback muted" role="status" aria-live="polite">Escolha uma foto, informe seu nome e publique.</p>
+      </form>
+    </div>
+  </div>
+
+  <div class="production-lightbox" id="productionLightbox" aria-hidden="true">
+    <div class="production-lightbox-sheet" role="dialog" aria-modal="true" aria-label="Visualização da produção">
+      <button type="button" class="production-lightbox-close" id="closeProductionLightbox" aria-label="Fechar">×</button>
+      <div class="production-lightbox-image-wrap"><img class="production-lightbox-image" id="productionLightboxImage" alt=""></div>
+      <div class="production-lightbox-copy">
+        <strong id="productionLightboxCaption"></strong>
+        <p id="productionLightboxAuthor"></p>
+        <small id="productionLightboxDate"></small>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== TELA MAIS OPÇÕES ==================== -->
   <section class="screen" id="mais">
@@ -2528,24 +2591,55 @@ function productionEscape(value) {
 function productionPublicUrl(path) {
   return productionSupabase.storage.from('productions').getPublicUrl(path).data.publicUrl;
 }
+function productionFormatDate(value) {
+  const d = new Date(value);
+  const pad = n => String(n).padStart(2,'0');
+  return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+' • '+pad(d.getHours())+':'+pad(d.getMinutes());
+}
+function productionOpenLightbox(post) {
+  const url = productionPublicUrl(post.image_path);
+  document.getElementById('productionLightboxImage').src = url;
+  document.getElementById('productionLightboxImage').alt = post.caption || 'Produção da Padaria';
+  document.getElementById('productionLightboxCaption').textContent = post.caption || 'Produção da Padaria';
+  document.getElementById('productionLightboxAuthor').textContent = 'Por ' + (post.person_name || 'Equipe da Padaria');
+  document.getElementById('productionLightboxDate').textContent = productionFormatDate(post.created_at);
+  const lightbox = document.getElementById('productionLightbox');
+  lightbox.classList.add('open'); lightbox.setAttribute('aria-hidden','false');
+}
+function productionCloseLightbox() {
+  const lightbox = document.getElementById('productionLightbox');
+  lightbox.classList.remove('open'); lightbox.setAttribute('aria-hidden','true');
+  document.getElementById('productionLightboxImage').src = '';
+}
+function productionOpenModal() {
+  const modal = document.getElementById('productionModal');
+  modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
+}
+function productionCloseModal() {
+  const modal = document.getElementById('productionModal');
+  modal.classList.remove('open'); modal.setAttribute('aria-hidden','true');
+}
 async function productionLoadPosts() {
   const area = document.getElementById('productionPosts');
   if (!area) return;
-  area.innerHTML = '<p class="muted">Carregando publicações...</p>';
+  area.classList.add('production-grid');
+  area.innerHTML = '<div class="production-empty">Carregando publicações...</div>';
   const { data, error } = await productionSupabase
     .from('production_posts')
     .select('id,person_name,caption,image_path,created_at')
     .order('created_at', { ascending: false });
   if (error) {
-    area.innerHTML = '<div class="production-empty">Não foi possível carregar as fotos agora. Toque em Atualizar para tentar novamente.</div>';
+    area.innerHTML = '<div class="production-empty">Não foi possível carregar as fotos agora. Toque em atualizar para tentar novamente.</div>';
     return;
   }
   if (!data || !data.length) {
     area.innerHTML = '<div class="production-empty">Ainda não há fotos publicadas. Seja a primeira pessoa a compartilhar uma produção!</div>';
     return;
   }
-  area.innerHTML = data.map(post => {
-    const date = new Date(post.created_at).toLocaleString('pt-BR', {dateStyle:'short',timeStyle:'short'});
+  area.innerHTML = data.map((post,index) => {
+    const date = productionFormatDate(post.created_at);
+    const title = post.caption || 'Produção da Padaria';
+    const imageUrl = productionEscape(productionPublicUrl(post.image_path));
     const adminActions = productionAdmin ? `
       <div class="production-admin-actions">
         <button type="button" class="secondary" data-production-edit="${post.id}">Editar</button>
@@ -2553,15 +2647,20 @@ async function productionLoadPosts() {
       </div>` : '';
     return `
       <article class="production-post">
-        <img src="${productionEscape(productionPublicUrl(post.image_path))}" alt="Produção publicada por ${productionEscape(post.person_name)}" loading="lazy">
+        <button type="button" class="production-photo-button" data-production-view="${index}" aria-label="Ampliar foto: ${productionEscape(title)}">
+          <img src="${imageUrl}" alt="${productionEscape(title)}" loading="lazy">
+        </button>
         <div class="production-post-copy">
-          <strong>${productionEscape(post.person_name)}</strong>
-          ${post.caption ? '<p>' + productionEscape(post.caption) + '</p>' : ''}
+          <strong title="${productionEscape(title)}">${productionEscape(title)}</strong>
+          <span class="production-author">Por ${productionEscape(post.person_name)}</span>
           <small>${productionEscape(date)}</small>
         </div>
         ${adminActions}
       </article>`;
   }).join('');
+  area.querySelectorAll('[data-production-view]').forEach(button => {
+    button.addEventListener('click', () => productionOpenLightbox(data[Number(button.dataset.productionView)]));
+  });
   area.querySelectorAll('[data-production-edit]').forEach(button => {
     button.addEventListener('click', () => productionEditPost(button.dataset.productionEdit, data));
   });
@@ -2609,26 +2708,63 @@ productionSupabase.auth.onAuthStateChange((_event, session) => {
   setTimeout(() => productionUpdateAdminState(session), 0);
 });
 
+async function productionCompressImage(file) {
+  const maxSide = 1600;
+  const quality = 0.78;
+  let source;
+  if ('createImageBitmap' in window) {
+    source = await createImageBitmap(file);
+  } else {
+    source = await new Promise((resolve,reject) => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Não foi possível abrir a imagem.')); };
+      img.src = url;
+    });
+  }
+  const width = source.width || source.naturalWidth;
+  const height = source.height || source.naturalHeight;
+  const scale = Math.min(1,maxSide/Math.max(width,height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1,Math.round(width*scale));
+  canvas.height = Math.max(1,Math.round(height*scale));
+  const context = canvas.getContext('2d',{alpha:false});
+  context.fillStyle = '#ffffff'; context.fillRect(0,0,canvas.width,canvas.height);
+  context.drawImage(source,0,0,canvas.width,canvas.height);
+  if (source.close) source.close();
+  const blob = await new Promise(resolve => canvas.toBlob(resolve,'image/jpeg',quality));
+  if (!blob) throw new Error('Falha ao preparar a foto.');
+  return new File([blob],'producao-'+Date.now()+'.jpg',{type:'image/jpeg',lastModified:Date.now()});
+}
 document.getElementById('productionForm').addEventListener('submit', async event => {
   event.preventDefault();
   const name = document.getElementById('productionName').value.trim();
   const caption = document.getElementById('productionCaption').value.trim();
-  const file = document.getElementById('productionPhoto').files[0];
+  const originalFile = document.getElementById('productionPhoto').files[0];
   const button = document.getElementById('productionSubmit');
-  if (!name || !file) { productionFeedback('Informe seu nome e escolha uma foto.', true); return; }
-  if (!['image/jpeg','image/png','image/webp'].includes(file.type)) {
+  if (!name || !originalFile) { productionFeedback('Informe seu nome e escolha uma foto.', true); return; }
+  if (!['image/jpeg','image/png','image/webp'].includes(originalFile.type)) {
     productionFeedback('Use uma imagem JPG, PNG ou WebP.', true); return;
   }
-  if (file.size > 10 * 1024 * 1024) {
-    productionFeedback('A foto deve ter no máximo 10 MB.', true); return;
-  }
   button.disabled = true;
+  button.textContent = 'Preparando...';
+  productionFeedback('Redimensionando e comprimindo a foto no aparelho...');
+  let file;
+  try { file = await productionCompressImage(originalFile); }
+  catch(error) {
+    productionFeedback('Não foi possível preparar a foto. Tente outra imagem.', true);
+    button.disabled = false; button.textContent = 'Publicar foto'; return;
+  }
+  if (file.size > 2 * 1024 * 1024) {
+    productionFeedback('A imagem ainda ficou muito grande. Escolha outra foto.', true);
+    button.disabled = false; button.textContent = 'Publicar foto'; return;
+  }
   button.textContent = 'Publicando...';
-  productionFeedback('Enviando sua foto. Aguarde...');
-  const extension = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
-  const path = 'productions/' + Date.now() + '-' + Math.random().toString(36).slice(2) + '.' + extension;
+  productionFeedback('Enviando foto otimizada ('+(file.size/1024).toFixed(0)+' KB)...');
+  const path = 'productions/' + Date.now() + '-' + Math.random().toString(36).slice(2) + '.jpg';
   const { error: uploadError } = await productionSupabase.storage.from('productions')
-    .upload(path, file, {cacheControl:'3600',upsert:false,contentType:file.type});
+    .upload(path, file, {cacheControl:'3600',upsert:false,contentType:'image/jpeg'});
   if (uploadError) {
     productionFeedback('Não foi possível enviar a foto. Tente novamente.', true);
     button.disabled = false; button.textContent = 'Publicar foto'; return;
@@ -2642,9 +2778,16 @@ document.getElementById('productionForm').addEventListener('submit', async event
   event.target.reset();
   productionFeedback('Foto publicada! Ela já está visível na galeria.');
   button.disabled = false; button.textContent = 'Publicar foto';
+  productionCloseModal();
   await productionLoadPosts();
 });
 document.getElementById('refreshProductionPosts').addEventListener('click', productionLoadPosts);
+document.getElementById('openProductionModal').addEventListener('click',productionOpenModal);
+document.getElementById('closeProductionModal').addEventListener('click',productionCloseModal);
+document.getElementById('productionModal').addEventListener('click',event=>{if(event.target.id==='productionModal')productionCloseModal();});
+document.getElementById('closeProductionLightbox').addEventListener('click',productionCloseLightbox);
+document.getElementById('productionLightbox').addEventListener('click',event=>{if(event.target.id==='productionLightbox')productionCloseLightbox();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'){productionCloseModal();productionCloseLightbox();}});
 
 document.getElementById('productionAdminForm').addEventListener('submit', async event => {
   event.preventDefault();
