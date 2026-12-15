@@ -1112,7 +1112,7 @@ input, select {
       <p class="muted">Descubra seu horário de retorno.</p>
 
       <label for="saida">Horário de saída</label>
-      <input id="saida" type="time" value="14:00">
+      <input id="saida" type="text" inputmode="numeric" pattern="[0-9]{2}:[0-9]{2}" maxlength="5" placeholder="HH:MM" value="14:00" autocomplete="off" aria-describedby="saidaAjuda">
 
       <p class="muted" style="margin-top:10px;margin-bottom:0">Intervalo padrão da Padaria: <strong>1h36</strong>.</p>
 
@@ -1982,12 +1982,32 @@ function fmt(n) {
   return String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
 }
 
+function formatarHorarioSaida(valor) {
+  const digitos = valor.replace(/\D/g, '').slice(0, 4);
+  if (digitos.length <= 2) return digitos;
+  return digitos.slice(0, 2) + ':' + digitos.slice(2);
+}
+
+document.getElementById('saida').addEventListener('input', (event) => {
+  event.target.value = formatarHorarioSaida(event.target.value);
+});
+
 function calcularIntervalo() {
-  const t = parseTime('saida');
-  if (t === null) {
-    alert('Informe o horário de saída.');
+  const valor = document.getElementById('saida').value;
+  const correspondencia = /^(\\d{2}):(\\d{2})$/.exec(valor);
+  if (!correspondencia) {
+    alert('Digite o horário no formato HH:MM, por exemplo 14:00.');
+    document.getElementById('saida').focus();
     return;
   }
+  const hora = Number(correspondencia[1]);
+  const minuto = Number(correspondencia[2]);
+  if (hora > 23 || minuto > 59) {
+    alert('Informe um horário válido entre 00:00 e 23:59.');
+    document.getElementById('saida').focus();
+    return;
+  }
+  const t = hora * 60 + minuto;
   const retorno = fmt(t + minutos);
   document.getElementById('retorno').textContent = retorno;
   document.getElementById('detalhe').textContent =
