@@ -1994,7 +1994,7 @@ document.getElementById('saida').addEventListener('input', (event) => {
 
 function calcularIntervalo() {
   const valor = document.getElementById('saida').value;
-  const correspondencia = /^(\\d{2}):(\\d{2})$/.exec(valor);
+  const correspondencia = /^(\d{2}):(\d{2})$/.exec(valor);
   if (!correspondencia) {
     alert('Digite o horário no formato HH:MM, por exemplo 14:00.');
     document.getElementById('saida').focus();
