@@ -413,6 +413,29 @@ main {
 }
 
 /* ================= INTERNAL SCREENS ================= */
+.help-intro{margin:4px 0 18px;padding:22px 18px 20px;border:1px solid #e2cba8;border-radius:22px;background:linear-gradient(145deg,#fffaf1,#f2e2c9);text-align:center;box-shadow:0 5px 16px rgba(67,34,15,.07)}
+.help-intro-icon{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 10px;border-radius:17px;background:#ead7b9;color:#805b38}
+.help-intro-icon svg{width:30px;height:30px}
+.help-eyebrow{color:#98734e;font:800 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:.16em}
+.help-intro h2{margin:5px 0 7px;color:#4b2d19;font:700 25px 'Lora',Georgia,serif}
+.help-intro p{max-width:440px;margin:0 auto;color:#80694f;font:500 13px/1.55 'Plus Jakarta Sans',sans-serif}
+.help-list{display:grid;gap:10px}
+.help-item{overflow:hidden;border:1px solid #e4cda9;border-radius:16px;background:#fffaf2;box-shadow:0 3px 10px rgba(67,34,15,.045)}
+.help-item summary{display:flex;align-items:center;gap:12px;padding:14px 13px;cursor:pointer;list-style:none}
+.help-item summary::-webkit-details-marker{display:none}
+.help-symbol{display:grid;place-items:center;flex:0 0 35px;width:35px;height:35px;border-radius:11px;background:#f0e2cc;color:#896744;font:800 11px 'Plus Jakarta Sans',sans-serif}
+.help-item summary strong{display:block;color:#553820;font:700 13px 'Plus Jakarta Sans',sans-serif}
+.help-item summary small{display:block;margin-top:3px;color:#927a5e;font:500 11px 'Plus Jakarta Sans',sans-serif}
+.help-chevron{margin-left:auto;color:#98734e;font-size:20px;transition:transform .2s}
+.help-item[open] .help-chevron{transform:rotate(180deg)}
+.help-content{padding:0 16px 14px 60px;color:#6f5942;font:500 12px/1.65 'Plus Jakarta Sans',sans-serif}
+.help-content p{margin:0 0 8px}
+.help-content p:last-child{margin-bottom:0}
+.help-content strong{color:#563a22;font-weight:800}
+.help-footer{margin:16px 0 8px;padding:16px;border-radius:16px;background:#f2e7d6;color:#70583f;text-align:center}
+.help-footer strong{color:#624329;font:700 13px 'Lora',Georgia,serif}
+.help-footer p{margin:6px 0 0;font:500 11px/1.55 'Plus Jakarta Sans',sans-serif}
+
 .screen { display: none; padding-top: 14px; }
 .screen.active { display: block; }
 #inicio.screen { padding-top: 0; }
@@ -1093,6 +1116,22 @@ input, select {
       </div>
     </div>
 
+      <!-- 7. Ajuda e como usar -->
+      <div class="app-card" onclick="abrir('ajuda')">
+        <div class="card-main">
+          <div class="card-3d-icon" style="background:linear-gradient(145deg,#f4e6cf,#dfc29a);color:#795532;">
+            <svg viewBox="0 0 64 64" width="48" height="48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M32 8 53 16v16c0 13-9 21-21 25C20 53 11 45 11 32V16L32 8Z" fill="#fff8ed" stroke="#9a744b"/>
+              <path d="M25 25a7 7 0 1 1 12 5c-3 2-5 3-5 7"/><path d="M32 44h.02" stroke-width="5"/>
+            </svg>
+          </div>
+          <div class="card-text">
+            <div class="card-title-row"><h3>Ajuda e como usar</h3><span class="orange-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span></div>
+            <p>Entenda como funciona cada ferramenta do aplicativo.</p>
+          </div>
+        </div>
+      </div>
+
     <!-- Banner de Aviso Importante -->
     <div class="notice-banner" onclick="abrir('comunicados')">
       <svg class="notice-icon" viewBox="0 0 64 64" fill="none">
@@ -1630,6 +1669,26 @@ input, select {
       </div>
     </div>
   </section>
+  <!-- ==================== AJUDA E COMO USAR ==================== -->
+  <section class="screen" id="ajuda">
+    <button type="button" class="back" onclick="abrir('inicio')">&larr; Início</button>
+    <div class="help-intro">
+      <div class="help-intro-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.2 1-1.8 1.4-1.8 3"/><path d="M12 17h.01"/></svg></div>
+      <span class="help-eyebrow">GUIA DO APLICATIVO</span>
+      <h2>Ajuda e como usar</h2>
+      <p>Veja para que serve cada ferramenta e como aproveitar os recursos do dia a dia da Padaria.</p>
+    </div>
+    <div class="help-list">
+      <details class="help-item"><summary><span class="help-symbol">01</span><span><strong>Calculadora de Intervalo</strong><small>Consulte seu horário de retorno.</small></span><span class="help-chevron">⌄</span></summary><div class="help-content"><p>Informe o horário em que você saiu para o intervalo. O aplicativo calcula automaticamente o horário de retorno, considerando o intervalo padrão de <strong>1 hora e 36 minutos</strong>.</p><p>Digite no formato HH:MM. Exemplo: saída às 14:00, retorno às 15:36.</p></div></details>
+      <details class="help-item"><summary><span class="help-symbol">02</span><span><strong>Escala Semanal</strong><small>Confira folgas e domingos.</small></span><span class="help-chevron">⌄</span></summary><div class="help-content"><p>Consulte a programação da equipe na escala de <strong>folgas variáveis</strong> e na escala de <strong>domingos</strong>. Use as abas para alternar entre as visualizações e confira os nomes e os dias programados.</p><p>Consulte sempre a escala atualizada para confirmar sua programação.</p></div></details>
+      <details class="help-item"><summary><span class="help-symbol">03</span><span><strong>Calculadora de Jornada</strong><small>Calcule seu horário de saída.</small></span><span class="help-chevron">⌄</span></summary><div class="help-content"><p>Informe seu horário de entrada para calcular a previsão de saída, considerando <strong>8 horas e 24 minutos de trabalho</strong> e <strong>1 hora e 36 minutos de intervalo</strong>.</p><p>Se preferir, informe também o início e o fim do intervalo. Assim, o cálculo considera os horários informados.</p></div></details>
+      <details class="help-item"><summary><span class="help-symbol">04</span><span><strong>Livro de Receitas</strong><small>Encontre e consulte preparações.</small></span><span class="help-chevron">⌄</span></summary><div class="help-content"><p>Escolha uma categoria para organizar as receitas ou use o campo de pesquisa para procurar pelo <strong>nome da receita</strong>.</p><p>Deslize as páginas ou use as setas para avançar e voltar. Consulte o rendimento, os tempos, os ingredientes e o modo de preparo.</p></div></details>
+      <details class="help-item"><summary><span class="help-symbol">05</span><span><strong>Mural de Comunicados</strong><small>Avisos e orientações da equipe.</small></span><span class="help-chevron">⌄</span></summary><div class="help-content"><p>Acesse o mural para ler comunicados, lembretes e orientações publicados para a equipe da Padaria. Consulte essa área regularmente para não perder avisos importantes.</p></div></details>
+      <details class="help-item"><summary><span class="help-symbol">06</span><span><strong>Pesquisa de Códigos da Balança</strong><small>Pesquise produtos e códigos.</small></span><span class="help-chevron">⌄</span></summary><div class="help-content"><p>Digite o nome do produto ou o código para localizar o cadastro. Quando disponível, você pode copiar o código e favoritar produtos para encontrá-los com mais facilidade depois.</p></div></details>
+    </div>
+    <div class="help-footer"><strong>Uma ajuda para a rotina de todos!</strong><p>Este aplicativo reúne ferramentas de consulta para facilitar o dia a dia da equipe. Em caso de dúvida sobre horários, escalas ou orientações, confirme com a liderança.</p></div>
+  </section>
+
 </main>
 
 <!-- ==================== MENU INFERIOR FIXO ==================== -->
