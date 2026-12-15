@@ -1669,7 +1669,7 @@ input, select {
 
   <!-- ==================== TELA: NOSSAS PRODUÇÕES ==================== -->
   <section class="screen" id="producoes">
-    <button type="button" class="back" onclick="abrir('inicio')">&larr; Início</button>
+    <button type="button" class="back" onclick="abrir('mais')">&larr; Mais opções</button>
     <div class="panel">
       <h2>Nossas Produções</h2>
       <p class="muted">Um espaço para compartilhar o trabalho da nossa equipe. Todas as fotos publicadas ficam visíveis para quem acessa o aplicativo.</p>
@@ -1721,8 +1721,14 @@ input, select {
     <div class="panel">
       <h2>Mais opções</h2>
       <p class="muted">Acesse outras ferramentas e recursos da Padaria.</p>
-      <button type="button" class="secondary" style="width:100%;text-align:left;padding:15px" onclick="abrir('codigos')">
+      <button type="button" class="secondary" style="width:100%;text-align:left;padding:15px;margin-bottom:10px" onclick="abrir('codigos')">
         ⚖️ &nbsp; Pesquisa de códigos da balança
+      </button>
+      <button type="button" class="secondary" style="width:100%;text-align:left;padding:15px;margin-bottom:10px" onclick="abrir('producoes')">
+        📸 &nbsp; Nossas Produções
+      </button>
+      <button type="button" class="secondary" style="width:100%;text-align:left;padding:15px" onclick="abrir('ajuda')">
+        ❔ &nbsp; Ajuda e como usar
       </button>
     </div>
   </section>
@@ -1745,7 +1751,7 @@ input, select {
   </section>
   <!-- ==================== AJUDA E COMO USAR ==================== -->
   <section class="screen" id="ajuda">
-    <button type="button" class="back" onclick="abrir('inicio')">&larr; Início</button>
+    <button type="button" class="back" onclick="abrir('mais')">&larr; Mais opções</button>
     <div class="help-intro">
       <div class="help-intro-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.2 1-1.8 1.4-1.8 3"/><path d="M12 17h.01"/></svg></div>
       <span class="help-eyebrow">GUIA DO APLICATIVO</span>
@@ -1759,7 +1765,7 @@ input, select {
       <details class="help-item"><summary><span class="help-symbol">04</span><span><strong>Livro de Receitas</strong><small>Encontre e consulte preparações.</small></span><span class="help-chevron">⌄</span></summary><div class="help-content"><p>Escolha uma categoria para organizar as receitas ou use o campo de pesquisa para procurar pelo <strong>nome da receita</strong>.</p><p>Deslize as páginas ou use as setas para avançar e voltar. Consulte o rendimento, os tempos, os ingredientes e o modo de preparo.</p></div></details>
       <details class="help-item"><summary><span class="help-symbol">05</span><span><strong>Mural de Comunicados</strong><small>Avisos e orientações da equipe.</small></span><span class="help-chevron">⌄</span></summary><div class="help-content"><p>Acesse o mural para ler comunicados, lembretes e orientações publicados para a equipe da Padaria. Consulte essa área regularmente para não perder avisos importantes.</p></div></details>
       <details class="help-item"><summary><span class="help-symbol">06</span><span><strong>Pesquisa de Códigos da Balança</strong><small>Pesquise produtos e códigos.</small></span><span class="help-chevron">⌄</span></summary><div class="help-content"><p>Digite o nome do produto ou o código para localizar o cadastro. Quando disponível, você pode copiar o código e favoritar produtos para encontrá-los com mais facilidade depois.</p></div></details>
-      <details class="help-item"><summary><span class="help-symbol">07</span><span><strong>Nossas Produções</strong><small>Compartilhe fotos da Padaria.</small></span><span class="help-chevron">⌄</span></summary><div class="help-content"><p>Informe seu nome, escolha uma foto e escreva uma legenda se desejar. As publicações ficam visíveis para todos que acessam o aplicativo. Quem publica não pode editar nem apagar a própria publicação; essas ações ficam reservadas à conta administradora.</p></div></details>
+      <details class="help-item"><summary><span class="help-symbol">07</span><span><strong>Nossas Produções</strong><small>Compartilhe e veja fotos da equipe.</small></span><span class="help-chevron">⌄</span></summary><div class="help-content"><p>Entre em <strong>Mais → Nossas Produções</strong>. Informe seu nome, escolha uma foto da produção e, se quiser, escreva uma legenda antes de publicar. As fotos ficam em uma galeria compartilhada e podem ser vistas por todos que acessam o aplicativo.</p><p>Depois de publicar, o autor não consegue editar nem apagar a própria publicação. A edição e a exclusão ficam reservadas à conta administradora.</p></div></details>
     </div>
     <div class="help-footer"><strong>Uma ajuda para a rotina de todos!</strong><p>Este aplicativo reúne ferramentas de consulta para facilitar o dia a dia da equipe. Em caso de dúvida sobre horários, escalas ou orientações, confirme com a liderança.</p></div>
   </section>
