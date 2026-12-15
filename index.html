@@ -894,16 +894,53 @@ input, select {
   color:#9c8263;text-align:center;font:11px 'Lora',Georgia,serif;pointer-events:none;
 }
 
-/* Animação 3D de virar página puxando/deslizando */
-#listaReceitas .book-flip-sheet{position:absolute;top:4.6%;bottom:4.2%;width:44.6%;z-index:50;display:block;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;pointer-events:none;will-change:transform}
+/* Animação 3D realista de virar página */
+#listaReceitas .book-spread{
+  transform-style:preserve-3d;
+  -webkit-transform-style:preserve-3d;
+}
+#listaReceitas .book-flip-sheet{
+  position:absolute;top:4.6%;bottom:4.2%;width:44.6%;z-index:50;
+  transform-style:preserve-3d;-webkit-transform-style:preserve-3d;
+  pointer-events:none;will-change:transform;
+}
 #listaReceitas .book-flip-sheet.forward{right:5.4%;transform-origin:left center}
 #listaReceitas .book-flip-sheet.backward{left:5.4%;transform-origin:right center}
-#listaReceitas .book-flip-face{position:absolute;inset:0;overflow:hidden;padding:8px 12px 26px;background:linear-gradient(180deg,#fcf5e6,#f6ead2)!important;color:#4b3424;border-radius:6px;box-shadow:0 5px 16px rgba(67,41,21,.25);backface-visibility:hidden}
+
+#listaReceitas .book-flip-face{
+  position:absolute;inset:0;overflow:hidden;
+  padding:8px 10px 26px;
+  background:linear-gradient(180deg,#fcf5e6 0%,#f6ead2 100%)!important;
+  color:#4a3322;border-radius:6px;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  transform-style:preserve-3d;-webkit-transform-style:preserve-3d;
+}
+#listaReceitas .book-flip-face.is-left{padding-right:15px}
+#listaReceitas .book-flip-face.is-right{padding-left:16px}
 #listaReceitas .book-flip-face.back{transform:rotateY(180deg)}
-#listaReceitas .book-flip-face h3,#listaReceitas .book-flip-face h4{color:#4b2a18!important;font-family:'Lora',Georgia,serif!important}
-#listaReceitas .book-flip-face ol{list-style:none!important;counter-reset:recipe-step;padding:0!important}
-#listaReceitas .book-flip-face ol li{position:relative;counter-increment:recipe-step;padding:7px 0 7px 18px;border-bottom:1px solid rgba(196,174,140,.55)}
-#listaReceitas .book-flip-face ol li:before{content:counter(recipe-step) ".";position:absolute;left:0;top:7px;color:#8f6d4b}
+
+/* Sombra realista perto da lombada do livro durante o giro */
+#listaReceitas .book-flip-sheet.forward .book-flip-face.front::after,
+#listaReceitas .book-flip-sheet.backward .book-flip-face.back::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(45,24,10,.16) 0%,rgba(45,24,10,.03) 14%,transparent 35%);
+}
+#listaReceitas .book-flip-sheet.forward .book-flip-face.back::after,
+#listaReceitas .book-flip-sheet.backward .book-flip-face.front::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(270deg,rgba(45,24,10,.16) 0%,rgba(45,24,10,.03) 14%,transparent 35%);
+}
+
+@media(min-width:600px){
+  #listaReceitas .book-flip-face{padding:16px 18px 32px}
+  #listaReceitas .book-flip-face.is-left{padding-right:22px}
+  #listaReceitas .book-flip-face.is-right{padding-left:24px}
+}
+@media(max-width:380px){
+  #listaReceitas .book-flip-face{padding:6px 7px 22px}
+  #listaReceitas .book-flip-face.is-left{padding-right:11px}
+  #listaReceitas .book-flip-face.is-right{padding-left:12px}
+}
 
 #receitas .book-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 0;padding:0 16px}
 #receitas .book-nav button{width:44px;height:44px;border:1px solid #d8c3a4;border-radius:50%;background:#fffaf1;color:#8e6e4d;font-size:26px;line-height:1;box-shadow:0 3px 8px rgba(87,55,25,.12)}
@@ -2366,11 +2403,17 @@ function atualizarNavegacaoLivro() {
   anteriorLivro.disabled = paginaLivroAtual <= 0;
   proximaLivro.disabled = paginaLivroAtual >= total - 1;
 }
-function irParaPaginaLivro(indice) {
+function irParaPaginaLivro(indice, instantaneo = false) {
   if (!receitasVisiveis.length) return;
   paginaLivroAtual = Math.max(0, Math.min(indice, receitasVisiveis.length - 1));
   const pagina = livro.querySelectorAll('.book-spread')[paginaLivroAtual];
-  if (pagina) { const primeira = livro.querySelector('.book-spread'); livro.scrollTo({left:pagina.offsetLeft - (primeira ? primeira.offsetLeft : 0),behavior:'smooth'}); }
+  if (pagina) {
+    const primeira = livro.querySelector('.book-spread');
+    livro.scrollTo({
+      left: pagina.offsetLeft - (primeira ? primeira.offsetLeft : 0),
+      behavior: instantaneo ? 'auto' : 'smooth'
+    });
+  }
   atualizarNavegacaoLivro();
 }
 function renderizarLivro() {
@@ -2424,52 +2467,90 @@ function virarPaginaLivro(direcao) {
   if (viradaEmAndamento) return;
   const destino = paginaLivroAtual + direcao;
   if (destino < 0 || destino >= receitasVisiveis.length) return;
+
   const spreads = [...livro.querySelectorAll('.book-spread')];
   const atual = spreads[paginaLivroAtual];
   const vizinha = spreads[destino];
   if (!atual || !vizinha) { irParaPaginaLivro(destino); return; }
 
+  const paginasAtuais = atual.querySelectorAll('.book-page');
+  const paginasVizinhas = vizinha.querySelectorAll('.book-page');
+
   const folha = document.createElement('div');
   folha.className = 'book-flip-sheet ' + (direcao > 0 ? 'forward' : 'backward');
+
   const frente = document.createElement('div');
-  frente.className = 'book-flip-face front';
+  frente.className = 'book-flip-face front ' + (direcao > 0 ? 'is-right' : 'is-left');
+
   const verso = document.createElement('div');
-  verso.className = 'book-flip-face back';
-  const paginaFrente = atual.querySelectorAll('.book-page')[direcao > 0 ? 1 : 0];
-  const paginaVerso = vizinha.querySelectorAll('.book-page')[direcao > 0 ? 0 : 1];
-  if (paginaFrente) frente.innerHTML = paginaFrente.innerHTML;
-  if (paginaVerso) verso.innerHTML = paginaVerso.innerHTML;
+  verso.className = 'book-flip-face back ' + (direcao > 0 ? 'is-left' : 'is-right');
+
+  // Frente da folha = página que está sendo levantada
+  // Verso da folha = página oposta da receita de destino
+  const paginaFrente = paginasAtuais[direcao > 0 ? 1 : 0];
+  const paginaVerso = paginasVizinhas[direcao > 0 ? 0 : 1];
+
+  if (paginaFrente) {
+    frente.innerHTML = paginaFrente.innerHTML;
+    frente.scrollTop = paginaFrente.scrollTop;
+  }
+  if (paginaVerso) {
+    verso.innerHTML = paginaVerso.innerHTML;
+  }
+
+  // Revela por baixo da folha que levantou o lado correspondente da nova receita!
+  const ladoRevelado = paginasAtuais[direcao > 0 ? 1 : 0];
+  const novoConteudoPorBaixo = paginasVizinhas[direcao > 0 ? 1 : 0];
+  const htmlOriginalPorBaixo = ladoRevelado ? ladoRevelado.innerHTML : '';
+  const scrollOriginalPorBaixo = ladoRevelado ? ladoRevelado.scrollTop : 0;
+
+  if (ladoRevelado && novoConteudoPorBaixo) {
+    ladoRevelado.innerHTML = novoConteudoPorBaixo.innerHTML;
+    ladoRevelado.scrollTop = 0;
+  }
+
   folha.append(frente, verso);
-  atual.style.perspective = '1400px';
+  atual.style.perspective = '1600px';
   atual.appendChild(folha);
 
   viradaEmAndamento = true;
   anteriorLivro.disabled = true;
   proximaLivro.disabled = true;
-  const inicio = direcao > 0 ? 0 : 0;
+
   const fim = direcao > 0 ? -180 : 180;
+  const sombraPico = direcao > 0
+    ? '-14px 8px 22px rgba(40,20,8,.28)'
+    : '14px 8px 22px rgba(40,20,8,.28)';
+
+  const finalizarVirada = () => {
+    // Troca instantaneamente para o spread real de destino antes de remover a folha 3D
+    irParaPaginaLivro(destino, true);
+    if (ladoRevelado) {
+      ladoRevelado.innerHTML = htmlOriginalPorBaixo;
+      ladoRevelado.scrollTop = scrollOriginalPorBaixo;
+    }
+    folha.remove();
+    atual.style.perspective = '';
+    viradaEmAndamento = false;
+    atualizarNavegacaoLivro();
+  };
+
   if (typeof folha.animate === 'function') {
     const animacao = folha.animate([
-      { transform: 'rotateY(' + inicio + 'deg)', boxShadow: '0 0 0 rgba(40,20,8,0)' },
-      { offset: .38, boxShadow: (direcao > 0 ? '-18px' : '18px') + ' 7px 24px rgba(40,20,8,.32)' },
+      { transform: 'rotateY(0deg)', boxShadow: '0 0 0 rgba(40,20,8,0)' },
+      { offset: 0.45, boxShadow: sombraPico },
       { transform: 'rotateY(' + fim + 'deg)', boxShadow: '0 0 0 rgba(40,20,8,0)' }
-    ], { duration: 1100, easing: 'cubic-bezier(.42,0,.2,1)', fill: 'forwards' });
-    animacao.onfinish = () => {
-      folha.remove();
-      atual.style.perspective = '';
-      viradaEmAndamento = false;
-      irParaPaginaLivro(destino);
-    };
+    ], {
+      duration: 650,
+      easing: 'cubic-bezier(0.25, 0.8, 0.25, 1)',
+      fill: 'forwards'
+    });
+    animacao.onfinish = finalizarVirada;
   } else {
-    folha.style.transition = 'transform 1.1s ease-in-out';
+    folha.style.transition = 'transform 0.65s cubic-bezier(0.25, 0.8, 0.25, 1)';
     requestAnimationFrame(() => {
       folha.style.transform = 'rotateY(' + fim + 'deg)';
-      setTimeout(() => {
-        folha.remove();
-        atual.style.perspective = '';
-        viradaEmAndamento = false;
-        irParaPaginaLivro(destino);
-      }, 1150);
+      setTimeout(finalizarVirada, 670);
     });
   }
 }
