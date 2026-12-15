@@ -2636,7 +2636,7 @@ document.getElementById('productionAdminSignup').addEventListener('click', async
   if (!email || password.length < 8) {
     productionAdminMessage('Informe o e-mail e uma senha com pelo menos 8 caracteres.', true); return;
   }
-  const { data, error } = await productionSupabase.auth.signUp({email,password});
+  const { data, error } = await productionSupabase.auth.signUp({email,password,options:{emailRedirectTo:'https://jastefelipe7-maker.github.io/intervalo-bistek/'}});
   if (error) { productionAdminMessage('Não foi possível criar a conta. Confira os dados e tente novamente.', true); return; }
   productionAdminMessage(data.session
     ? 'Conta criada. Ela ainda precisa ser autorizada como administradora.'
