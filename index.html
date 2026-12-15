@@ -2299,7 +2299,9 @@ document.getElementById('copiar').addEventListener('click', async () => {
 });
 
 
-const receitasOriginais = [...document.querySelectorAll('#listaReceitas > article')];
+const receitasOriginais = [...document.querySelectorAll('#listaReceitas > article')]
+  .sort((a, b) => (a.querySelector('h3')?.textContent || '').trim()
+    .localeCompare((b.querySelector('h3')?.textContent || '').trim(), 'pt-BR', { sensitivity: 'base' }));
 let receitasVisiveis = receitasOriginais.slice();
 let categoriaLivroAtual = 'todas';
 let termoPesquisaReceita = '';
