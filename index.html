@@ -2651,8 +2651,15 @@ document.getElementById('productionAdminResend').addEventListener('click', async
     email,
     options: { emailRedirectTo: 'https://jastefelipe7-maker.github.io/intervalo-bistek/' }
   });
-  if (error) productionAdminMessage('Não foi possível reenviar agora. Aguarde um pouco e tente novamente.', true);
-  else productionAdminMessage('Novo link enviado! Abra o e-mail mais recente e confirme o cadastro.');
+  if (error) {
+    if (error.code === 'over_email_send_rate_limit' || error.status === 429) {
+      productionAdminMessage('Limite de e-mails do Supabase atingido (2 por hora). Não toque novamente agora; aguarde a liberação do limite e tente uma única vez.', true);
+    } else {
+      productionAdminMessage('Falha ao reenviar: ' + (error.message || 'erro desconhecido'), true);
+    }
+  } else {
+    productionAdminMessage('Solicitação aceita! Confira a caixa de entrada e o spam.');
+  }
 });
 document.getElementById('productionAdminLogout').addEventListener('click', async () => {
   const { error } = await productionSupabase.auth.signOut();
