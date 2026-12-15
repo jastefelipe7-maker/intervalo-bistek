@@ -1112,7 +1112,23 @@ input, select {
       <!-- 6. Nossas Produções -->
       <div class="app-card" onclick="abrir('producoes')">
         <div class="card-main">
-          <div class="card-3d-icon" style="background:linear-gradient(145deg,#f8dfb8,#e6b875);color:#79451d;font-size:34px;display:grid;place-items:center" aria-hidden="true">📸</div>
+          <div class="card-3d-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="prodBg" x1="8" y1="5" x2="57" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#fff0d4"/><stop offset="1" stop-color="#e6bd86"/></linearGradient>
+                <linearGradient id="prodCam" x1="18" y1="19" x2="48" y2="51" gradientUnits="userSpaceOnUse"><stop stop-color="#a96a37"/><stop offset="1" stop-color="#70401f"/></linearGradient>
+              </defs>
+              <rect x="3" y="3" width="58" height="58" rx="18" fill="url(#prodBg)"/>
+              <path d="M14 29c1-8 8-13 16-13s15 5 16 13c-5-3-9-3-16 0-7-3-11-3-16 0Z" fill="#d9954d" stroke="#9a5d2d" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M18 28c4-2 8-2 12 0 4-2 8-2 12 0" fill="none" stroke="#f8d7a5" stroke-width="2" stroke-linecap="round"/>
+              <rect x="12" y="29" width="40" height="25" rx="7" fill="url(#prodCam)" stroke="#70401f" stroke-width="1.5"/>
+              <path d="M22 29l3-5h12l3 5" fill="#bd8049" stroke="#70401f" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="32" cy="41.5" r="8" fill="#f5dfbd" stroke="#633a20" stroke-width="2"/>
+              <circle cx="32" cy="41.5" r="4.5" fill="#9b6339"/>
+              <circle cx="32" cy="41.5" r="2" fill="#f9e9cf"/>
+              <circle cx="46" cy="34" r="2" fill="#f8dba9"/>
+            </svg>
+          </div>
           <div class="card-text">
             <div class="card-title-row">
               <h3>Nossas Produções</h3>
