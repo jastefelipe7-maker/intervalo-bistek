@@ -740,6 +740,11 @@ input, select {
 }
 #receitas .pills .pill.active{background:#4b2b1a;border-color:#4b2b1a;color:#fff7ea}
 
+#receitas .recipe-search{display:flex;align-items:center;gap:10px;margin:14px 0 12px;padding:0 14px;min-height:46px;border:1px solid #d8c3a4;border-radius:14px;background:#fffaf1;box-shadow:0 3px 10px rgba(87,55,25,.07)}
+#receitas .recipe-search svg{width:19px;height:19px;flex:0 0 auto;fill:none;stroke:#987653;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#receitas .recipe-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#4b3424;font:500 14px 'Plus Jakarta Sans',sans-serif;padding:12px 0}
+#receitas .recipe-search input::placeholder{color:#a18a70}
+#receitas .recipe-search:focus-within{border-color:#a98256;box-shadow:0 0 0 3px rgba(169,130,86,.13)}
 #listaReceitas.book-spreads{
   display:flex;gap:20px;margin:0;padding:4px 0 14px;overflow-x:hidden;scrollbar-width:none;touch-action:pan-y;
 }
@@ -1224,6 +1229,10 @@ input, select {
         <button type="button" class="pill" data-categoria="cafeteria" aria-pressed="false">Cafeteria</button>
       </div>
 
+      <div class="recipe-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        <input id="pesquisarReceita" type="search" placeholder="Pesquisar receita pelo nome..." aria-label="Pesquisar receita pelo nome" autocomplete="off">
+      </div>
       <div class="book-spreads" id="listaReceitas" aria-label="Livro de receitas">
       <article class="panel" style="margin-top:14px;background:linear-gradient(180deg,#fffaf0 0%,#f7e7cc 100%);border-color:#d8b78e;">
         <div class="recipe-illustration" aria-hidden="true" style="display:flex;justify-content:center;align-items:center;width:100%;height:128px;margin:0 auto 10px;overflow:visible;pointer-events:none;"><img src="01-bolo-de-milho.png?v=1" alt="Bolo de milho" loading="lazy" style="display:block;width:auto;height:auto;max-width:118px;max-height:128px;object-fit:contain;border-radius:8px;"></div>
@@ -2049,6 +2058,8 @@ document.getElementById('copiar').addEventListener('click', async () => {
 
 const receitasOriginais = [...document.querySelectorAll('#listaReceitas > article')];
 let receitasVisiveis = receitasOriginais.slice();
+let categoriaLivroAtual = 'todas';
+let termoPesquisaReceita = '';
 let paginaLivroAtual = 0;
 const livro = document.getElementById('listaReceitas');
 const contadorLivro = document.getElementById('contadorPaginas');
@@ -2159,7 +2170,7 @@ function irParaPaginaLivro(indice) {
 function renderizarLivro() {
   livro.innerHTML = '';
   if (!receitasVisiveis.length) {
-    livro.innerHTML = '<div class="book-empty">Ainda não há receitas cadastradas nesta categoria.</div>';
+    livro.innerHTML = '<div class="book-empty">Nenhuma receita encontrada com esse nome.</div>';
     atualizarNavegacaoLivro();
     return;
   }
@@ -2167,6 +2178,27 @@ function renderizarLivro() {
   paginaLivroAtual = 0;
   atualizarNavegacaoLivro();
 }
+function normalizarTextoReceita(texto) {
+  return (texto || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('pt-BR').trim();
+}
+function aplicarFiltrosReceitas() {
+  const termo = normalizarTextoReceita(termoPesquisaReceita);
+  receitasVisiveis = receitasOriginais.filter(receita => {
+    const etiqueta = (receita.querySelector('span.muted')?.textContent || '').trim().toLocaleLowerCase('pt-BR');
+    const titulo = receita.querySelector('h3')?.textContent || '';
+    const categoriaOk = categoriaLivroAtual === 'todas' || etiqueta === categoriaLivroAtual;
+    const nomeOk = !termo || normalizarTextoReceita(titulo).includes(termo);
+    return categoriaOk && nomeOk;
+  });
+  renderizarLivro();
+}
+const campoPesquisaReceita = document.getElementById('pesquisarReceita');
+campoPesquisaReceita.addEventListener('input', () => {
+  termoPesquisaReceita = campoPesquisaReceita.value;
+  aplicarFiltrosReceitas();
+  livro.scrollTo({left:0,behavior:'smooth'});
+});
+
 document.querySelectorAll('#receitas .pills .pill').forEach(botao => {
   botao.addEventListener('click', () => {
     const categoria = botao.dataset.categoria;
@@ -2175,11 +2207,8 @@ document.querySelectorAll('#receitas .pills .pill').forEach(botao => {
       p.classList.toggle('active',ativo);
       p.setAttribute('aria-pressed',ativo?'true':'false');
     });
-    receitasVisiveis = receitasOriginais.filter(receita => {
-      const etiqueta = (receita.querySelector('span.muted')?.textContent || '').trim().toLocaleLowerCase('pt-BR');
-      return categoria === 'todas' || etiqueta === categoria;
-    });
-    renderizarLivro();
+    categoriaLivroAtual = categoria;
+    aplicarFiltrosReceitas();
     livro.scrollTo({left:0,behavior:'smooth'});
   });
 });
