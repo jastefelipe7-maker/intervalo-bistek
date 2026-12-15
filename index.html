@@ -1707,6 +1707,7 @@ input, select {
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
           <button type="submit" class="primary" id="productionAdminLogin">Entrar</button>
           <button type="button" class="secondary" id="productionAdminSignup">Criar conta</button>
+          <button type="button" class="secondary" id="productionAdminResend">Reenviar confirmação</button>
           <button type="button" class="secondary" id="productionAdminLogout" style="display:none">Sair</button>
         </div>
       </form>
@@ -2641,6 +2642,17 @@ document.getElementById('productionAdminSignup').addEventListener('click', async
   productionAdminMessage(data.session
     ? 'Conta criada. Ela ainda precisa ser autorizada como administradora.'
     : 'Conta criada. Confira seu e-mail para confirmar o cadastro; depois a conta poderá ser autorizada como administradora.');
+});
+document.getElementById('productionAdminResend').addEventListener('click', async () => {
+  const email = document.getElementById('productionAdminEmail').value.trim();
+  if (!email) { productionAdminMessage('Informe seu e-mail para reenviar a confirmação.', true); return; }
+  const { error } = await productionSupabase.auth.resend({
+    type: 'signup',
+    email,
+    options: { emailRedirectTo: 'https://jastefelipe7-maker.github.io/intervalo-bistek/' }
+  });
+  if (error) productionAdminMessage('Não foi possível reenviar agora. Aguarde um pouco e tente novamente.', true);
+  else productionAdminMessage('Novo link enviado! Abra o e-mail mais recente e confirme o cadastro.');
 });
 document.getElementById('productionAdminLogout').addEventListener('click', async () => {
   const { error } = await productionSupabase.auth.signOut();
