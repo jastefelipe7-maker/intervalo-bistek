@@ -1,6 +1,6 @@
 {
-  "name": "Intervalo — Padaria Loja 16",
-  "short_name": "Intervalo",
+  "name": "Padaria",
+  "short_name": "Padaria",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
