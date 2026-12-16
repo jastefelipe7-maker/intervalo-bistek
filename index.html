@@ -3246,26 +3246,94 @@ async function alterarStatusEncomenda(id,status){
 async function gerarPdfEncomenda(id){
  const o=ordersCache.find(x=>x.id===id);if(!o)return;
  if(!window.jspdf?.jsPDF){alert('Não foi possível carregar o gerador de PDF. Verifique a conexão e tente novamente.');return;}
- const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
- const left=18;let y=20;
- doc.setFillColor(247,235,214);doc.roundedRect(12,10,186,35,4,4,'F');
- doc.setTextColor(104,67,33);doc.setFont('helvetica','bold');doc.setFontSize(20);doc.text('PADARIA',105,23,{align:'center'});
- doc.setFontSize(10);doc.text('COMPROVANTE DE ENCOMENDA',105,31,{align:'center'});
- doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text('Pedido #'+String(o.order_number).padStart(5,'0'),105,38,{align:'center'});
- y=57;doc.setTextColor(65,45,28);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text('DADOS DA ENCOMENDA',left,y);
- y+=7;doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text('Feita por: '+(o.requester_name||'Não informado'),left,y);y+=6;doc.text('Cliente: '+o.customer_name,left,y);y+=6;doc.text('Telefone: '+(o.customer_phone||'Não informado'),left,y);y+=6;doc.text('Retirada: '+orderDateLabel(o.pickup_date)+' às '+String(o.pickup_time).slice(0,5),left,y);
- y+=13;doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text('PRODUTOS ENCOMENDADOS',left,y);y+=7;
- doc.setFillColor(246,238,224);doc.rect(left,y,174,9,'F');doc.setFontSize(9);doc.text('PRODUTO',left+3,y+6);doc.text('QUANTIDADE',189,y+6,{align:'right'});y+=9;
- (o.padaria_order_items||[]).forEach((item,index)=>{
-  if(y>265){doc.addPage();y=20;}
-  if(index%2===0){doc.setFillColor(255,250,241);doc.rect(left,y,174,9,'F');}
-  doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(doc.splitTextToSize(item.product_name,115),left+3,y+6);
-  doc.text(orderQuantity(item.quantity)+' '+(item.unit==='kg'?'kg':'un.'),189,y+6,{align:'right'});y+=10;
+ const {jsPDF}=window.jspdf;
+ // Proporção 3:4, igual à referência enviada.
+ const doc=new jsPDF({unit:'mm',format:[216,288]});
+ const W=216,H=288,left=17,right=199,inner=182;
+ const items=o.padaria_order_items||[];
+ const issued=o.created_at?new Date(o.created_at):new Date();
+ const pad=n=>String(n).padStart(2,'0');
+ const issuedLabel=pad(issued.getDate())+'/'+pad(issued.getMonth()+1)+'/'+issued.getFullYear()+' • Loja 16';
+ const pickup=orderDateLabel(o.pickup_date)+' às '+String(o.pickup_time||'').slice(0,5);
+ const status=orderStatusLabel(o.status).toUpperCase();
+ const ink=[83,53,35],gold=[218,190,143],light=[250,244,226],pale=[247,235,211],brown=[158,91,39];
+ const line=(x1,y1,x2,y2,color=gold,width=.45)=>{doc.setDrawColor(...color);doc.setLineWidth(width);doc.line(x1,y1,x2,y2);};
+ const panel=(x,y,w,h)=>{doc.setDrawColor(...gold);doc.setLineWidth(.55);doc.roundedRect(x,y,w,h,4,4,'S');};
+ const section=(label,y)=>{doc.setFont('helvetica','bold');doc.setFontSize(11.5);doc.setTextColor(...ink);doc.text(label,left+5,y);const tw=doc.getTextWidth(label);line(left+9+tw,y-1,right-21,y-1);doc.setFillColor(...gold);for(let k=0;k<3;k++){doc.ellipse(right-15+k*2.2,y-1.2-k*.6,1.7,.55,'F');}};
+ const fit=(value,max,font=9)=>{doc.setFont('helvetica','normal');doc.setFontSize(font);return doc.splitTextToSize(String(value||''),max);};
+ // Fundo marfim e moldura dupla ornamental.
+ doc.setFillColor(255,249,232);doc.rect(0,0,W,H,'F');
+ doc.setDrawColor(218,193,151);doc.setLineWidth(.65);doc.rect(7,7,W-14,H-14,'S');
+ doc.setLineWidth(.35);doc.rect(9.5,9.5,W-19,H-19,'S');
+ [[7,7,1,1],[W-7,7,-1,1],[7,H-7,1,-1],[W-7,H-7,-1,-1]].forEach(c=>{
+   doc.setDrawColor(218,193,151);doc.setLineWidth(.8);
+   doc.line(c[0],c[1]+c[3]*7,c[0],c[1]+c[3]*1.8);
+   doc.line(c[0]+c[2]*7,c[1],c[0]+c[2]*1.8,c[1]);
+   doc.line(c[0],c[1]+c[3]*7,c[0]+c[2]*2,c[1]+c[3]*2);
  });
- if(o.notes){y+=7;if(y>265){doc.addPage();y=20;}doc.setFont('helvetica','bold');doc.text('OBSERVAÇÕES',left,y);y+=6;doc.setFont('helvetica','normal');const lines=doc.splitTextToSize(o.notes,170);doc.text(lines,left,y);y+=lines.length*5;}
- y+=15;if(y>270){doc.addPage();y=20;}
- doc.setDrawColor(217,183,126);doc.line(left,y,192,y);y+=9;doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(o.status==='cancelada'?163:40,o.status==='cancelada'?61:115,o.status==='cancelada'?49:59);doc.text('STATUS: '+orderStatusLabel(o.status).toUpperCase(),105,y,{align:'center'});
- y+=8;doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(130,105,78);doc.text('Confira os dados do pedido e a data de retirada.',105,y,{align:'center'});
+ // Faixa superior com título.
+ doc.setFillColor(248,239,218);doc.setDrawColor(...gold);doc.setLineWidth(.7);doc.roundedRect(17,46,182,36,3,3,'FD');
+ doc.setFillColor(169,101,43);doc.setDrawColor(139,78,31);doc.roundedRect(59,40.5,98,12,2,2,'FD');
+ doc.setDrawColor(224,178,111);doc.setLineWidth(.45);doc.roundedRect(60.5,42,95,9,1.5,1.5,'S');
+ doc.setTextColor(255,246,224);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text('COMPROVANTE DE ENCOMENDA',108,48.2,{align:'center'});
+ // Três campos do cabeçalho.
+ line(78,58,78,76);line(138,58,138,76);
+ doc.setTextColor(...ink);doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text('PEDIDO Nº',47,61,{align:'center'});
+ doc.setTextColor(...brown);doc.setFontSize(23);doc.text('#'+String(o.order_number).padStart(5,'0'),47,73,{align:'center'});
+ doc.setTextColor(...ink);doc.setFontSize(10);doc.text('STATUS:',108,61,{align:'center'});
+ const stColor=o.status==='cancelada'?[164,65,52]:o.status==='entregue'?[66,119,76]:[75,124,70];
+ doc.setFillColor(239,241,211);doc.setDrawColor(180,188,126);doc.roundedRect(84,64,48,10,2,2,'FD');
+ doc.setTextColor(...stColor);doc.setFontSize(12);doc.text(status,108,71,{align:'center'});
+ doc.setTextColor(...ink);doc.setFontSize(10);doc.text('Emitido em:',168,61,{align:'center'});
+ doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.text(issuedLabel,168,70,{align:'center'});
+ // Dados da encomenda.
+ panel(left,91,inner,59);section('DADOS DA ENCOMENDA',101);
+ doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(25,25,25);
+ doc.text('Cliente:',left+5,112);doc.setFont('helvetica','normal');doc.text(String(o.customer_name||''),left+22,112);
+ doc.setFont('helvetica','bold');doc.text('Telefone:',left+5,120);doc.setFont('helvetica','normal');doc.text(String(o.customer_phone||'Não informado'),left+26,120);
+ doc.setFont('helvetica','bold');doc.text('Data e Hora de Retirada:',left+5,129);
+ doc.setFillColor(249,194,99);doc.roundedRect(left+5,132,58,8,1.8,1.8,'F');
+ doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.setTextColor(92,55,28);doc.text(pickup,left+7,138);
+ doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(25,25,25);doc.text('Local de Retirada:',left+5,145);
+ doc.setFont('helvetica','normal');doc.text('Bistek Supermercados - Av. das Torres',left+39,145);
+ // Produtos, com as três colunas da referência.
+ const prodY=158, rowH=9, headerH=9;
+ const visibleItems=items.length?items:[{product_name:'—',quantity:'',unit:'kg'}];
+ const rowsH=Math.max(10,Math.min(visibleItems.length,8)*rowH);
+ const prodH=22+rowsH;
+ panel(left,prodY,inner,prodH);section('PRODUTOS ENCOMENDADOS',prodY+10);
+ const tableY=prodY+15;
+ doc.setFillColor(247,235,211);doc.rect(left+5,tableY,inner-10,headerH,'F');
+ const x1=left+5,x2=left+70,x3=left+111,x4=right-5;
+ line(x2,tableY,x2,tableY+headerH+rowsH,[218,198,161],.35);
+ line(x3,tableY,x3,tableY+headerH+rowsH,[218,198,161],.35);
+ doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(...ink);
+ doc.text('ITEM / PRODUTO',x1+2,tableY+6);doc.text('QUANTIDADE',(x2+x3)/2,tableY+6,{align:'center'});doc.text('OBSERVAÇÕES',x3+3,tableY+6);
+ line(x1,tableY+headerH,x4,tableY+headerH,[210,177,128],.55);
+ visibleItems.slice(0,8).forEach((it,index)=>{
+   const yy=tableY+headerH+index*rowH;
+   if(index%2===0){doc.setFillColor(255,250,240);doc.rect(x1,yy,inner-10,rowH,'F');}
+   doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(25,25,25);
+   const nm=fit(it.product_name,61,8.5);doc.text(nm.slice(0,2),x1+2,yy+5.8);
+   const qty=orderQuantity(it.quantity)+' '+(it.unit==='kg'?'kg':'un.');
+   doc.text(qty,(x2+x3)/2,yy+5.8,{align:'center'});
+   const observation=o.notes|| (o.status==='cancelada'?'Encomenda cancelada':o.status==='entregue'?'Encomenda entregue':'Encomenda confirmada');
+   doc.text(fit(observation,39,7.7).slice(0,2),x3+3,yy+5.8);
+   line(x1,yy+rowH,x4,yy+rowH,[218,198,161],.3);
+ });
+ // Informações importantes no rodapé.
+ const infoY=prodY+prodH+7;
+ const infoH=42;
+ if(infoY+infoH< H-16){
+   panel(left,infoY,inner,infoH);section('INFORMAÇÕES IMPORTANTES',infoY+10);
+   doc.setFont('helvetica','normal');doc.setFontSize(9.2);doc.setTextColor(25,25,25);
+   const notes=[
+     'Apresente este comprovante no balcão da Loja 16 no momento da retirada.',
+     'Em caso de dúvidas, entre em contato: (48) 98463-4477',
+     'Obrigado por escolher o Bistek Supermercados! Produzido com carinho para você.'
+   ];
+   notes.forEach((t,i)=>{doc.text('▪  '+t,left+5,infoY+20+i*7);});
+ }
  const blob=doc.output('blob');const file=new File([blob],'encomenda-'+String(o.order_number).padStart(5,'0')+'.pdf',{type:'application/pdf'});
  try{
   if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Comprovante de encomenda',text:'Comprovante da encomenda #'+o.order_number});}
