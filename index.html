@@ -2085,176 +2085,6 @@ input, select {
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0">
-/* ================= CONTROLE DE ENCOMENDAS ================= */
-let ordersCache = [];
-let orderFilter = 'todas';
-let orderEditorItems = [];
-let orderSaving = false;
-
-function orderEscape(value) {
-  return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-}
-function orderDateLabel(value) {
-  if (!value) return '';
-  const p = String(value).slice(0,10).split('-');
-  return p.length === 3 ? p[2]+'/'+p[1]+'/'+p[0] : value;
-}
-function orderQuantity(value) {
-  return Number(value).toLocaleString('pt-BR',{maximumFractionDigits:3});
-}
-function orderStatusLabel(status) {
-  return status === 'entregue' ? 'Entregue' : status === 'cancelada' ? 'Cancelada' : 'Confirmada';
-}
-function orderFeedback(message, error=false) {
-  const el=document.getElementById('ordersFeedback');
-  if(el){el.textContent=message;el.style.color=error?'#a33d31':'var(--muted)';}
-}
-async function carregarEncomendas() {
-  orderFeedback('Carregando encomendas...');
-  const {data,error}=await productionSupabase.from('padaria_orders')
-    .select('*,padaria_order_items(*)')
-    .order('pickup_date',{ascending:true}).order('pickup_time',{ascending:true});
-  if(error){orderFeedback('Não foi possível carregar as encomendas. Verifique sua conexão e tente novamente.',true);return;}
-  ordersCache=data||[];
-  renderEncomendas();
-}
-function filtrarEncomendas(filter) {
-  orderFilter=filter;
-  document.querySelectorAll('[data-order-filter]').forEach(b=>b.classList.toggle('active',b.dataset.orderFilter===filter));
-  renderEncomendas();
-}
-function renderEncomendas() {
-  const area=document.getElementById('ordersList'); if(!area)return;
-  const term=(document.getElementById('orderSearch')?.value||'').trim().toLocaleLowerCase('pt-BR');
-  const rows=ordersCache.filter(o=>{
-    const hay=[o.customer_name,o.customer_phone,...(o.padaria_order_items||[]).map(i=>i.product_name)].join(' ').toLocaleLowerCase('pt-BR');
-    return (orderFilter==='todas'||o.status===orderFilter)&&(!term||hay.includes(term));
-  });
-  orderFeedback(rows.length+' encomenda(s) encontrada(s).');
-  if(!rows.length){area.innerHTML='<div class="order-empty">Nenhuma encomenda encontrada.<br>Toque em “Nova encomenda” para cadastrar o primeiro pedido.</div>';return;}
-  area.innerHTML=rows.map(o=>{
-    const items=(o.padaria_order_items||[]).map(i=>orderEscape(i.product_name)+' — '+orderQuantity(i.quantity)+' '+(i.unit==='kg'?'kg':'un.')).join('<br>');
-    return `<article class="order-card">
-      <div class="order-card-head"><div><div class="order-number">ENCOMENDA #${String(o.order_number).padStart(5,'0')}</div><h3>${orderEscape(o.customer_name)}</h3></div><span class="order-status ${o.status}">${orderStatusLabel(o.status)}</span></div>
-      <div class="order-meta"><span>▣ ${orderDateLabel(o.pickup_date)}</span><span>◷ ${String(o.pickup_time).slice(0,5)}</span>${o.customer_phone?'<span>☎ '+orderEscape(o.customer_phone)+'</span>':''}</div>
-      <div class="order-products">${items}</div>
-      <div class="order-actions"><button type="button" class="secondary" onclick="abrirDetalheEncomenda(${o.id})">Ver detalhes</button><button type="button" class="secondary" onclick="editarEncomenda(${o.id})">Editar</button><button type="button" class="secondary" onclick="gerarPdfEncomenda(${o.id})">PDF / Compartilhar</button></div>
-    </article>`;
-  }).join('');
-}
-function abrirModalEncomenda() {
- const m=document.getElementById('orderModal');m.classList.add('open');m.setAttribute('aria-hidden','false');
-}
-function fecharModalEncomenda() {
- const m=document.getElementById('orderModal');m.classList.remove('open');m.setAttribute('aria-hidden','true');
-}
-function abrirDetalheEncomenda(id) {
- const o=ordersCache.find(x=>x.id===id);if(!o)return;
- const items=(o.padaria_order_items||[]).map(i=>'<div class="order-detail-row"><span>'+orderEscape(i.product_name)+'</span><strong>'+orderQuantity(i.quantity)+' '+(i.unit==='kg'?'kg':'unidades')+'</strong></div>').join('');
- const statusActions=o.status==='confirmada'?'<button class="primary" onclick="alterarStatusEncomenda('+o.id+',\'entregue\')">Marcar como entregue</button><button class="secondary" onclick="alterarStatusEncomenda('+o.id+',\'cancelada\')">Marcar como cancelada</button>': '<p class="order-small-note">Esta encomenda está '+orderStatusLabel(o.status).toLowerCase()+'.</p>';
- document.getElementById('orderDetailTitle').textContent='Encomenda #'+String(o.order_number).padStart(5,'0');
- document.getElementById('orderDetailContent').innerHTML='<div class="order-detail"><div class="order-detail-row"><span>Cliente</span><strong>'+orderEscape(o.customer_name)+'</strong></div><div class="order-detail-row"><span>Telefone</span><strong>'+orderEscape(o.customer_phone||'Não informado')+'</strong></div><div class="order-detail-row"><span>Retirada</span><strong>'+orderDateLabel(o.pickup_date)+' às '+String(o.pickup_time).slice(0,5)+'</strong></div><div style="padding:10px 0"><strong style="font-size:12px">Produtos</strong>'+items+'</div>'+(o.notes?'<div class="order-small-note"><strong>Observações:</strong><br>'+orderEscape(o.notes)+'</div>':'')+'<div style="margin-top:12px"><span class="order-status '+o.status+'">'+orderStatusLabel(o.status)+'</span></div></div><div class="order-actions">'+statusActions+'<button class="secondary" onclick="gerarPdfEncomenda('+o.id+')">Gerar PDF / Compartilhar</button></div>';
- const m=document.getElementById('orderDetailModal');m.classList.add('open');m.setAttribute('aria-hidden','false');
-}
-function fecharDetalheEncomenda(){const m=document.getElementById('orderDetailModal');m.classList.remove('open');m.setAttribute('aria-hidden','true');}
-function novaEncomenda() {
- document.getElementById('orderForm').reset();
- document.getElementById('orderEditingId').value='';
- document.getElementById('orderModalTitle').textContent='Nova encomenda';
- document.getElementById('orderSaveButton').textContent='Salvar encomenda';
- document.getElementById('orderFormFeedback').textContent='';
- const now=new Date();const localDate=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
- document.getElementById('orderPickupDate').value=localDate;
- orderEditorItems=[{name:'',quantity:'',unit:'kg'}];renderOrderEditor();abrirModalEncomenda();
-}
-function adicionarItemEncomenda(){orderEditorItems.push({name:'',quantity:'',unit:'kg'});renderOrderEditor();}
-function removerItemEditor(index){if(orderEditorItems.length<=1)return;orderEditorItems.splice(index,1);renderOrderEditor();}
-function atualizarItemEditor(index,key,value){orderEditorItems[index][key]=value;}
-function renderOrderEditor(){
- const el=document.getElementById('orderItemsEditor');
- el.innerHTML=orderEditorItems.map((it,i)=>'<div class="order-item-row"><div><label>Produto</label><input value="'+orderEscape(it.name)+'" maxlength="120" placeholder="Ex.: Bolo de milho" oninput="atualizarItemEditor('+i+',\'name\',this.value)" required></div><div><label>Qtd.</label><input type="number" min="0.001" step="0.001" value="'+orderEscape(it.quantity)+'" placeholder="0" oninput="atualizarItemEditor('+i+',\'quantity\',this.value)" required></div><div><label>Unidade</label><select onchange="atualizarItemEditor('+i+',\'unit\',this.value)"><option value="kg" '+(it.unit==='kg'?'selected':'')+'>Kg</option><option value="unidades" '+(it.unit==='unidades'?'selected':'')+'>Unidades</option></select></div><button type="button" class="order-item-remove" aria-label="Remover produto" onclick="removerItemEditor('+i+')" '+(orderEditorItems.length===1?'disabled':'')+'>×</button></div>').join('');
-}
-async function salvarEncomenda(event){
- event.preventDefault();if(orderSaving)return;
- const valid=orderEditorItems.filter(i=>i.name.trim()&&Number(i.quantity)>0);
- if(!valid.length){document.getElementById('orderFormFeedback').textContent='Adicione pelo menos um produto com quantidade válida.';return;}
- orderSaving=true;const btn=document.getElementById('orderSaveButton');btn.disabled=true;btn.textContent='Salvando...';
- const id=document.getElementById('orderEditingId').value;
- const payload={customer_name:document.getElementById('orderCustomer').value.trim(),customer_phone:document.getElementById('orderPhone').value.trim(),pickup_date:document.getElementById('orderPickupDate').value,pickup_time:document.getElementById('orderPickupTime').value,notes:document.getElementById('orderNotes').value.trim()};
- try{
-  let orderId=Number(id);
-  if(id){
-   const {error}=await productionSupabase.from('padaria_orders').update(payload).eq('id',orderId);
-   if(error)throw error;
-   const old=ordersCache.find(o=>o.id===orderId)?.padaria_order_items||[];
-   for(let i=0;i<valid.length;i++){
-    const item={product_name:valid[i].name.trim(),quantity:Number(valid[i].quantity),unit:valid[i].unit};
-    if(old[i]){const {error:e}=await productionSupabase.from('padaria_order_items').update(item).eq('id',old[i].id);if(e)throw e;}
-    else {const {error:e}=await productionSupabase.from('padaria_order_items').insert({...item,order_id:orderId});if(e)throw e;}
-   }
-  }else{
-   const {data,error}=await productionSupabase.from('padaria_orders').insert({...payload,status:'confirmada'}).select('id').single();
-   if(error)throw error;orderId=data.id;
-   const items=valid.map(i=>({order_id:orderId,product_name:i.name.trim(),quantity:Number(i.quantity),unit:i.unit}));
-   const {error:itemError}=await productionSupabase.from('padaria_order_items').insert(items);if(itemError)throw itemError;
-  }
-  fecharModalEncomenda();await carregarEncomendas();abrirDetalheEncomenda(orderId);
- }catch(err){document.getElementById('orderFormFeedback').textContent='Não foi possível salvar: '+(err.message||'erro inesperado');}
- finally{orderSaving=false;btn.disabled=false;btn.textContent=id?'Salvar alterações':'Salvar encomenda';}
-}
-function editarEncomenda(id){
- const o=ordersCache.find(x=>x.id===id);if(!o)return;
- if(o.status!=='confirmada'){alert('Somente encomendas confirmadas podem ser editadas.');return;}
- document.getElementById('orderEditingId').value=o.id;
- document.getElementById('orderCustomer').value=o.customer_name;
- document.getElementById('orderPhone').value=o.customer_phone||'';
- document.getElementById('orderPickupDate').value=o.pickup_date;
- document.getElementById('orderPickupTime').value=String(o.pickup_time).slice(0,5);
- document.getElementById('orderNotes').value=o.notes||'';
- orderEditorItems=(o.padaria_order_items||[]).map(i=>({id:i.id,name:i.product_name,quantity:String(i.quantity),unit:i.unit}));
- if(!orderEditorItems.length)orderEditorItems=[{name:'',quantity:'',unit:'kg'}];
- document.getElementById('orderModalTitle').textContent='Editar encomenda #'+String(o.order_number).padStart(5,'0');
- document.getElementById('orderSaveButton').textContent='Salvar alterações';
- document.getElementById('orderFormFeedback').textContent='Os produtos existentes podem ser editados e novos produtos adicionados.';
- renderOrderEditor();fecharDetalheEncomenda();abrirModalEncomenda();
-}
-async function alterarStatusEncomenda(id,status){
- const label=status==='entregue'?'entregue':'cancelada';
- if(!confirm('Confirmar que esta encomenda será marcada como '+label+'?'))return;
- const {error}=await productionSupabase.from('padaria_orders').update({status}).eq('id',id);
- if(error){alert('Não foi possível atualizar o status.');return;}
- fecharDetalheEncomenda();await carregarEncomendas();
-}
-async function gerarPdfEncomenda(id){
- const o=ordersCache.find(x=>x.id===id);if(!o)return;
- if(!window.jspdf?.jsPDF){alert('Não foi possível carregar o gerador de PDF. Verifique a conexão e tente novamente.');return;}
- const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
- const left=18;let y=20;
- doc.setFillColor(247,235,214);doc.roundedRect(12,10,186,35,4,4,'F');
- doc.setTextColor(104,67,33);doc.setFont('helvetica','bold');doc.setFontSize(20);doc.text('PADARIA',105,23,{align:'center'});
- doc.setFontSize(10);doc.text('COMPROVANTE DE ENCOMENDA',105,31,{align:'center'});
- doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text('Pedido #'+String(o.order_number).padStart(5,'0'),105,38,{align:'center'});
- y=57;doc.setTextColor(65,45,28);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text('DADOS DO CLIENTE',left,y);
- y+=7;doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text('Cliente: '+o.customer_name,left,y);y+=6;doc.text('Telefone: '+(o.customer_phone||'Não informado'),left,y);y+=6;doc.text('Retirada: '+orderDateLabel(o.pickup_date)+' às '+String(o.pickup_time).slice(0,5),left,y);
- y+=13;doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text('PRODUTOS ENCOMENDADOS',left,y);y+=7;
- doc.setFillColor(246,238,224);doc.rect(left,y,174,9,'F');doc.setFontSize(9);doc.text('PRODUTO',left+3,y+6);doc.text('QUANTIDADE',189,y+6,{align:'right'});y+=9;
- (o.padaria_order_items||[]).forEach((item,index)=>{
-  if(y>265){doc.addPage();y=20;}
-  if(index%2===0){doc.setFillColor(255,250,241);doc.rect(left,y,174,9,'F');}
-  doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(doc.splitTextToSize(item.product_name,115),left+3,y+6);
-  doc.text(orderQuantity(item.quantity)+' '+(item.unit==='kg'?'kg':'un.'),189,y+6,{align:'right'});y+=10;
- });
- if(o.notes){y+=7;if(y>265){doc.addPage();y=20;}doc.setFont('helvetica','bold');doc.text('OBSERVAÇÕES',left,y);y+=6;doc.setFont('helvetica','normal');const lines=doc.splitTextToSize(o.notes,170);doc.text(lines,left,y);y+=lines.length*5;}
- y+=15;if(y>270){doc.addPage();y=20;}
- doc.setDrawColor(217,183,126);doc.line(left,y,192,y);y+=9;doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(o.status==='cancelada'?163:40,o.status==='cancelada'?61:115,o.status==='cancelada'?49:59);doc.text('STATUS: '+orderStatusLabel(o.status).toUpperCase(),105,y,{align:'center'});
- y+=8;doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(130,105,78);doc.text('Confira os dados do pedido e a data de retirada.',105,y,{align:'center'});
- const blob=doc.output('blob');const file=new File([blob],'encomenda-'+String(o.order_number).padStart(5,'0')+'.pdf',{type:'application/pdf'});
- try{
-  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Comprovante de encomenda',text:'Comprovante da encomenda #'+o.order_number});}
-  else{doc.save(file.name);alert('PDF gerado! Agora você pode anexá-lo à conversa do cliente no WhatsApp.');}
- }catch(err){if(err.name!=='AbortError'){doc.save(file.name);}}
-}
-
 </script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
 <script>
@@ -3267,6 +3097,177 @@ document.getElementById('productionAdminLogout').addEventListener('click', async
   const { error } = await productionSupabase.auth.signOut();
   if (error) productionAdminMessage('Não foi possível sair da conta.', true);
 });
+
+/* ================= CONTROLE DE ENCOMENDAS ================= */
+let ordersCache = [];
+let orderFilter = 'todas';
+let orderEditorItems = [];
+let orderSaving = false;
+
+function orderEscape(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function orderDateLabel(value) {
+  if (!value) return '';
+  const p = String(value).slice(0,10).split('-');
+  return p.length === 3 ? p[2]+'/'+p[1]+'/'+p[0] : value;
+}
+function orderQuantity(value) {
+  return Number(value).toLocaleString('pt-BR',{maximumFractionDigits:3});
+}
+function orderStatusLabel(status) {
+  return status === 'entregue' ? 'Entregue' : status === 'cancelada' ? 'Cancelada' : 'Confirmada';
+}
+function orderFeedback(message, error=false) {
+  const el=document.getElementById('ordersFeedback');
+  if(el){el.textContent=message;el.style.color=error?'#a33d31':'var(--muted)';}
+}
+async function carregarEncomendas() {
+  orderFeedback('Carregando encomendas...');
+  const {data,error}=await productionSupabase.from('padaria_orders')
+    .select('*,padaria_order_items(*)')
+    .order('pickup_date',{ascending:true}).order('pickup_time',{ascending:true});
+  if(error){orderFeedback('Não foi possível carregar as encomendas. Verifique sua conexão e tente novamente.',true);return;}
+  ordersCache=data||[];
+  renderEncomendas();
+}
+function filtrarEncomendas(filter) {
+  orderFilter=filter;
+  document.querySelectorAll('[data-order-filter]').forEach(b=>b.classList.toggle('active',b.dataset.orderFilter===filter));
+  renderEncomendas();
+}
+function renderEncomendas() {
+  const area=document.getElementById('ordersList'); if(!area)return;
+  const term=(document.getElementById('orderSearch')?.value||'').trim().toLocaleLowerCase('pt-BR');
+  const rows=ordersCache.filter(o=>{
+    const hay=[o.customer_name,o.customer_phone,...(o.padaria_order_items||[]).map(i=>i.product_name)].join(' ').toLocaleLowerCase('pt-BR');
+    return (orderFilter==='todas'||o.status===orderFilter)&&(!term||hay.includes(term));
+  });
+  orderFeedback(rows.length+' encomenda(s) encontrada(s).');
+  if(!rows.length){area.innerHTML='<div class="order-empty">Nenhuma encomenda encontrada.<br>Toque em “Nova encomenda” para cadastrar o primeiro pedido.</div>';return;}
+  area.innerHTML=rows.map(o=>{
+    const items=(o.padaria_order_items||[]).map(i=>orderEscape(i.product_name)+' — '+orderQuantity(i.quantity)+' '+(i.unit==='kg'?'kg':'un.')).join('<br>');
+    return `<article class="order-card">
+      <div class="order-card-head"><div><div class="order-number">ENCOMENDA #${String(o.order_number).padStart(5,'0')}</div><h3>${orderEscape(o.customer_name)}</h3></div><span class="order-status ${o.status}">${orderStatusLabel(o.status)}</span></div>
+      <div class="order-meta"><span>▣ ${orderDateLabel(o.pickup_date)}</span><span>◷ ${String(o.pickup_time).slice(0,5)}</span>${o.customer_phone?'<span>☎ '+orderEscape(o.customer_phone)+'</span>':''}</div>
+      <div class="order-products">${items}</div>
+      <div class="order-actions"><button type="button" class="secondary" onclick="abrirDetalheEncomenda(${o.id})">Ver detalhes</button><button type="button" class="secondary" onclick="editarEncomenda(${o.id})">Editar</button><button type="button" class="secondary" onclick="gerarPdfEncomenda(${o.id})">PDF / Compartilhar</button></div>
+    </article>`;
+  }).join('');
+}
+function abrirModalEncomenda() {
+ const m=document.getElementById('orderModal');m.classList.add('open');m.setAttribute('aria-hidden','false');
+}
+function fecharModalEncomenda() {
+ const m=document.getElementById('orderModal');m.classList.remove('open');m.setAttribute('aria-hidden','true');
+}
+function abrirDetalheEncomenda(id) {
+ const o=ordersCache.find(x=>x.id===id);if(!o)return;
+ const items=(o.padaria_order_items||[]).map(i=>'<div class="order-detail-row"><span>'+orderEscape(i.product_name)+'</span><strong>'+orderQuantity(i.quantity)+' '+(i.unit==='kg'?'kg':'unidades')+'</strong></div>').join('');
+ const statusActions=o.status==='confirmada'?'<button class="primary" onclick="alterarStatusEncomenda('+o.id+',\'entregue\')">Marcar como entregue</button><button class="secondary" onclick="alterarStatusEncomenda('+o.id+',\'cancelada\')">Marcar como cancelada</button>': '<p class="order-small-note">Esta encomenda está '+orderStatusLabel(o.status).toLowerCase()+'.</p>';
+ document.getElementById('orderDetailTitle').textContent='Encomenda #'+String(o.order_number).padStart(5,'0');
+ document.getElementById('orderDetailContent').innerHTML='<div class="order-detail"><div class="order-detail-row"><span>Cliente</span><strong>'+orderEscape(o.customer_name)+'</strong></div><div class="order-detail-row"><span>Telefone</span><strong>'+orderEscape(o.customer_phone||'Não informado')+'</strong></div><div class="order-detail-row"><span>Retirada</span><strong>'+orderDateLabel(o.pickup_date)+' às '+String(o.pickup_time).slice(0,5)+'</strong></div><div style="padding:10px 0"><strong style="font-size:12px">Produtos</strong>'+items+'</div>'+(o.notes?'<div class="order-small-note"><strong>Observações:</strong><br>'+orderEscape(o.notes)+'</div>':'')+'<div style="margin-top:12px"><span class="order-status '+o.status+'">'+orderStatusLabel(o.status)+'</span></div></div><div class="order-actions">'+statusActions+'<button class="secondary" onclick="gerarPdfEncomenda('+o.id+')">Gerar PDF / Compartilhar</button></div>';
+ const m=document.getElementById('orderDetailModal');m.classList.add('open');m.setAttribute('aria-hidden','false');
+}
+function fecharDetalheEncomenda(){const m=document.getElementById('orderDetailModal');m.classList.remove('open');m.setAttribute('aria-hidden','true');}
+function novaEncomenda() {
+ document.getElementById('orderForm').reset();
+ document.getElementById('orderEditingId').value='';
+ document.getElementById('orderModalTitle').textContent='Nova encomenda';
+ document.getElementById('orderSaveButton').textContent='Salvar encomenda';
+ document.getElementById('orderFormFeedback').textContent='';
+ const now=new Date();const localDate=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+ document.getElementById('orderPickupDate').value=localDate;
+ orderEditorItems=[{name:'',quantity:'',unit:'kg'}];renderOrderEditor();abrirModalEncomenda();
+}
+function adicionarItemEncomenda(){orderEditorItems.push({name:'',quantity:'',unit:'kg'});renderOrderEditor();}
+function removerItemEditor(index){if(orderEditorItems.length<=1)return;orderEditorItems.splice(index,1);renderOrderEditor();}
+function atualizarItemEditor(index,key,value){orderEditorItems[index][key]=value;}
+function renderOrderEditor(){
+ const el=document.getElementById('orderItemsEditor');
+ el.innerHTML=orderEditorItems.map((it,i)=>'<div class="order-item-row"><div><label>Produto</label><input value="'+orderEscape(it.name)+'" maxlength="120" placeholder="Ex.: Bolo de milho" oninput="atualizarItemEditor('+i+',\'name\',this.value)" required></div><div><label>Qtd.</label><input type="number" min="0.001" step="0.001" value="'+orderEscape(it.quantity)+'" placeholder="0" oninput="atualizarItemEditor('+i+',\'quantity\',this.value)" required></div><div><label>Unidade</label><select onchange="atualizarItemEditor('+i+',\'unit\',this.value)"><option value="kg" '+(it.unit==='kg'?'selected':'')+'>Kg</option><option value="unidades" '+(it.unit==='unidades'?'selected':'')+'>Unidades</option></select></div><button type="button" class="order-item-remove" aria-label="Remover produto" onclick="removerItemEditor('+i+')" '+(orderEditorItems.length===1?'disabled':'')+'>×</button></div>').join('');
+}
+async function salvarEncomenda(event){
+ event.preventDefault();if(orderSaving)return;
+ const valid=orderEditorItems.filter(i=>i.name.trim()&&Number(i.quantity)>0);
+ if(!valid.length){document.getElementById('orderFormFeedback').textContent='Adicione pelo menos um produto com quantidade válida.';return;}
+ orderSaving=true;const btn=document.getElementById('orderSaveButton');btn.disabled=true;btn.textContent='Salvando...';
+ const id=document.getElementById('orderEditingId').value;
+ const payload={customer_name:document.getElementById('orderCustomer').value.trim(),customer_phone:document.getElementById('orderPhone').value.trim(),pickup_date:document.getElementById('orderPickupDate').value,pickup_time:document.getElementById('orderPickupTime').value,notes:document.getElementById('orderNotes').value.trim()};
+ try{
+  let orderId=Number(id);
+  if(id){
+   const {error}=await productionSupabase.from('padaria_orders').update(payload).eq('id',orderId);
+   if(error)throw error;
+   const old=ordersCache.find(o=>o.id===orderId)?.padaria_order_items||[];
+   for(let i=0;i<valid.length;i++){
+    const item={product_name:valid[i].name.trim(),quantity:Number(valid[i].quantity),unit:valid[i].unit};
+    if(old[i]){const {error:e}=await productionSupabase.from('padaria_order_items').update(item).eq('id',old[i].id);if(e)throw e;}
+    else {const {error:e}=await productionSupabase.from('padaria_order_items').insert({...item,order_id:orderId});if(e)throw e;}
+   }
+  }else{
+   const {data,error}=await productionSupabase.from('padaria_orders').insert({...payload,status:'confirmada'}).select('id').single();
+   if(error)throw error;orderId=data.id;
+   const items=valid.map(i=>({order_id:orderId,product_name:i.name.trim(),quantity:Number(i.quantity),unit:i.unit}));
+   const {error:itemError}=await productionSupabase.from('padaria_order_items').insert(items);if(itemError)throw itemError;
+  }
+  fecharModalEncomenda();await carregarEncomendas();abrirDetalheEncomenda(orderId);
+ }catch(err){document.getElementById('orderFormFeedback').textContent='Não foi possível salvar: '+(err.message||'erro inesperado');}
+ finally{orderSaving=false;btn.disabled=false;btn.textContent=id?'Salvar alterações':'Salvar encomenda';}
+}
+function editarEncomenda(id){
+ const o=ordersCache.find(x=>x.id===id);if(!o)return;
+ if(o.status!=='confirmada'){alert('Somente encomendas confirmadas podem ser editadas.');return;}
+ document.getElementById('orderEditingId').value=o.id;
+ document.getElementById('orderCustomer').value=o.customer_name;
+ document.getElementById('orderPhone').value=o.customer_phone||'';
+ document.getElementById('orderPickupDate').value=o.pickup_date;
+ document.getElementById('orderPickupTime').value=String(o.pickup_time).slice(0,5);
+ document.getElementById('orderNotes').value=o.notes||'';
+ orderEditorItems=(o.padaria_order_items||[]).map(i=>({id:i.id,name:i.product_name,quantity:String(i.quantity),unit:i.unit}));
+ if(!orderEditorItems.length)orderEditorItems=[{name:'',quantity:'',unit:'kg'}];
+ document.getElementById('orderModalTitle').textContent='Editar encomenda #'+String(o.order_number).padStart(5,'0');
+ document.getElementById('orderSaveButton').textContent='Salvar alterações';
+ document.getElementById('orderFormFeedback').textContent='Os produtos existentes podem ser editados e novos produtos adicionados.';
+ renderOrderEditor();fecharDetalheEncomenda();abrirModalEncomenda();
+}
+async function alterarStatusEncomenda(id,status){
+ const label=status==='entregue'?'entregue':'cancelada';
+ if(!confirm('Confirmar que esta encomenda será marcada como '+label+'?'))return;
+ const {error}=await productionSupabase.from('padaria_orders').update({status}).eq('id',id);
+ if(error){alert('Não foi possível atualizar o status.');return;}
+ fecharDetalheEncomenda();await carregarEncomendas();
+}
+async function gerarPdfEncomenda(id){
+ const o=ordersCache.find(x=>x.id===id);if(!o)return;
+ if(!window.jspdf?.jsPDF){alert('Não foi possível carregar o gerador de PDF. Verifique a conexão e tente novamente.');return;}
+ const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
+ const left=18;let y=20;
+ doc.setFillColor(247,235,214);doc.roundedRect(12,10,186,35,4,4,'F');
+ doc.setTextColor(104,67,33);doc.setFont('helvetica','bold');doc.setFontSize(20);doc.text('PADARIA',105,23,{align:'center'});
+ doc.setFontSize(10);doc.text('COMPROVANTE DE ENCOMENDA',105,31,{align:'center'});
+ doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text('Pedido #'+String(o.order_number).padStart(5,'0'),105,38,{align:'center'});
+ y=57;doc.setTextColor(65,45,28);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text('DADOS DO CLIENTE',left,y);
+ y+=7;doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text('Cliente: '+o.customer_name,left,y);y+=6;doc.text('Telefone: '+(o.customer_phone||'Não informado'),left,y);y+=6;doc.text('Retirada: '+orderDateLabel(o.pickup_date)+' às '+String(o.pickup_time).slice(0,5),left,y);
+ y+=13;doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text('PRODUTOS ENCOMENDADOS',left,y);y+=7;
+ doc.setFillColor(246,238,224);doc.rect(left,y,174,9,'F');doc.setFontSize(9);doc.text('PRODUTO',left+3,y+6);doc.text('QUANTIDADE',189,y+6,{align:'right'});y+=9;
+ (o.padaria_order_items||[]).forEach((item,index)=>{
+  if(y>265){doc.addPage();y=20;}
+  if(index%2===0){doc.setFillColor(255,250,241);doc.rect(left,y,174,9,'F');}
+  doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(doc.splitTextToSize(item.product_name,115),left+3,y+6);
+  doc.text(orderQuantity(item.quantity)+' '+(item.unit==='kg'?'kg':'un.'),189,y+6,{align:'right'});y+=10;
+ });
+ if(o.notes){y+=7;if(y>265){doc.addPage();y=20;}doc.setFont('helvetica','bold');doc.text('OBSERVAÇÕES',left,y);y+=6;doc.setFont('helvetica','normal');const lines=doc.splitTextToSize(o.notes,170);doc.text(lines,left,y);y+=lines.length*5;}
+ y+=15;if(y>270){doc.addPage();y=20;}
+ doc.setDrawColor(217,183,126);doc.line(left,y,192,y);y+=9;doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(o.status==='cancelada'?163:40,o.status==='cancelada'?61:115,o.status==='cancelada'?49:59);doc.text('STATUS: '+orderStatusLabel(o.status).toUpperCase(),105,y,{align:'center'});
+ y+=8;doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(130,105,78);doc.text('Confira os dados do pedido e a data de retirada.',105,y,{align:'center'});
+ const blob=doc.output('blob');const file=new File([blob],'encomenda-'+String(o.order_number).padStart(5,'0')+'.pdf',{type:'application/pdf'});
+ try{
+  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Comprovante de encomenda',text:'Comprovante da encomenda #'+o.order_number});}
+  else{doc.save(file.name);alert('PDF gerado! Agora você pode anexá-lo à conversa do cliente no WhatsApp.');}
+ }catch(err){if(err.name!=='AbortError'){doc.save(file.name);}}
+}
+
 
 </script>
 </body>
