@@ -3181,11 +3181,11 @@ function novaEncomenda() {
  orderEditorItems=[{name:'',quantity:'',unit:'kg'}];renderOrderEditor();abrirModalEncomenda();
 }
 function adicionarItemEncomenda(){orderEditorItems.push({name:'',quantity:'',unit:'kg'});renderOrderEditor();}
-function removerItemEditor(index){if(orderEditorItems.length<=1)return;orderEditorItems.splice(index,1);renderOrderEditor();}
+function removerItemEditor(index){if(orderEditorItems.length<=1||orderEditorItems[index]?.id)return;orderEditorItems.splice(index,1);renderOrderEditor();}
 function atualizarItemEditor(index,key,value){orderEditorItems[index][key]=value;}
 function renderOrderEditor(){
  const el=document.getElementById('orderItemsEditor');
- el.innerHTML=orderEditorItems.map((it,i)=>'<div class="order-item-row"><div><label>Produto</label><input value="'+orderEscape(it.name)+'" maxlength="120" placeholder="Ex.: Bolo de milho" oninput="atualizarItemEditor('+i+',\'name\',this.value)" required></div><div><label>Qtd.</label><input type="number" min="0.001" step="0.001" value="'+orderEscape(it.quantity)+'" placeholder="0" oninput="atualizarItemEditor('+i+',\'quantity\',this.value)" required></div><div><label>Unidade</label><select onchange="atualizarItemEditor('+i+',\'unit\',this.value)"><option value="kg" '+(it.unit==='kg'?'selected':'')+'>Kg</option><option value="unidades" '+(it.unit==='unidades'?'selected':'')+'>Unidades</option></select></div><button type="button" class="order-item-remove" aria-label="Remover produto" onclick="removerItemEditor('+i+')" '+(orderEditorItems.length===1?'disabled':'')+'>×</button></div>').join('');
+ el.innerHTML=orderEditorItems.map((it,i)=>'<div class="order-item-row"><div><label>Produto</label><input value="'+orderEscape(it.name)+'" maxlength="120" placeholder="Ex.: Bolo de milho" oninput="atualizarItemEditor('+i+',\'name\',this.value)" required></div><div><label>Qtd.</label><input type="number" min="0.001" step="0.001" value="'+orderEscape(it.quantity)+'" placeholder="0" oninput="atualizarItemEditor('+i+',\'quantity\',this.value)" required></div><div><label>Unidade</label><select onchange="atualizarItemEditor('+i+',\'unit\',this.value)"><option value="kg" '+(it.unit==='kg'?'selected':'')+'>Kg</option><option value="unidades" '+(it.unit==='unidades'?'selected':'')+'>Unidades</option></select></div><button type="button" class="order-item-remove" aria-label="Remover produto" onclick="removerItemEditor('+i+')" '+(orderEditorItems.length===1||it.id?'disabled':'')+'>×</button></div>').join('');
 }
 async function salvarEncomenda(event){
  event.preventDefault();if(orderSaving)return;
