@@ -3247,10 +3247,11 @@ async function gerarPdfEncomenda(id){
  const o=ordersCache.find(x=>x.id===id);if(!o)return;
  if(!window.jspdf?.jsPDF){alert('Não foi possível carregar o gerador de PDF. Verifique a conexão e tente novamente.');return;}
  const {jsPDF}=window.jspdf;
- // Proporção 3:4, igual à referência enviada.
- const doc=new jsPDF({unit:'mm',format:[216,288]});
- const W=216,H=288,left=17,right=199,inner=182;
  const items=o.padaria_order_items||[];
+ // Proporção 3:4, igual à referência; amplia a página se houver muitos produtos.
+ const pageH=288+Math.max(0,items.length-2)*7;
+ const doc=new jsPDF({unit:'mm',format:[216,pageH]});
+ const W=216,H=pageH,left=17,right=199,inner=182;
  const issued=o.created_at?new Date(o.created_at):new Date();
  const pad=n=>String(n).padStart(2,'0');
  const issuedLabel=pad(issued.getDate())+'/'+pad(issued.getMonth()+1)+'/'+issued.getFullYear()+' • Loja 16';
@@ -3332,7 +3333,7 @@ async function gerarPdfEncomenda(id){
      'Em caso de dúvidas, entre em contato: (48) 98463-4477',
      'Obrigado por escolher o Bistek Supermercados! Produzido com carinho para você.'
    ];
-   notes.forEach((t,i)=>{doc.text('▪  '+t,left+5,infoY+20+i*7);});
+   notes.forEach((t,i)=>{doc.text('•  '+t,left+5,infoY+20+i*7);});
  }
  const blob=doc.output('blob');const file=new File([blob],'encomenda-'+String(o.order_number).padStart(5,'0')+'.pdf',{type:'application/pdf'});
  try{
