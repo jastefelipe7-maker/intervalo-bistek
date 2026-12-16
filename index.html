@@ -1074,6 +1074,7 @@ input, select {
 .order-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .order-card h3{margin:0;color:#563019;font-size:15px}
 .order-number{font-size:10px;color:#967d63;font-weight:800;letter-spacing:.05em}
+.order-requester{margin-top:4px;color:#8a6b4b;font-size:10.5px;font-weight:700}
 .order-meta{display:flex;gap:12px;flex-wrap:wrap;color:#80684f;font-size:11px;margin:9px 0}
 .order-products{font-size:12px;line-height:1.65;color:#62482f}
 .order-status{font-size:10px;font-weight:800;border-radius:999px;padding:5px 9px;white-space:nowrap}
@@ -1878,6 +1879,7 @@ input, select {
       </div>
       <form id="orderForm" onsubmit="salvarEncomenda(event)">
         <div class="order-form-grid">
+          <div class="full"><label for="orderRequester">Nome de quem fez a encomenda</label><input id="orderRequester" maxlength="100" placeholder="Seu nome" autocomplete="name" required></div>
           <div class="full"><label for="orderCustomer">Nome do cliente</label><input id="orderCustomer" maxlength="100" placeholder="Nome completo" required></div>
           <div class="full"><label for="orderPhone">Telefone / WhatsApp</label><input id="orderPhone" type="tel" maxlength="30" placeholder="(48) 99999-9999"></div>
           <div><label for="orderPickupDate">Data da retirada</label><input id="orderPickupDate" type="date" required></div>
@@ -3142,7 +3144,7 @@ function renderEncomendas() {
   const area=document.getElementById('ordersList'); if(!area)return;
   const term=(document.getElementById('orderSearch')?.value||'').trim().toLocaleLowerCase('pt-BR');
   const rows=ordersCache.filter(o=>{
-    const hay=[o.customer_name,o.customer_phone,...(o.padaria_order_items||[]).map(i=>i.product_name)].join(' ').toLocaleLowerCase('pt-BR');
+    const hay=[o.requester_name,o.customer_name,o.customer_phone,...(o.padaria_order_items||[]).map(i=>i.product_name)].join(' ').toLocaleLowerCase('pt-BR');
     return (orderFilter==='todas'||o.status===orderFilter)&&(!term||hay.includes(term));
   });
   orderFeedback(rows.length+' encomenda(s) encontrada(s).');
@@ -3150,7 +3152,7 @@ function renderEncomendas() {
   area.innerHTML=rows.map(o=>{
     const items=(o.padaria_order_items||[]).map(i=>orderEscape(i.product_name)+' — '+orderQuantity(i.quantity)+' '+(i.unit==='kg'?'kg':'un.')).join('<br>');
     return `<article class="order-card">
-      <div class="order-card-head"><div><div class="order-number">ENCOMENDA #${String(o.order_number).padStart(5,'0')}</div><h3>${orderEscape(o.customer_name)}</h3></div><span class="order-status ${o.status}">${orderStatusLabel(o.status)}</span></div>
+      <div class="order-card-head"><div><div class="order-number">ENCOMENDA #${String(o.order_number).padStart(5,'0')}</div><h3>${orderEscape(o.customer_name)}</h3><div class="order-requester">Feita por: ${orderEscape(o.requester_name||'Não informado')}</div></div><span class="order-status ${o.status}">${orderStatusLabel(o.status)}</span></div>
       <div class="order-meta"><span>▣ ${orderDateLabel(o.pickup_date)}</span><span>◷ ${String(o.pickup_time).slice(0,5)}</span>${o.customer_phone?'<span>☎ '+orderEscape(o.customer_phone)+'</span>':''}</div>
       <div class="order-products">${items}</div>
       <div class="order-actions"><button type="button" class="secondary" onclick="abrirDetalheEncomenda(${o.id})">Ver detalhes</button><button type="button" class="secondary" onclick="editarEncomenda(${o.id})">Editar</button><button type="button" class="secondary" onclick="gerarPdfEncomenda(${o.id})">PDF / Compartilhar</button></div>
@@ -3168,7 +3170,7 @@ function abrirDetalheEncomenda(id) {
  const items=(o.padaria_order_items||[]).map(i=>'<div class="order-detail-row"><span>'+orderEscape(i.product_name)+'</span><strong>'+orderQuantity(i.quantity)+' '+(i.unit==='kg'?'kg':'unidades')+'</strong></div>').join('');
  const statusActions=o.status==='confirmada'?'<button class="primary" onclick="alterarStatusEncomenda('+o.id+',\'entregue\')">Marcar como entregue</button><button class="secondary" onclick="alterarStatusEncomenda('+o.id+',\'cancelada\')">Marcar como cancelada</button>': '<p class="order-small-note">Esta encomenda está '+orderStatusLabel(o.status).toLowerCase()+'.</p>';
  document.getElementById('orderDetailTitle').textContent='Encomenda #'+String(o.order_number).padStart(5,'0');
- document.getElementById('orderDetailContent').innerHTML='<div class="order-detail"><div class="order-detail-row"><span>Cliente</span><strong>'+orderEscape(o.customer_name)+'</strong></div><div class="order-detail-row"><span>Telefone</span><strong>'+orderEscape(o.customer_phone||'Não informado')+'</strong></div><div class="order-detail-row"><span>Retirada</span><strong>'+orderDateLabel(o.pickup_date)+' às '+String(o.pickup_time).slice(0,5)+'</strong></div><div style="padding:10px 0"><strong style="font-size:12px">Produtos</strong>'+items+'</div>'+(o.notes?'<div class="order-small-note"><strong>Observações:</strong><br>'+orderEscape(o.notes)+'</div>':'')+'<div style="margin-top:12px"><span class="order-status '+o.status+'">'+orderStatusLabel(o.status)+'</span></div></div><div class="order-actions">'+statusActions+'<button class="secondary" onclick="gerarPdfEncomenda('+o.id+')">Gerar PDF / Compartilhar</button></div>';
+ document.getElementById('orderDetailContent').innerHTML='<div class="order-detail"><div class="order-detail-row"><span>Quem fez a encomenda</span><strong>'+orderEscape(o.requester_name||'Não informado')+'</strong></div><div class="order-detail-row"><span>Cliente</span><strong>'+orderEscape(o.customer_name)+'</strong></div><div class="order-detail-row"><span>Telefone</span><strong>'+orderEscape(o.customer_phone||'Não informado')+'</strong></div><div class="order-detail-row"><span>Retirada</span><strong>'+orderDateLabel(o.pickup_date)+' às '+String(o.pickup_time).slice(0,5)+'</strong></div><div style="padding:10px 0"><strong style="font-size:12px">Produtos</strong>'+items+'</div>'+(o.notes?'<div class="order-small-note"><strong>Observações:</strong><br>'+orderEscape(o.notes)+'</div>':'')+'<div style="margin-top:12px"><span class="order-status '+o.status+'">'+orderStatusLabel(o.status)+'</span></div></div><div class="order-actions">'+statusActions+'<button class="secondary" onclick="gerarPdfEncomenda('+o.id+')">Gerar PDF / Compartilhar</button></div>';
  const m=document.getElementById('orderDetailModal');m.classList.add('open');m.setAttribute('aria-hidden','false');
 }
 function fecharDetalheEncomenda(){const m=document.getElementById('orderDetailModal');m.classList.remove('open');m.setAttribute('aria-hidden','true');}
@@ -3195,7 +3197,7 @@ async function salvarEncomenda(event){
  if(!valid.length){document.getElementById('orderFormFeedback').textContent='Adicione pelo menos um produto com quantidade válida.';return;}
  orderSaving=true;const btn=document.getElementById('orderSaveButton');btn.disabled=true;btn.textContent='Salvando...';
  const id=document.getElementById('orderEditingId').value;
- const payload={customer_name:document.getElementById('orderCustomer').value.trim(),customer_phone:document.getElementById('orderPhone').value.trim(),pickup_date:document.getElementById('orderPickupDate').value,pickup_time:document.getElementById('orderPickupTime').value,notes:document.getElementById('orderNotes').value.trim()};
+ const payload={requester_name:document.getElementById('orderRequester').value.trim(),customer_name:document.getElementById('orderCustomer').value.trim(),customer_phone:document.getElementById('orderPhone').value.trim(),pickup_date:document.getElementById('orderPickupDate').value,pickup_time:document.getElementById('orderPickupTime').value,notes:document.getElementById('orderNotes').value.trim()};
  try{
   let orderId=Number(id);
   if(id){
@@ -3221,6 +3223,7 @@ function editarEncomenda(id){
  const o=ordersCache.find(x=>x.id===id);if(!o)return;
  if(o.status!=='confirmada'){alert('Somente encomendas confirmadas podem ser editadas.');return;}
  document.getElementById('orderEditingId').value=o.id;
+ document.getElementById('orderRequester').value=o.requester_name||'';
  document.getElementById('orderCustomer').value=o.customer_name;
  document.getElementById('orderPhone').value=o.customer_phone||'';
  document.getElementById('orderPickupDate').value=o.pickup_date;
@@ -3249,8 +3252,8 @@ async function gerarPdfEncomenda(id){
  doc.setTextColor(104,67,33);doc.setFont('helvetica','bold');doc.setFontSize(20);doc.text('PADARIA',105,23,{align:'center'});
  doc.setFontSize(10);doc.text('COMPROVANTE DE ENCOMENDA',105,31,{align:'center'});
  doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text('Pedido #'+String(o.order_number).padStart(5,'0'),105,38,{align:'center'});
- y=57;doc.setTextColor(65,45,28);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text('DADOS DO CLIENTE',left,y);
- y+=7;doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text('Cliente: '+o.customer_name,left,y);y+=6;doc.text('Telefone: '+(o.customer_phone||'Não informado'),left,y);y+=6;doc.text('Retirada: '+orderDateLabel(o.pickup_date)+' às '+String(o.pickup_time).slice(0,5),left,y);
+ y=57;doc.setTextColor(65,45,28);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text('DADOS DA ENCOMENDA',left,y);
+ y+=7;doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text('Feita por: '+(o.requester_name||'Não informado'),left,y);y+=6;doc.text('Cliente: '+o.customer_name,left,y);y+=6;doc.text('Telefone: '+(o.customer_phone||'Não informado'),left,y);y+=6;doc.text('Retirada: '+orderDateLabel(o.pickup_date)+' às '+String(o.pickup_time).slice(0,5),left,y);
  y+=13;doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text('PRODUTOS ENCOMENDADOS',left,y);y+=7;
  doc.setFillColor(246,238,224);doc.rect(left,y,174,9,'F');doc.setFontSize(9);doc.text('PRODUTO',left+3,y+6);doc.text('QUANTIDADE',189,y+6,{align:'right'});y+=9;
  (o.padaria_order_items||[]).forEach((item,index)=>{
