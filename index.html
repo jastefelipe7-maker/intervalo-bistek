@@ -1963,7 +1963,7 @@ input, select {
           <div class="full"><label for="orderCustomer">Nome do cliente</label><input id="orderCustomer" maxlength="100" placeholder="Nome completo" required></div>
           <div class="full"><label for="orderPhone">Telefone / WhatsApp</label><input id="orderPhone" type="tel" maxlength="30" placeholder="(48) 99999-9999"></div>
           <div><label for="orderPickupDate">Data da retirada</label><input id="orderPickupDate" type="date" required></div>
-          <div><label for="orderPickupTime">Horário</label><input id="orderPickupTime" type="time" required></div>
+          <div><label for="orderPickupTime">Horário</label><input id="orderPickupTime" type="text" inputmode="numeric" pattern="[0-9]{2}:[0-9]{2}" maxlength="5" placeholder="HH:MM" autocomplete="off" required></div>
         </div>
         <div class="order-items-box">
           <strong style="color:#684321;font-size:13px">Produtos da encomenda</strong>
@@ -2602,7 +2602,7 @@ function formatarHorarioSaida(valor) {
   return digitos.slice(0, 2) + ':' + digitos.slice(2);
 }
 
-['saida', 'entrada', 'inicioPausa', 'fimPausa'].forEach((id) => {
+['saida', 'entrada', 'inicioPausa', 'fimPausa', 'orderPickupTime'].forEach((id) => {
   const campo = document.getElementById(id);
   if (campo) {
     campo.addEventListener('input', (event) => {
