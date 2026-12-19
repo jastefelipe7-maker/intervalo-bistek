@@ -63,13 +63,16 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      - name: Preparar arquivo para publicação
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Nossa-Padaria.apk
+
       - name: Publicar APK para download público
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-v1
           name: Nossa Padaria - APK
           body: Instalador Android do aplicativo Nossa Padaria.
-          files: android/app/build/outputs/apk/debug/app-debug.apk#Nossa-Padaria.apk
+          files: Nossa-Padaria.apk
           overwrite_files: true
           make_latest: true
         env:
