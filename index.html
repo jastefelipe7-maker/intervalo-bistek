@@ -1575,7 +1575,7 @@ input, select {
           <li style="margin-bottom:7px;">Bata a massa no liquidificador por 10 minutos.</li>
           <li>Peneire juntos os ingredientes secos.</li>
         </ol>
-        <p style="margin:14px 0 0;padding-top:12px;border-top:1px solid #dfc7a7;color:#79583d;font-size:12px;">Observação: mantive o modo de preparo conforme enviado; a receita não detalha em qual etapa os secos são incorporados à mistura do liquidificador.</p>
+
       </article>
 
       <article class="panel" style="margin-top:14px;background:linear-gradient(180deg,#fffaf0 0%,#f7e7cc 100%);border-color:#d8b78e;">
@@ -2984,10 +2984,13 @@ document.getElementById('calcularJornada').addEventListener('click', () => {
   const jornadaTrabalhada = 8 * 60 + 24;
   const saida = fmt(entrada + jornadaTrabalhada + pausa);
   document.getElementById('totalJornada').textContent = saida;
-  document.getElementById('detalheJornada').textContent =
+  const detalhe =
     'Jornada: 8h24 trabalhadas · Intervalo considerado: ' +
     Math.floor(pausa / 60) + 'h' + String(pausa % 60).padStart(2, '0') +
     (inicio === null ? ' (padrão)' : ' · calculado pelos horários informados');
+  document.getElementById('detalheJornada').innerHTML = inicio === null
+    ? detalhe + '<br>⚠️ Inicie seu intervalo até às ' + fmt(entrada + 6 * 60) + ' (no máximo 6 horas após a entrada).'
+    : detalhe;
   document.getElementById('resultadoJornada').style.display = 'block';
 });
 
