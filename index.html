@@ -621,6 +621,18 @@ input, select {
   margin: 0 0 12px;
 }
 
+.jornada-aviso {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1.5px solid #d99a28;
+  border-radius: 11px;
+  background: #fff0c9;
+  color: #713b0d;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
 .secondary {
   border: 1.5px solid #c9a776;
   background: #fffcf7;
@@ -2989,7 +3001,7 @@ document.getElementById('calcularJornada').addEventListener('click', () => {
     Math.floor(pausa / 60) + 'h' + String(pausa % 60).padStart(2, '0') +
     (inicio === null ? ' (padrão)' : ' · calculado pelos horários informados');
   document.getElementById('detalheJornada').innerHTML = inicio === null
-    ? detalhe + '<br>⚠️ Inicie seu intervalo até às ' + fmt(entrada + 6 * 60) + ' (no máximo 6 horas após a entrada).'
+    ? detalhe + '<div class="jornada-aviso">⚠️ Inicie seu intervalo até no máximo às ' + fmt(entrada + 6 * 60) + '.</div>'
     : detalhe;
   document.getElementById('resultadoJornada').style.display = 'block';
 });
