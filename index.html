@@ -2228,11 +2228,11 @@ atualizarDataTopo();
 
 /* ================= AÇÕES DA SEMANA E FINAL DE SEMANA ================= */
 const acoesFinalDeSemana = [
-  { nome: 'FESTIVAL SANDUÍCHES BISTEK', desconto: '10% CLUBE' },
-  { nome: 'PUDIM 330G', desconto: 'R$ 14,99 CLUBE' },
   { nome: 'CUCAS', desconto: '10% CLUBE' },
-  { nome: 'MASSA CASEIRA BOLONHESA OP kg', desconto: '15% CLUBE' },
-  { nome: 'PF FILE SAINT PETER 350g', desconto: '15% CLUBE' }
+  { nome: 'PIZZAS DE FERMENTAÇÃO NATURAL', desconto: '10% CLUBE' },
+  { nome: 'PUDIM DE LEITE CONDENSADO 330G IND', desconto: '10% CLUBE' },
+  { nome: 'ESPAGUETE C/POLPETINHAS 320G', desconto: '15% CLUBE' },
+  { nome: 'ESTROGONOF OP KG', desconto: '15% CLUBE' }
 ];
 function abrirAcoesFinalDeSemana() {
   let overlay=document.getElementById('weekendOffersOverlay');
@@ -2240,7 +2240,7 @@ function abrirAcoesFinalDeSemana() {
     overlay=document.createElement('div');
     overlay.id='weekendOffersOverlay';
     overlay.className='weekend-offers-overlay';
-    overlay.innerHTML='<section class="weekend-offers-panel" role="dialog" aria-modal="true" aria-labelledby="weekendOffersTitle"><div class="weekend-offers-head"><h2 id="weekendOffersTitle">Ações de Final de Semana</h2><button class="weekend-offers-close" type="button" aria-label="Fechar" onclick="fecharAcoesFinalDeSemana()">×</button></div><p class="weekend-offers-date">18/12/2026 a 20/12/2026</p><div id="weekendOffersList"></div><p class="weekend-offers-note">Ofertas válidas no período informado, mediante identificação no Clube Bistek.</p></section>';
+    overlay.innerHTML='<section class="weekend-offers-panel" role="dialog" aria-modal="true" aria-labelledby="weekendOffersTitle"><div class="weekend-offers-head"><h2 id="weekendOffersTitle">Ações de Final de Semana</h2><button class="weekend-offers-close" type="button" aria-label="Fechar" onclick="fecharAcoesFinalDeSemana()">×</button></div><p class="weekend-offers-date">25/12/2026 a 27/12/2026</p><div id="weekendOffersList"></div><p class="weekend-offers-note">Ofertas válidas no período informado, mediante identificação no Clube Bistek.</p></section>';
     overlay.addEventListener('click',e=>{if(e.target===overlay)fecharAcoesFinalDeSemana();});
     document.body.appendChild(overlay);
   }
@@ -2266,14 +2266,14 @@ function atualizarAcaoDaSemana() {
     3:{nome:'Festival de roscas',detalhe:'10% de desconto no clube',tag:'CLUBE',imagem:'rosca_de_polvilho.png'},
     4:{nome:'Festival de sanduíches de produção da loja',detalhe:'10% de desconto no clube',tag:'CLUBE',imagem:'x_salada.png'}
   };
-  const periodoFinalDeSemana=data>=20261218&&data<=20261220;
+  const periodoFinalDeSemana=data>=20261225&&data<=20261227;
   if(periodoFinalDeSemana) {
     imagem.src='itens_padaria_misturados.png?v=2';
     imagem.alt='Produtos variados da padaria';
     titulo.textContent='AÇÃO FINAL DE SEMANA';
     nome.textContent='5 ofertas especiais';
     detalhe.textContent='Toque para conferir todos os produtos.';
-    tag.textContent='18 A 20/12';
+    tag.textContent='25 A 27/12';
     card.classList.add('is-weekend');
     card.setAttribute('role','button');
     card.setAttribute('tabindex','0');
