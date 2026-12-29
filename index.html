@@ -1445,6 +1445,7 @@ input, select {
         <button type="button" class="pill active" id="abaFolgaVariavel" onclick="trocarAbaEscala('variavel')">Folga variável</button>
         <button type="button" class="pill" id="abaFolgaFixa" onclick="trocarAbaEscala('fixa')">Folgas fixas</button>
         <button type="button" class="pill" id="abaEscalaDomingo" onclick="trocarAbaEscala('domingo')">Escala de domingo</button>
+        <button type="button" class="pill" id="abaHorariosFixos" onclick="trocarAbaEscala('horarios')">Novos horários</button>
       </div>
 
       <div id="conteudoFolgaVariavel">
@@ -1474,6 +1475,17 @@ input, select {
           <option value="2026-12-27">Domingo · 27/12/2026</option>
         </select>
         <div id="listaEscalaDomingo"></div>
+      </div>
+
+      <div id="conteudoHorariosFixos" style="display:none">
+        <h3 style="margin:20px 0 8px">Novos horários fixos</h3>
+        <p class="muted">Válidos a partir de 02/01/2027.</p>
+        <div class="pills" aria-label="Dia da escala fixa">
+          <button type="button" class="pill active" id="abaHorarioSemana" onclick="mostrarHorarioFixo('semana')">Segunda a sábado</button>
+          <button type="button" class="pill" id="abaHorarioDomingo" onclick="mostrarHorarioFixo('domingo')">Domingo</button>
+        </div>
+        <div id="horarioFixoSemana"></div>
+        <div id="horarioFixoDomingo" style="display:none"></div>
       </div>
     </div>
   </section>
@@ -2569,6 +2581,120 @@ function mostrarEscalaDomingo() {
 
 document.getElementById('domingoSelect').addEventListener('change', mostrarEscalaDomingo);
 mostrarEscalaDomingo();
+function montarBlocoHorarioFixo(setor, turnos) {
+  const bloco = document.createElement('div');
+  bloco.style.marginTop = '18px';
+  const titulo = document.createElement('h3');
+  titulo.textContent = setor;
+  titulo.style.margin = '0 0 8px';
+  titulo.style.color = 'var(--brown-dark)';
+  bloco.appendChild(titulo);
+  turnos.forEach(turno => {
+    const subtitulo = document.createElement('p');
+    subtitulo.textContent = turno.nome;
+    subtitulo.style.margin = '10px 0 5px';
+    subtitulo.style.fontSize = '12px';
+    subtitulo.style.fontWeight = '800';
+    subtitulo.style.color = 'var(--brown-mid)';
+    bloco.appendChild(subtitulo);
+    const horario = document.createElement('p');
+    horario.className = 'muted';
+    horario.style.margin = '0 0 6px';
+    horario.textContent = 'Entrada: ' + turno.entrada + ' · Intervalo: ' + turno.intervalo;
+    bloco.appendChild(horario);
+    turno.pessoas.forEach(pessoa => {
+      const linha = document.createElement('div');
+      linha.className = 'person';
+      const nome = document.createElement('strong');
+      nome.textContent = pessoa;
+      linha.appendChild(nome);
+      bloco.appendChild(linha);
+    });
+  });
+  return bloco;
+}
+
+const horariosFixos = {
+  semana: [
+    { setor: 'Balcão', turnos: [
+      { nome: 'Abertura', entrada: '6:30', intervalo: '12:00', pessoas: ['Yaima', 'Maybel'] },
+      { nome: 'Fechamento', entrada: '12:00', intervalo: '15:00', pessoas: ['Luana'] }
+    ]},
+    { setor: 'Produção', turnos: [
+      { nome: 'Abertura', entrada: '5:30', intervalo: '11:00', pessoas: ['Yenifer', 'Jesus', 'Libni'] },
+      { nome: 'Fechamento', entrada: '11:00', intervalo: '14:00', pessoas: ['Cesar', 'Deodato'] }
+    ]},
+    { setor: 'Cafeteria', turnos: [
+      { nome: 'Abertura', entrada: '7:00', intervalo: '12:30', pessoas: ['Monique', 'Yanelis'] },
+      { nome: 'Fechamento', entrada: '12:00', intervalo: '15:00', pessoas: ['Andrea', 'Noerelys'] }
+    ]},
+    { setor: 'Cozinha', turnos: [
+      { nome: '', entrada: '', intervalo: '', pessoas: ['Yurina', 'Marcia', 'Wilfredo', 'Edelaine', 'Gloriannys'] }
+    ]},
+    { setor: 'Sushi', turnos: [
+      { nome: '', entrada: '', intervalo: '', pessoas: ['Jerry', 'Julio'] }
+    ]}
+  ],
+  domingo: [
+    { setor: 'Balcão', turnos: [
+      { nome: 'Abertura', entrada: '6:30', intervalo: '11:00', pessoas: ['Yaima', 'Maybel'] },
+      { nome: 'Fechamento', entrada: '10:30', intervalo: '14:00', pessoas: ['Luana'] }
+    ]},
+    { setor: 'Produção', turnos: [
+      { nome: 'Abertura', entrada: '5:30', intervalo: '10:30', pessoas: ['Yenifer', 'Jesus', 'Libni'] },
+      { nome: 'Fechamento', entrada: '9:30', intervalo: '12:30', pessoas: ['Cesar', 'Deodato'] }
+    ]},
+    { setor: 'Cafeteria', turnos: [
+      { nome: 'Abertura', entrada: '7:00', intervalo: '11:00', pessoas: ['Monique', 'Yanelis'] },
+      { nome: 'Fechamento', entrada: '10:30', intervalo: '13:30', pessoas: ['Andrea', 'Noerelys'] }
+    ]},
+    { setor: 'Cozinha', turnos: [
+      { nome: '', entrada: '', intervalo: '', pessoas: ['Yurina', 'Marcia', 'Wilfredo', 'Edelaine', 'Gloriannys'] }
+    ]},
+    { setor: 'Sushi', turnos: [
+      { nome: '', entrada: '', intervalo: '', pessoas: ['Jerry', 'Julio'] }
+    ]}
+  ]
+};
+
+function mostrarHorarioFixo(tipo) {
+  const semana = tipo === 'semana';
+  document.getElementById('horarioFixoSemana').style.display = semana ? 'block' : 'none';
+  document.getElementById('horarioFixoDomingo').style.display = semana ? 'none' : 'block';
+  document.getElementById('abaHorarioSemana').classList.toggle('active', semana);
+  document.getElementById('abaHorarioDomingo').classList.toggle('active', !semana);
+}
+
+function renderizarHorariosFixos() {
+  [['semana', 'horarioFixoSemana'], ['domingo', 'horarioFixoDomingo']].forEach(([tipo, id]) => {
+    const area = document.getElementById(id);
+    horariosFixos[tipo].forEach(setor => {
+      const turnos = setor.turnos.filter(turno => turno.nome);
+      const equipe = setor.turnos.find(turno => !turno.nome);
+      if (turnos.length) area.appendChild(montarBlocoHorarioFixo(setor.setor, turnos));
+      if (equipe) {
+        const bloco = document.createElement('div');
+        bloco.style.marginTop = '18px';
+        const titulo = document.createElement('h3');
+        titulo.textContent = setor.setor;
+        titulo.style.margin = '0 0 8px';
+        titulo.style.color = 'var(--brown-dark)';
+        bloco.appendChild(titulo);
+        equipe.pessoas.forEach(pessoa => {
+          const linha = document.createElement('div');
+          linha.className = 'person';
+          const nome = document.createElement('strong');
+          nome.textContent = pessoa;
+          linha.appendChild(nome);
+          bloco.appendChild(linha);
+        });
+        area.appendChild(bloco);
+      }
+    });
+  });
+}
+renderizarHorariosFixos();
+
 
 const folgasFixas = [
   { nome: "Andrea", dia: "Quinta-feira" },
@@ -2615,12 +2741,16 @@ mostrarFolgasFixas();
 function trocarAbaEscala(aba) {
   const variavel = aba === 'variavel';
   const fixa = aba === 'fixa';
+  const domingo = aba === 'domingo';
+  const horarios = aba === 'horarios';
   document.getElementById('conteudoFolgaVariavel').style.display = variavel ? 'block' : 'none';
   document.getElementById('conteudoFolgasFixas').style.display = fixa ? 'block' : 'none';
-  document.getElementById('conteudoEscalaDomingo').style.display = (!variavel && !fixa) ? 'block' : 'none';
+  document.getElementById('conteudoEscalaDomingo').style.display = domingo ? 'block' : 'none';
+  document.getElementById('conteudoHorariosFixos').style.display = horarios ? 'block' : 'none';
   document.getElementById('abaFolgaVariavel').classList.toggle('active', variavel);
   document.getElementById('abaFolgaFixa').classList.toggle('active', fixa);
-  document.getElementById('abaEscalaDomingo').classList.toggle('active', !variavel && !fixa);
+  document.getElementById('abaEscalaDomingo').classList.toggle('active', domingo);
+  document.getElementById('abaHorariosFixos').classList.toggle('active', horarios);
 }
 
 function abrir(id) {
